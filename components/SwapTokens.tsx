@@ -37,6 +37,17 @@ export const SwapTokens: React.FC = () => {
     }
   };
 
+  const handlePercentage = (percentage: number) => {
+    const maxAmount = 100;
+    const amount = (maxAmount * percentage / 100).toFixed(6);
+    setFromAmount(amount);
+    setError(null);
+
+    const rate = exchangeRates[swapFrom][swapTo];
+    const calculated = (parseFloat(amount) * rate).toFixed(6);
+    setToAmount(calculated);
+  };
+
   const handleToAmountChange = (e: ChangeEvent<HTMLInputElement>) => {
     const amount = e.target.value;
     setToAmount(amount);
@@ -172,6 +183,32 @@ export const SwapTokens: React.FC = () => {
               className="w-full px-4 py-2 border border-input rounded-lg focus:outline-none focus:ring-2 focus:ring-primary bg-background text-foreground"
               disabled={isSwapping}
             />
+            <div className="flex gap-2 mt-2">
+              <button
+                type="button"
+                onClick={() => handlePercentage(25)}
+                className="flex-1 px-2 py-1 text-xs font-medium bg-secondary text-muted-foreground rounded hover:bg-secondary/80 transition-colors"
+                disabled={isSwapping}
+              >
+                25%
+              </button>
+              <button
+                type="button"
+                onClick={() => handlePercentage(50)}
+                className="flex-1 px-2 py-1 text-xs font-medium bg-secondary text-muted-foreground rounded hover:bg-secondary/80 transition-colors"
+                disabled={isSwapping}
+              >
+                50%
+              </button>
+              <button
+                type="button"
+                onClick={() => handlePercentage(100)}
+                className="flex-1 px-2 py-1 text-xs font-medium bg-secondary text-muted-foreground rounded hover:bg-secondary/80 transition-colors"
+                disabled={isSwapping}
+              >
+                100%
+              </button>
+            </div>
           </div>
 
           {/* Swap Direction Button */}

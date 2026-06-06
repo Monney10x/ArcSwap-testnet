@@ -24,6 +24,15 @@ export const SendUSDC: React.FC = () => {
     setError(null);
   };
 
+  const handlePercentage = (percentage: number) => {
+    if (!balance) return;
+    
+    const balanceNum = parseFloat(balance);
+    const calculatedAmount = (balanceNum * percentage / 100).toFixed(6);
+    setAmount(calculatedAmount);
+    setError(null);
+  };
+
   const validateForm = (): boolean => {
     setError(null);
 
@@ -149,6 +158,32 @@ export const SendUSDC: React.FC = () => {
               className="w-full px-4 py-2 border border-input rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 bg-background text-foreground"
               disabled={isTransferring}
             />
+            <div className="flex gap-2 mt-2">
+              <button
+                type="button"
+                onClick={() => handlePercentage(25)}
+                className="flex-1 px-2 py-1 text-xs font-medium bg-secondary text-muted-foreground rounded hover:bg-secondary/80 transition-colors"
+                disabled={isTransferring || !balance}
+              >
+                25%
+              </button>
+              <button
+                type="button"
+                onClick={() => handlePercentage(50)}
+                className="flex-1 px-2 py-1 text-xs font-medium bg-secondary text-muted-foreground rounded hover:bg-secondary/80 transition-colors"
+                disabled={isTransferring || !balance}
+              >
+                50%
+              </button>
+              <button
+                type="button"
+                onClick={() => handlePercentage(100)}
+                className="flex-1 px-2 py-1 text-xs font-medium bg-secondary text-muted-foreground rounded hover:bg-secondary/80 transition-colors"
+                disabled={isTransferring || !balance}
+              >
+                100%
+              </button>
+            </div>
           </div>
 
           {error && (
