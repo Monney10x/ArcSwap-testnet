@@ -11,8 +11,8 @@ const geistMono = Geist_Mono({
 })
 
 export const metadata: Metadata = {
-  title: 'Arc Testnet App',
-  description: 'Arc Testnet wallet, faucet, and token transfer application',
+  title: 'ArcSwap - Decentralized Exchange',
+  description: 'ArcSwap: Trade, earn, and explore decentralized finance on Arc Testnet',
   generator: 'v0.app',
   icons: {
     icon: [
@@ -39,8 +39,8 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en" className={`${geistSans.variable} ${geistMono.variable}`}>
-      <body className="font-sans antialiased">
+    <html lang="en" className={`${geistSans.variable} ${geistMono.variable} dark`}>
+      <body className="font-sans antialiased bg-background text-foreground">
         <Web3Provider>
           {children}
         </Web3Provider>

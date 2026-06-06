@@ -1,60 +1,95 @@
 'use client';
 
-import { Header } from '@/components/Header';
-import { BalanceCard } from '@/components/BalanceCard';
-import { FaucetCard } from '@/components/FaucetCard';
+import React, { useState } from 'react';
+import { NavigationHeader } from '@/components/NavigationHeader';
 import { TokenSwap } from '@/components/TokenSwap';
-import { NetworkInfo } from '@/components/NetworkInfo';
+import { FaucetCard } from '@/components/FaucetCard';
+import { ComingSoon } from '@/components/ComingSoon';
 import { NetworkActionButton } from '@/components/NetworkActionButton';
 
 export default function Page() {
+  const [currentPage, setCurrentPage] = useState<'swap' | 'liquidity' | 'faucet' | 'quests' | 'leaderboard'>('swap');
+
   return (
     <main className="min-h-screen bg-background">
-      <Header />
+      <NavigationHeader currentPage={currentPage} onPageChange={setCurrentPage} />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        {/* Hero Section */}
-        <div className="mb-12">
-          <h1 className="text-4xl font-bold text-foreground mb-2">
-            Arc Testnet Dashboard
-          </h1>
-          <p className="text-lg text-muted-foreground">
-            Connect your wallet, claim testnet tokens, and transfer USDC on Arc Testnet
-          </p>
-        </div>
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        {currentPage === 'swap' && (
+          <div>
+            <div className="mb-12">
+              <h1 className="text-4xl font-bold text-foreground mb-2">Welcome to ArcSwap</h1>
+              <p className="text-lg text-muted-foreground">
+                Trade, earn, and explore the future of decentralized finance. Fast, secure, and transparent token swapping.
+              </p>
+            </div>
 
-        {/* Main Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
-          <BalanceCard />
-          <FaucetCard />
-        </div>
-
-        {/* Token Swap */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
-          <TokenSwap />
-        </div>
-
-        {/* Network Info */}
-        <div className="grid grid-cols-1 gap-6 pb-24">
-          <NetworkInfo />
-        </div>
-
-        {/* Footer Info */}
-        <div className="mt-12 p-6 bg-blue-50 border border-blue-200 rounded-lg text-center">
-          <h3 className="font-semibold text-blue-900 mb-2">Real Arc Testnet Integration</h3>
-          <p className="text-sm text-blue-900 mb-3">
-            This dashboard connects to real Arc Testnet infrastructure with authentic USDC transactions.
-          </p>
-          <div className="flex flex-wrap justify-center gap-4 text-xs text-blue-800">
-            <span>✓ Real wallet connection (MetaMask via EIP-6963)</span>
-            <span>✓ Real USDC balance</span>
-            <span>✓ Official Circle faucet</span>
-            <span>✓ Testnet transactions on explorer</span>
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+              <div className="lg:col-span-2">
+                <TokenSwap />
+              </div>
+              <div>
+                <div className="bg-card border border-border rounded-lg p-6">
+                  <h3 className="font-semibold text-foreground mb-4">Quick Stats</h3>
+                  <div className="space-y-3 text-sm">
+                    <div className="flex justify-between">
+                      <span className="text-muted-foreground">24h Volume</span>
+                      <span className="text-foreground font-medium">$2.3M</span>
+                    </div>
+                    <div className="flex justify-between">
+                      <span className="text-muted-foreground">Total TVL</span>
+                      <span className="text-foreground font-medium">$45.2M</span>
+                    </div>
+                    <div className="flex justify-between">
+                      <span className="text-muted-foreground">Swap Fee</span>
+                      <span className="text-foreground font-medium">0.25%</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
-        </div>
+        )}
+
+        {currentPage === 'liquidity' && (
+          <ComingSoon
+            title="Liquidity Pools"
+            description="Provide liquidity to earn rewards. This feature will be live soon."
+          />
+        )}
+
+        {currentPage === 'faucet' && (
+          <div>
+            <div className="mb-12">
+              <h1 className="text-4xl font-bold text-foreground mb-2">Arc Testnet Faucet</h1>
+              <p className="text-lg text-muted-foreground">
+                Claim free testnet tokens to try out ArcSwap and the Arc ecosystem.
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 max-w-4xl">
+              <FaucetCard />
+            </div>
+          </div>
+        )}
+
+        {currentPage === 'quests' && (
+          <ComingSoon
+            title="Quests"
+            description="Complete tasks to earn rewards and unlock exclusive features."
+          />
+        )}
+
+        {currentPage === 'leaderboard' && (
+          <ComingSoon
+            title="Leaderboard"
+            description="Compete with other traders and earn recognition in the Arc community."
+          />
+        )}
       </div>
 
       <NetworkActionButton />
     </main>
   );
 }
+
