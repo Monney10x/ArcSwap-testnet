@@ -5,7 +5,7 @@ import { useWeb3 } from '@/context/Web3Context';
 import { transferUSDC, getExplorerTxUrl } from '@/lib/web3';
 import { Button } from '@/components/ui/button';
 
-export const TokenSwap: React.FC = () => {
+export const SendUSDC: React.FC = () => {
   const { address, isConnected, isCorrectChain, balance, isLoading, refreshBalance } = useWeb3();
   const [recipientAddress, setRecipientAddress] = useState('');
   const [amount, setAmount] = useState('');
