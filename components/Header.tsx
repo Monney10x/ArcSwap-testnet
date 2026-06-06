@@ -1,21 +1,26 @@
 'use client';
 
-import React from 'react';
+import React, { useState } from 'react';
 import { useWeb3 } from '@/context/Web3Context';
 import { formatAddress } from '@/lib/web3';
 import { Button } from '@/components/ui/button';
 
 export const Header: React.FC = () => {
   const { address, isConnected, isLoading, isCorrectChain, connect, disconnect, switchNetwork } = useWeb3();
+  const [showMenu, setShowMenu] = useState(false);
 
-  const handleClick = async () => {
-    if (isConnected && !isCorrectChain) {
-      await switchNetwork();
-    } else if (isConnected) {
-      disconnect();
-    } else {
-      await connect();
-    }
+  const handleConnect = async () => {
+    await connect();
+  };
+
+  const handleDisconnect = () => {
+    disconnect();
+    setShowMenu(false);
+  };
+
+  const handleSwitchNetwork = async () => {
+    await switchNetwork();
+    setShowMenu(false);
   };
 
   return (
@@ -38,22 +43,60 @@ export const Header: React.FC = () => {
             </div>
           )}
 
-          <Button
-            onClick={handleClick}
-            disabled={isLoading}
-            className="gap-2"
-          >
-            {isLoading && <span className="animate-spin">⚙️</span>}
-            {!isConnected ? (
-              'Connect Wallet'
-            ) : isCorrectChain ? (
-              formatAddress(address!)
-            ) : (
-              'Switch Network'
-            )}
-          </Button>
+          {!isConnected ? (
+            <Button
+              onClick={handleConnect}
+              disabled={isLoading}
+              className="gap-2"
+            >
+              {isLoading && <span className="animate-spin">⚙️</span>}
+              Connect Wallet
+            </Button>
+          ) : isCorrectChain ? (
+            <div className="relative">
+              <Button
+                onClick={() => setShowMenu(!showMenu)}
+                disabled={isLoading}
+                className="gap-2"
+              >
+                {isLoading && <span className="animate-spin">⚙️</span>}
+                {formatAddress(address!)}
+              </Button>
+              
+              {showMenu && (
+                <div className="absolute right-0 mt-2 w-48 bg-white border border-border rounded-lg shadow-lg z-50">
+                  <div className="p-3 border-b border-border">
+                    <p className="text-xs text-muted-foreground">Connected Address</p>
+                    <p className="text-sm font-mono text-foreground break-all">{address}</p>
+                  </div>
+                  <button
+                    onClick={handleDisconnect}
+                    className="w-full text-left px-4 py-2 hover:bg-red-50 text-red-600 font-medium text-sm border-t border-border"
+                  >
+                    Disconnect Wallet
+                  </button>
+                </div>
+              )}
+            </div>
+          ) : (
+            <Button
+              onClick={handleSwitchNetwork}
+              disabled={isLoading}
+              className="gap-2"
+            >
+              {isLoading && <span className="animate-spin">⚙️</span>}
+              Switch Network
+            </Button>
+          )}
         </div>
       </div>
+
+      {showMenu && isConnected && isCorrectChain && (
+        <div
+          className="fixed inset-0 z-40"
+          onClick={() => setShowMenu(false)}
+        />
+      )}
     </header>
   );
 };
