@@ -45,9 +45,39 @@ export const connectWallet = async (): Promise<string> => {
       throw new Error('No accounts found');
     }
 
+    // Automatically add Arc Testnet network after wallet connection
+    await addArcNetwork();
+
     return accounts[0];
   } catch (error: any) {
     throw new Error(error.message || 'Failed to connect wallet');
+  }
+};
+
+// Add Arc Testnet network to wallet
+export const addArcNetwork = async (): Promise<void> => {
+  if (!window.ethereum) {
+    throw new Error('MetaMask is not installed');
+  }
+
+  try {
+    await window.ethereum.request({
+      method: 'wallet_addEthereumChain',
+      params: [
+        {
+          chainId: '0x' + ARC_TESTNET.id.toString(16),
+          chainName: ARC_TESTNET.name,
+          rpcUrls: [ARC_TESTNET.rpcUrls.default.http[0]],
+          blockExplorerUrls: [ARC_TESTNET.blockExplorers.default.url],
+          nativeCurrency: ARC_TESTNET.nativeCurrency,
+        },
+      ],
+    });
+  } catch (error: any) {
+    // If network already exists, just continue
+    if (error.code !== 4902) {
+      console.warn('[v0] Warning adding network:', error.message);
+    }
   }
 };
 

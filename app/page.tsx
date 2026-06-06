@@ -5,6 +5,7 @@ import { BalanceCard } from '@/components/BalanceCard';
 import { FaucetCard } from '@/components/FaucetCard';
 import { TokenSwap } from '@/components/TokenSwap';
 import { NetworkInfo } from '@/components/NetworkInfo';
+import { NetworkActionButton } from '@/components/NetworkActionButton';
 
 export default function Page() {
   return (
@@ -34,7 +35,7 @@ export default function Page() {
         </div>
 
         {/* Network Info */}
-        <div className="grid grid-cols-1 gap-6">
+        <div className="grid grid-cols-1 gap-6 pb-24">
           <NetworkInfo />
         </div>
 
@@ -52,6 +53,8 @@ export default function Page() {
           </div>
         </div>
       </div>
+
+      <NetworkActionButton />
     </main>
   );
 }
