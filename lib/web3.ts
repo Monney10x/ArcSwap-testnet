@@ -17,7 +17,7 @@ export const getSigner = async () => {
 
 // Check if wallet is connected
 export const isWalletConnected = async (): Promise<string | null> => {
-  if (!window.ethereum) return null;
+  if (typeof window === 'undefined' || !window.ethereum) return null;
   
   try {
     const accounts = await window.ethereum.request({
@@ -25,15 +25,20 @@ export const isWalletConnected = async (): Promise<string | null> => {
     }) as string[];
     
     return accounts.length > 0 ? accounts[0] : null;
-  } catch {
+  } catch (error) {
+    console.log('[v0] Wallet connection check: No wallet provider available');
     return null;
   }
 };
 
 // Connect wallet
 export const connectWallet = async (): Promise<string> => {
+  if (typeof window === 'undefined') {
+    throw new Error('This application requires a browser environment');
+  }
+
   if (!window.ethereum) {
-    throw new Error('MetaMask is not installed. Please install it to continue.');
+    throw new Error('MetaMask or another Web3 wallet is not installed. Please install MetaMask to continue.');
   }
 
   try {
@@ -50,14 +55,15 @@ export const connectWallet = async (): Promise<string> => {
 
     return accounts[0];
   } catch (error: any) {
+    console.error('[v0] Connect wallet error:', error);
     throw new Error(error.message || 'Failed to connect wallet');
   }
 };
 
 // Add Arc Testnet network to wallet
 export const addArcNetwork = async (): Promise<void> => {
-  if (!window.ethereum) {
-    throw new Error('MetaMask is not installed');
+  if (typeof window === 'undefined' || !window.ethereum) {
+    throw new Error('Web3 provider not available');
   }
 
   try {
@@ -74,17 +80,17 @@ export const addArcNetwork = async (): Promise<void> => {
       ],
     });
   } catch (error: any) {
-    // If network already exists, just continue
+    // If network already exists (error code 4902), just continue silently
     if (error.code !== 4902) {
-      console.warn('[v0] Warning adding network:', error.message);
+      console.warn('[v0] Network add warning:', error.message);
     }
   }
 };
 
 // Switch to Arc Testnet
 export const switchToArcTestnet = async (): Promise<void> => {
-  if (!window.ethereum) {
-    throw new Error('MetaMask is not installed');
+  if (typeof window === 'undefined' || !window.ethereum) {
+    throw new Error('Web3 provider not available');
   }
 
   try {
@@ -115,8 +121,8 @@ export const switchToArcTestnet = async (): Promise<void> => {
 
 // Get current chain ID
 export const getCurrentChainId = async (): Promise<number> => {
-  if (!window.ethereum) {
-    throw new Error('MetaMask is not installed');
+  if (typeof window === 'undefined' || !window.ethereum) {
+    throw new Error('Web3 provider not available');
   }
 
   try {

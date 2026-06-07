@@ -6,11 +6,15 @@ import { formatAddress } from '@/lib/web3';
 import { Button } from '@/components/ui/button';
 
 export const Header: React.FC = () => {
-  const { address, isConnected, isLoading, isCorrectChain, connect, disconnect, switchNetwork } = useWeb3();
+  const { address, isConnected, isLoading, isCorrectChain, error, connect, disconnect, switchNetwork } = useWeb3();
   const [showMenu, setShowMenu] = useState(false);
 
   const handleConnect = async () => {
-    await connect();
+    try {
+      await connect();
+    } catch (err: any) {
+      console.log('[v0] Connect error:', err.message);
+    }
   };
 
   const handleDisconnect = () => {
@@ -19,8 +23,12 @@ export const Header: React.FC = () => {
   };
 
   const handleSwitchNetwork = async () => {
-    await switchNetwork();
-    setShowMenu(false);
+    try {
+      await switchNetwork();
+      setShowMenu(false);
+    } catch (err: any) {
+      console.log('[v0] Switch network error:', err.message);
+    }
   };
 
   return (
@@ -32,6 +40,11 @@ export const Header: React.FC = () => {
         </div>
 
         <div className="flex items-center gap-2">
+          {error && (
+            <div className="px-3 py-1.5 bg-red-50 text-red-700 text-sm rounded-lg border border-red-200">
+              {error}
+            </div>
+          )}
           {isConnected && isCorrectChain && (
             <div className="px-3 py-1.5 bg-green-50 text-green-700 text-sm rounded-lg border border-green-200">
               Connected

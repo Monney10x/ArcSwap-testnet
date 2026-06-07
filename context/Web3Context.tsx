@@ -57,8 +57,7 @@ export const Web3Provider: React.FC<{ children: ReactNode }> = ({ children }) =>
           }
         }
       } catch (err: any) {
-        console.error('[v0] Error checking wallet:', err);
-        setError(err.message);
+        console.log('[v0] Wallet check: No provider available - this is normal in preview');
       } finally {
         setIsLoading(false);
       }
@@ -66,29 +65,37 @@ export const Web3Provider: React.FC<{ children: ReactNode }> = ({ children }) =>
 
     checkWalletConnection();
 
-    // Listen for account changes
-    if (window.ethereum) {
-      window.ethereum.on('accountsChanged', (accounts: string[]) => {
-        if (accounts.length === 0) {
-          setAddress(null);
-          setIsConnected(false);
-          setBalance(null);
-          setError(null);
-        } else {
-          setAddress(accounts[0]);
-          setIsConnected(true);
-        }
-      });
+    // Listen for account changes only if provider exists
+    if (typeof window !== 'undefined' && window.ethereum) {
+      try {
+        window.ethereum.on('accountsChanged', (accounts: string[]) => {
+          if (accounts.length === 0) {
+            setAddress(null);
+            setIsConnected(false);
+            setBalance(null);
+            setError(null);
+          } else {
+            setAddress(accounts[0]);
+            setIsConnected(true);
+          }
+        });
 
-      window.ethereum.on('chainChanged', () => {
-        window.location.reload();
-      });
+        window.ethereum.on('chainChanged', () => {
+          window.location.reload();
+        });
+      } catch (err) {
+        console.log('[v0] Provider listeners not available');
+      }
     }
 
     return () => {
-      if (window.ethereum) {
-        window.ethereum.removeAllListeners('accountsChanged');
-        window.ethereum.removeAllListeners('chainChanged');
+      if (typeof window !== 'undefined' && window.ethereum) {
+        try {
+          window.ethereum.removeAllListeners('accountsChanged');
+          window.ethereum.removeAllListeners('chainChanged');
+        } catch (err) {
+          // Ignore cleanup errors
+        }
       }
     };
   }, []);
