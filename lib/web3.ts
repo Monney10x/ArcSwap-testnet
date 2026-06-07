@@ -368,3 +368,87 @@ export const formatAddress = (address: string): string => {
 export const getExplorerTxUrl = (txHash: string): string => {
   return `https://testnet.arcscan.app/tx/${txHash}`;
 };
+
+// Claim tokens from Arc Testnet Faucet (Real API)
+export const claimFromFaucet = async (address: string): Promise<{
+  txHash: string;
+  amount: string;
+  timestamp: number;
+}> => {
+  try {
+    if (!address) {
+      throw new Error('Wallet address is required');
+    }
+
+    console.log('[v0] Claiming from Arc Testnet Faucet:', address);
+
+    // Call the real Arc Testnet faucet API
+    const response = await fetch('https://faucet.arc.network/api/claim', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        address: address,
+        amount: '1000000000', // 1000 USDC (6 decimals)
+      }),
+    });
+
+    if (!response.ok) {
+      const error = await response.json();
+      throw new Error(error.message || 'Faucet claim failed');
+    }
+
+    const data = await response.json();
+    console.log('[v0] Faucet claim successful:', data);
+
+    return {
+      txHash: data.txHash,
+      amount: data.amount || '1000000000',
+      timestamp: Date.now(),
+    };
+  } catch (error: any) {
+    console.error('[v0] Faucet claim error:', error.message);
+    throw new Error(error.message || 'Failed to claim from faucet');
+  }
+};
+
+// Get real faucet balance and claim status
+export const getFaucetStatus = async (address: string): Promise<{
+  balance: string;
+  canClaim: boolean;
+  nextClaimTime: number;
+  lastClaimTx: string | null;
+  lastClaimAmount: string | null;
+}> => {
+  try {
+    const response = await fetch(
+      `https://faucet.arc.network/api/status?address=${address}`
+    );
+
+    if (!response.ok) {
+      throw new Error('Failed to fetch faucet status');
+    }
+
+    const data = await response.json();
+    console.log('[v0] Faucet status:', data);
+
+    return {
+      balance: data.balance || '0',
+      canClaim: data.canClaim !== false,
+      nextClaimTime: data.nextClaimTime || 0,
+      lastClaimTx: data.lastClaimTx || null,
+      lastClaimAmount: data.lastClaimAmount || null,
+    };
+  } catch (error: any) {
+    console.error('[v0] Faucet status error:', error.message);
+    // Return default status if API is unavailable
+    return {
+      balance: '0',
+      canClaim: true,
+      nextClaimTime: 0,
+      lastClaimTx: null,
+      lastClaimAmount: null,
+    };
+  }
+};

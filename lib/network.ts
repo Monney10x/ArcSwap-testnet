@@ -35,8 +35,15 @@ export const USDC_TOKEN = {
   name: 'USD Coin',
 };
 
+// Arc Testnet Faucet Configuration
+export const FAUCET_CONFIG = {
+  apiUrl: 'https://faucet.arc.network/api',
+  claimAmount: '1000', // 1000 USDC in smallest units (6 decimals)
+  claimInterval: 24 * 60 * 60 * 1000, // 24 hours in milliseconds
+};
+
 // Faucet Configuration
-export const FAUCET_URL = 'https://faucet.circle.com';
+export const FAUCET_URL = 'https://faucet.arc.network';
 
 // RPC URLs
 export const RPC_URL = 'https://rpc.testnet.arc.network';
