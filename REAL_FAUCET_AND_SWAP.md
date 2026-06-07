@@ -14,7 +14,7 @@ ArcSwap now uses **100% real testnet transactions** with no fake data:
 ### How It Works
 1. User connects wallet (MetaMask, OKX, or Rabby)
 2. User switches to Arc Testnet network
-3. User clicks "Claim 1000 USDC"
+3. User clicks "Claim 10 USDC"
 4. Real API call to Arc Testnet faucet: `faucet.arc.network/api/claim`
 5. Faucet distributes real USDC tokens to wallet
 6. Real transaction hash returned and displayed
@@ -41,7 +41,7 @@ ArcSwap now uses **100% real testnet transactions** with no fake data:
 - Example response:
 ```json
 {
-  "balance": "1000000000",
+  "balance": "10",
   "canClaim": true,
   "nextClaimTime": 0,
   "lastClaimTx": "0x...",
