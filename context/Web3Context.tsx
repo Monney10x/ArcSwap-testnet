@@ -114,7 +114,8 @@ export const Web3Provider: React.FC<{ children: ReactNode }> = ({ children }) =>
       
       if (!walletProvider) {
         const walletNames = { metamask: 'MetaMask', okx: 'OKX Wallet', rabby: 'Rabby' };
-        setError(`${walletNames[selectedWalletId as keyof typeof walletNames] || 'Wallet'} not installed`);
+        const errorMsg = `${walletNames[selectedWalletId as keyof typeof walletNames] || 'Wallet'} not installed`;
+        setError(errorMsg);
         setIsConnected(false);
         setShowWalletSelector(false);
         setIsLoading(false);
@@ -122,6 +123,7 @@ export const Web3Provider: React.FC<{ children: ReactNode }> = ({ children }) =>
       }
 
       const connectedAddress = await connectWallet(selectedWalletId);
+      
       setAddress(connectedAddress);
       setIsConnected(true);
       setWalletId(selectedWalletId);

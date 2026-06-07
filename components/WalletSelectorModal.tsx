@@ -46,44 +46,58 @@ export const WalletSelectorModal: React.FC<WalletSelectorModalProps> = ({
 }) => {
   if (!isOpen) return null;
 
+  const handleWalletSelect = async (walletId: string) => {
+    console.log('[v0] Wallet selected:', walletId);
+    await onSelect(walletId);
+  };
+
   return (
-    <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50">
-      <div className="bg-card border border-border rounded-lg p-6 max-w-md w-full mx-4">
-        <h2 className="text-xl font-bold text-foreground mb-2">Connect Wallet</h2>
-        <p className="text-sm text-muted-foreground mb-6">
-          Select a wallet to connect to ArcSwap
-        </p>
+    <>
+      {/* Backdrop */}
+      <div 
+        className="fixed inset-0 bg-black/50 z-40"
+        onClick={onClose}
+      />
+      
+      {/* Modal */}
+      <div className="fixed inset-0 flex items-center justify-center z-50 pointer-events-none">
+        <div className="bg-card border border-border rounded-lg p-6 max-w-md w-full mx-4 pointer-events-auto shadow-xl">
+          <h2 className="text-xl font-bold text-foreground mb-2">Select Wallet</h2>
+          <p className="text-sm text-muted-foreground mb-6">
+            Choose which wallet to connect
+          </p>
 
-        <div className="space-y-3">
-          {SUPPORTED_WALLETS.map((wallet) => (
-            <button
-              key={wallet.id}
-              onClick={() => onSelect(wallet.id)}
-              disabled={isLoading}
-              className="w-full p-4 border border-border rounded-lg hover:bg-secondary/50 transition-colors disabled:opacity-50 disabled:cursor-not-allowed text-left"
-            >
-              <div className="flex items-center gap-3">
-                <span className="text-2xl">{wallet.icon}</span>
-                <div className="flex-1">
-                  <p className="font-medium text-foreground">{wallet.name}</p>
-                  <p className="text-xs text-muted-foreground">{wallet.description}</p>
+          <div className="space-y-3">
+            {SUPPORTED_WALLETS.map((wallet) => (
+              <button
+                key={wallet.id}
+                onClick={() => handleWalletSelect(wallet.id)}
+                disabled={isLoading}
+                className="w-full p-4 border border-border rounded-lg hover:bg-secondary/50 transition-colors disabled:opacity-50 disabled:cursor-not-allowed text-left bg-background"
+              >
+                <div className="flex items-center gap-3">
+                  <span className="text-3xl">{wallet.icon}</span>
+                  <div className="flex-1">
+                    <p className="font-semibold text-foreground text-base">{wallet.name}</p>
+                    <p className="text-xs text-muted-foreground">{wallet.description}</p>
+                  </div>
+                  {isLoading && (
+                    <span className="animate-spin text-xl">⚙️</span>
+                  )}
                 </div>
-                {isLoading && (
-                  <span className="animate-spin">⚙️</span>
-                )}
-              </div>
-            </button>
-          ))}
-        </div>
+              </button>
+            ))}
+          </div>
 
-        <button
-          onClick={onClose}
-          disabled={isLoading}
-          className="w-full mt-6 py-2 text-muted-foreground hover:text-foreground transition-colors disabled:opacity-50"
-        >
-          Cancel
-        </button>
+          <button
+            onClick={onClose}
+            disabled={isLoading}
+            className="w-full mt-6 py-2 px-4 text-muted-foreground hover:text-foreground transition-colors disabled:opacity-50 text-sm"
+          >
+            Cancel
+          </button>
+        </div>
       </div>
-    </div>
+    </>
   );
 };

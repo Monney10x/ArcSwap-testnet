@@ -14,8 +14,8 @@ export const NavigationHeader: React.FC<NavigationHeaderProps> = ({ currentPage,
   const { address, isConnected, isLoading, isCorrectChain, connect, disconnect, switchNetwork } = useWeb3();
   const [showMenu, setShowMenu] = React.useState(false);
 
-  const handleConnect = async () => {
-    await connect();
+  const handleConnect = async (walletId: string) => {
+    await connect(walletId);
   };
 
   const handleDisconnect = () => {
@@ -49,14 +49,32 @@ export const NavigationHeader: React.FC<NavigationHeaderProps> = ({ currentPage,
           </div>
 
           {!isConnected ? (
-            <Button
-              onClick={handleConnect}
-              disabled={isLoading}
-              className="gap-2"
-            >
-              {isLoading && <span className="animate-spin">⚙️</span>}
-              Connect Wallet
-            </Button>
+            <div className="flex items-center gap-2">
+              <button
+                onClick={() => handleConnect('metamask')}
+                disabled={isLoading}
+                className="px-3 py-2 border border-border rounded-lg hover:bg-secondary/50 transition-colors disabled:opacity-50 flex items-center gap-2 text-sm font-medium"
+              >
+                <span>🦊</span>
+                <span>MetaMask</span>
+              </button>
+              <button
+                onClick={() => handleConnect('okx')}
+                disabled={isLoading}
+                className="px-3 py-2 border border-border rounded-lg hover:bg-secondary/50 transition-colors disabled:opacity-50 flex items-center gap-2 text-sm font-medium"
+              >
+                <span>⬜</span>
+                <span>OKX</span>
+              </button>
+              <button
+                onClick={() => handleConnect('rabby')}
+                disabled={isLoading}
+                className="px-3 py-2 border border-border rounded-lg hover:bg-secondary/50 transition-colors disabled:opacity-50 flex items-center gap-2 text-sm font-medium"
+              >
+                <span>🐰</span>
+                <span>Rabby</span>
+              </button>
+            </div>
           ) : isCorrectChain ? (
             <div className="relative">
               <Button
