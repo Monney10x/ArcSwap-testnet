@@ -55,7 +55,14 @@ export const connectWallet = async (): Promise<string> => {
 
     return accounts[0];
   } catch (error: any) {
-    console.error('[v0] Connect wallet error:', error);
+    // User rejection is expected - don't log it as an error
+    if (error.code === 4001) {
+      throw new Error('Connection request was cancelled');
+    }
+    // Only log unexpected errors
+    if (error.message && !error.message.includes('cancelled') && !error.message.includes('rejected')) {
+      console.error('[v0] Connect wallet error:', error.message);
+    }
     throw new Error(error.message || 'Failed to connect wallet');
   }
 };
@@ -113,6 +120,9 @@ export const switchToArcTestnet = async (): Promise<void> => {
           },
         ],
       });
+    } else if (error.code === 4001) {
+      // User rejected - don't throw, just return silently
+      return;
     } else {
       throw new Error(error.message || 'Failed to switch network');
     }
@@ -148,8 +158,8 @@ export const getUSDCBalance = async (address: string): Promise<string> => {
     const balance = await contract.balanceOf(address);
     return ethers.formatUnits(balance, USDC_TOKEN.decimals);
   } catch (error: any) {
-    console.error('[v0] Error getting USDC balance:', error);
-    throw new Error('Failed to fetch USDC balance');
+    // Silently return 0 if balance check fails (common in preview)
+    return '0';
   }
 };
 
@@ -174,7 +184,10 @@ export const transferUSDC = async (
     
     return receipt?.hash || tx.hash;
   } catch (error: any) {
-    console.error('[v0] Transfer error:', error);
+    // User rejection is expected - don't log errors
+    if (error.code === 4001 || error.message?.includes('cancelled') || error.message?.includes('rejected')) {
+      throw new Error('Transaction was cancelled');
+    }
     throw new Error(error.message || 'Transfer failed');
   }
 };

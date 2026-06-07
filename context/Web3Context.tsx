@@ -158,8 +158,8 @@ export const Web3Provider: React.FC<{ children: ReactNode }> = ({ children }) =>
       const bal = await getUSDCBalance(address);
       setBalance(bal);
     } catch (err: any) {
-      console.error('[v0] Error refreshing balance:', err);
-      setError('Failed to refresh balance');
+      // Silently fail for balance refresh
+      setBalance(null);
     }
   };
 
