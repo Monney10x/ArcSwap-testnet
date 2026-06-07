@@ -106,17 +106,39 @@ export const Web3Provider: React.FC<{ children: ReactNode }> = ({ children }) =>
       setAddress(connectedAddress);
       setIsConnected(true);
 
-      // Switch to Arc Testnet
-      await switchToArcTestnet();
-      const currentChainId = await getCurrentChainId();
-      setChainId(currentChainId);
+      // Get current chain first
+      try {
+        const currentChainId = await getCurrentChainId();
+        setChainId(currentChainId);
+      } catch (chainErr) {
+        // Still continue even if chain check fails
+      }
+
+      // Try to switch to Arc Testnet if not already on it
+      try {
+        await switchToArcTestnet();
+        const updatedChainId = await getCurrentChainId();
+        setChainId(updatedChainId);
+      } catch (switchErr) {
+        // Still continue - user may not have approved network switch
+      }
 
       // Get balance
-      const bal = await getUSDCBalance(connectedAddress);
-      setBalance(bal);
+      try {
+        const bal = await getUSDCBalance(connectedAddress);
+        setBalance(bal);
+      } catch (balErr) {
+        setBalance('0');
+      }
     } catch (err: any) {
-      setError(err.message || 'Failed to connect wallet');
+      // In preview environment without wallet, show helpful error
+      if (err.message?.includes('MetaMask') || err.message?.includes('not installed')) {
+        setError('MetaMask not available. Install MetaMask to connect real wallet.');
+      } else {
+        setError(err.message || 'Failed to connect wallet');
+      }
       setIsConnected(false);
+      setAddress(null);
     } finally {
       setIsLoading(false);
     }
