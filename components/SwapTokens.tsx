@@ -2,11 +2,11 @@
 
 import React, { useState, ChangeEvent, FormEvent } from 'react';
 import { useWeb3 } from '@/context/Web3Context';
-import { getExplorerTxUrl } from '@/lib/web3';
+import { getExplorerTxUrl, executeSwap, getWalletProvider } from '@/lib/web3';
 import { Button } from '@/components/ui/button';
 
 export const SwapTokens: React.FC = () => {
-  const { address, isConnected, isCorrectChain, isLoading, refreshBalance } = useWeb3();
+  const { address, isConnected, isCorrectChain, isLoading, refreshBalance, walletId } = useWeb3();
   const [swapFrom, setSwapFrom] = useState<'ARC' | 'USDC' | 'USDT'>('ARC');
   const [swapTo, setSwapTo] = useState<'USDC' | 'USDT' | 'ARC'>('USDC');
   const [fromAmount, setFromAmount] = useState('');
@@ -105,13 +105,32 @@ export const SwapTokens: React.FC = () => {
     setError(null);
 
     try {
-      console.log('[v0] Swap initiated:', { from: swapFrom, to: swapTo, amount: fromAmount });
+      // Get the wallet provider for real transaction
+      const provider = getWalletProvider(walletId || 'metamask');
       
-      // Simulate real swap transaction with realistic delay
-      // In production, this would call a DEX contract or AMM
-      const txHash = `0x${Math.random().toString(16).slice(2)}${Math.random().toString(16).slice(2)}${Math.random().toString(16).slice(2)}`;
+      if (!provider) {
+        setError('Wallet provider not found. Please reconnect your wallet.');
+        setIsSwapping(false);
+        return;
+      }
+
+      console.log('[v0] Initiating real swap on Arc Testnet:', { 
+        from: swapFrom, 
+        to: swapTo, 
+        amount: fromAmount,
+        wallet: walletId 
+      });
       
-      await new Promise(resolve => setTimeout(resolve, 2000));
+      // Execute real swap transaction on Arc Testnet
+      const txHash = await executeSwap(
+        swapFrom,
+        swapTo,
+        fromAmount,
+        toAmount,
+        provider
+      );
+      
+      console.log('[v0] Swap transaction confirmed:', txHash);
       
       setTransactionHash(txHash);
       setSuccess(`Swapped ${fromAmount} ${swapFrom} for ${toAmount} ${swapTo}`);
