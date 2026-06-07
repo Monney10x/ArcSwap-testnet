@@ -7,6 +7,8 @@ import {
   getCurrentChainId,
   getUSDCBalance,
   isWalletConnected,
+  getWalletProvider,
+  getAvailableWallets,
 } from '@/lib/web3';
 import { ARC_TESTNET } from '@/lib/network';
 
@@ -18,10 +20,14 @@ interface Web3ContextType {
   chainId: number | null;
   isCorrectChain: boolean;
   error: string | null;
-  connect: () => Promise<void>;
+  walletId: string | null;
+  showWalletSelector: boolean;
+  connect: (walletId?: string) => Promise<void>;
   disconnect: () => void;
   switchNetwork: () => Promise<void>;
   refreshBalance: () => Promise<void>;
+  openWalletSelector: () => void;
+  closeWalletSelector: () => void;
 }
 
 const Web3Context = createContext<Web3ContextType | undefined>(undefined);
@@ -33,6 +39,8 @@ export const Web3Provider: React.FC<{ children: ReactNode }> = ({ children }) =>
   const [balance, setBalance] = useState<string | null>(null);
   const [chainId, setChainId] = useState<number | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [walletId, setWalletId] = useState<string | null>(null);
+  const [showWalletSelector, setShowWalletSelector] = useState(false);
 
   const isCorrectChain = chainId === ARC_TESTNET.id;
 
@@ -98,17 +106,30 @@ export const Web3Provider: React.FC<{ children: ReactNode }> = ({ children }) =>
     };
   }, []);
 
-  const connect = async () => {
+  const connect = async (selectedWalletId: string = 'metamask') => {
     setIsLoading(true);
     setError(null);
     try {
-      const connectedAddress = await connectWallet();
+      const walletProvider = getWalletProvider(selectedWalletId);
+      
+      if (!walletProvider) {
+        const walletNames = { metamask: 'MetaMask', okx: 'OKX Wallet', rabby: 'Rabby' };
+        setError(`${walletNames[selectedWalletId as keyof typeof walletNames] || 'Wallet'} not installed`);
+        setIsConnected(false);
+        setShowWalletSelector(false);
+        setIsLoading(false);
+        return;
+      }
+
+      const connectedAddress = await connectWallet(selectedWalletId);
       setAddress(connectedAddress);
       setIsConnected(true);
+      setWalletId(selectedWalletId);
+      setShowWalletSelector(false);
 
       // Get current chain first
       try {
-        const currentChainId = await getCurrentChainId();
+        const currentChainId = await getCurrentChainId(walletProvider);
         setChainId(currentChainId);
       } catch (chainErr) {
         // Still continue even if chain check fails
@@ -116,8 +137,8 @@ export const Web3Provider: React.FC<{ children: ReactNode }> = ({ children }) =>
 
       // Try to switch to Arc Testnet if not already on it
       try {
-        await switchToArcTestnet();
-        const updatedChainId = await getCurrentChainId();
+        await switchToArcTestnet(walletProvider);
+        const updatedChainId = await getCurrentChainId(walletProvider);
         setChainId(updatedChainId);
       } catch (switchErr) {
         // Still continue - user may not have approved network switch
@@ -132,8 +153,8 @@ export const Web3Provider: React.FC<{ children: ReactNode }> = ({ children }) =>
       }
     } catch (err: any) {
       // In preview environment without wallet, show helpful error
-      if (err.message?.includes('MetaMask') || err.message?.includes('not installed')) {
-        setError('MetaMask not available. Install MetaMask to connect real wallet.');
+      if (err.message?.includes('not installed')) {
+        setError(err.message);
       } else {
         setError(err.message || 'Failed to connect wallet');
       }
@@ -149,6 +170,7 @@ export const Web3Provider: React.FC<{ children: ReactNode }> = ({ children }) =>
     setIsConnected(false);
     setBalance(null);
     setChainId(null);
+    setWalletId(null);
     setError(null);
   };
 
@@ -193,10 +215,14 @@ export const Web3Provider: React.FC<{ children: ReactNode }> = ({ children }) =>
         chainId,
         isCorrectChain,
         error,
+        walletId,
+        showWalletSelector,
         connect,
         disconnect,
         switchNetwork,
         refreshBalance,
+        openWalletSelector: () => setShowWalletSelector(true),
+        closeWalletSelector: () => setShowWalletSelector(false),
       }}
     >
       {children}

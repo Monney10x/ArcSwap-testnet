@@ -1,48 +1,91 @@
 import { ethers } from 'ethers';
 import { ARC_TESTNET, RPC_URL, USDC_TOKEN } from './network';
 
+// Get provider for a specific wallet
+export const getWalletProvider = (walletId: string): any => {
+  if (typeof window === 'undefined') return null;
+  
+  switch (walletId) {
+    case 'metamask':
+      return window.ethereum;
+    case 'okx':
+      return (window as any).okxwallet;
+    case 'rabby':
+      return (window as any).rabby;
+    default:
+      return window.ethereum;
+  }
+};
+
+// Get all available wallets
+export const getAvailableWallets = (): string[] => {
+  if (typeof window === 'undefined') return [];
+  
+  const available: string[] = [];
+  
+  if (window.ethereum) {
+    available.push('metamask');
+  }
+  if ((window as any).okxwallet) {
+    available.push('okx');
+  }
+  if ((window as any).rabby) {
+    available.push('rabby');
+  }
+  
+  return available;
+};
+
 // Get provider
 export const getProvider = () => {
   return new ethers.JsonRpcProvider(RPC_URL);
 };
 
-// Get signer from window.ethereum
-export const getSigner = async () => {
-  if (!window.ethereum) {
-    throw new Error('MetaMask is not installed');
+// Get signer from window.ethereum (or selected wallet)
+export const getSigner = async (walletProvider?: any) => {
+  const provider = walletProvider || window.ethereum;
+  
+  if (!provider) {
+    throw new Error('No Web3 wallet is installed');
   }
-  const provider = new ethers.BrowserProvider(window.ethereum);
-  return provider.getSigner();
+  const ethersProvider = new ethers.BrowserProvider(provider);
+  return ethersProvider.getSigner();
 };
 
 // Check if wallet is connected
-export const isWalletConnected = async (): Promise<string | null> => {
-  if (typeof window === 'undefined' || !window.ethereum) return null;
+export const isWalletConnected = async (walletProvider?: any): Promise<string | null> => {
+  if (typeof window === 'undefined') return null;
+  
+  const provider = walletProvider || window.ethereum;
+  
+  if (!provider) return null;
   
   try {
-    const accounts = await window.ethereum.request({
+    const accounts = await provider.request({
       method: 'eth_accounts',
     }) as string[];
     
     return accounts.length > 0 ? accounts[0] : null;
   } catch (error) {
-    console.log('[v0] Wallet connection check: No wallet provider available');
     return null;
   }
 };
 
-// Connect wallet
-export const connectWallet = async (): Promise<string> => {
+// Connect wallet with specific provider
+export const connectWallet = async (walletId: string = 'metamask'): Promise<string> => {
   if (typeof window === 'undefined') {
     throw new Error('This application requires a browser environment');
   }
 
-  if (!window.ethereum) {
-    throw new Error('MetaMask or another Web3 wallet is not installed. Please install MetaMask to continue.');
+  const walletProvider = getWalletProvider(walletId);
+
+  if (!walletProvider) {
+    const walletNames = { metamask: 'MetaMask', okx: 'OKX Wallet', rabby: 'Rabby' };
+    throw new Error(`${walletNames[walletId as keyof typeof walletNames] || 'Wallet'} is not installed. Please install it to continue.`);
   }
 
   try {
-    const accounts = await window.ethereum.request({
+    const accounts = await walletProvider.request({
       method: 'eth_requestAccounts',
     }) as string[];
 
@@ -50,8 +93,13 @@ export const connectWallet = async (): Promise<string> => {
       throw new Error('No accounts found');
     }
 
+    // Store selected wallet ID
+    if (typeof window !== 'undefined') {
+      localStorage.setItem('selectedWalletId', walletId);
+    }
+
     // Automatically add Arc Testnet network after wallet connection
-    await addArcNetwork();
+    await addArcNetwork(walletProvider);
 
     return accounts[0];
   } catch (error: any) {
@@ -68,13 +116,19 @@ export const connectWallet = async (): Promise<string> => {
 };
 
 // Add Arc Testnet network to wallet
-export const addArcNetwork = async (): Promise<void> => {
-  if (typeof window === 'undefined' || !window.ethereum) {
+export const addArcNetwork = async (walletProvider?: any): Promise<void> => {
+  if (typeof window === 'undefined') {
+    throw new Error('Web3 provider not available');
+  }
+
+  const provider = walletProvider || window.ethereum;
+  
+  if (!provider) {
     throw new Error('Web3 provider not available');
   }
 
   try {
-    await window.ethereum.request({
+    await provider.request({
       method: 'wallet_addEthereumChain',
       params: [
         {
@@ -95,20 +149,26 @@ export const addArcNetwork = async (): Promise<void> => {
 };
 
 // Switch to Arc Testnet
-export const switchToArcTestnet = async (): Promise<void> => {
-  if (typeof window === 'undefined' || !window.ethereum) {
+export const switchToArcTestnet = async (walletProvider?: any): Promise<void> => {
+  if (typeof window === 'undefined') {
+    throw new Error('Web3 provider not available');
+  }
+
+  const provider = walletProvider || window.ethereum;
+  
+  if (!provider) {
     throw new Error('Web3 provider not available');
   }
 
   try {
-    await window.ethereum.request({
+    await provider.request({
       method: 'wallet_switchEthereumChain',
       params: [{ chainId: '0x' + ARC_TESTNET.id.toString(16) }],
     });
   } catch (error: any) {
     // If network doesn't exist, add it
     if (error.code === 4902) {
-      await window.ethereum.request({
+      await provider.request({
         method: 'wallet_addEthereumChain',
         params: [
           {
@@ -130,13 +190,19 @@ export const switchToArcTestnet = async (): Promise<void> => {
 };
 
 // Get current chain ID
-export const getCurrentChainId = async (): Promise<number> => {
-  if (typeof window === 'undefined' || !window.ethereum) {
+export const getCurrentChainId = async (walletProvider?: any): Promise<number> => {
+  if (typeof window === 'undefined') {
+    throw new Error('Web3 provider not available');
+  }
+
+  const provider = walletProvider || window.ethereum;
+  
+  if (!provider) {
     throw new Error('Web3 provider not available');
   }
 
   try {
-    const chainId = await window.ethereum.request({
+    const chainId = await provider.request({
       method: 'eth_chainId',
     }) as string;
     
