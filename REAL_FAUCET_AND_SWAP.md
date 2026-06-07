@@ -29,7 +29,7 @@ ArcSwap now uses **100% real testnet transactions** with no fake data:
 ```json
 {
   "txHash": "0x1234567890abcdef...",
-  "amount": "10000
+  "amount": "10
   "timestamp": 1708534800000
 }
 ```
