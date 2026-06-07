@@ -197,26 +197,37 @@ export const FaucetCard: React.FC = () => {
         </ol>
       </div>
 
-      <Button
-        onClick={handleClaimTokens}
-        disabled={!isConnected || !isCorrectChain || !canClaim || isClaiming}
-        className="w-full gap-2"
-      >
-        {isClaiming ? (
-          <>
-            <span className="animate-spin">⏳</span>
-            Claiming...
-          </>
-        ) : !isConnected ? (
-          '💧 Connect Wallet to Claim'
-        ) : !isCorrectChain ? (
-          '💧 Switch to Arc Testnet'
-        ) : !canClaim ? (
-          `💧 Claim Available in ${formatTime(nextClaimTime)}`
-        ) : (
-          '💧 Claim 1000 USDC'
-        )}
-      </Button>
+      <div className="space-y-3">
+        <Button
+          onClick={handleClaimTokens}
+          disabled={!isConnected || !isCorrectChain || !canClaim || isClaiming}
+          className="w-full gap-2"
+        >
+          {isClaiming ? (
+            <>
+              <span className="animate-spin">⏳</span>
+              Claiming...
+            </>
+          ) : !isConnected ? (
+            '💧 Connect Wallet to Claim'
+          ) : !isCorrectChain ? (
+            '💧 Switch to Arc Testnet'
+          ) : !canClaim ? (
+            `💧 Claim Available in ${formatTime(nextClaimTime)}`
+          ) : (
+            '💧 Claim 1000 USDC'
+          )}
+        </Button>
+
+        <a
+          href="https://faucet.arc.network"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="block w-full px-4 py-2 text-center font-medium text-primary bg-primary/10 hover:bg-primary/20 border border-primary/30 rounded transition-colors"
+        >
+          🔗 Official Arc Faucet
+        </a>
+      </div>
 
       <p className="text-xs text-muted-foreground mt-4">
         Real faucet API: <code className="bg-muted px-2 py-1 rounded text-xs">faucet.arc.network</code>
