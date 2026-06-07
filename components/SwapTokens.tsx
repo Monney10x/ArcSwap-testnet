@@ -6,15 +6,18 @@ import { getExplorerTxUrl, executeSwap, getWalletProvider } from '@/lib/web3';
 import { Button } from '@/components/ui/button';
 
 export const SwapTokens: React.FC = () => {
-  const { address, isConnected, isCorrectChain, isLoading, refreshBalance, walletId } = useWeb3();
-  const [swapFrom, setSwapFrom] = useState<'ARC' | 'USDC' | 'USDT'>('ARC');
-  const [swapTo, setSwapTo] = useState<'USDC' | 'USDT' | 'ARC'>('USDC');
+  const { address, isConnected, isCorrectChain, isLoading, refreshBalance, walletId, balance } = useWeb3();
+  const [swapFrom, setSwapFrom] = useState<'ARC' | 'USDC' | 'USDT'>('USDC');
+  const [swapTo, setSwapTo] = useState<'USDC' | 'USDT' | 'ARC'>('ARC');
   const [fromAmount, setFromAmount] = useState('');
   const [toAmount, setToAmount] = useState('');
   const [isSwapping, setIsSwapping] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [success, setSuccess] = useState<string | null>(null);
   const [transactionHash, setTransactionHash] = useState<string | null>(null);
+
+  // Get real balance from wallet
+  const realBalance = parseFloat(balance) || 0;
 
   // Exchange rates
   const exchangeRates: Record<string, Record<string, number>> = {
@@ -38,8 +41,7 @@ export const SwapTokens: React.FC = () => {
   };
 
   const handlePercentage = (percentage: number) => {
-    const maxAmount = 100;
-    const amount = (maxAmount * percentage / 100).toFixed(6);
+    const amount = (realBalance * percentage / 100).toFixed(6);
     setFromAmount(amount);
     setError(null);
 
@@ -89,6 +91,11 @@ export const SwapTokens: React.FC = () => {
 
     if (parseFloat(fromAmount) <= 0) {
       setError('Amount must be greater than 0');
+      return false;
+    }
+
+    if (parseFloat(fromAmount) > realBalance) {
+      setError(`Insufficient balance. You have ${realBalance.toFixed(6)} ${swapFrom}`);
       return false;
     }
 
@@ -164,7 +171,16 @@ export const SwapTokens: React.FC = () => {
           <p className="text-sm text-red-900">Please switch to Arc Testnet</p>
         </div>
       ) : (
-        <form onSubmit={handleSubmit} className="space-y-4">
+        <>
+          {/* Balance Display */}
+          <div className="mb-4 bg-blue-50 border border-blue-200 rounded-lg p-3">
+            <div className="flex justify-between items-center">
+              <span className="text-sm text-blue-900 font-medium">Your {swapFrom} Balance</span>
+              <span className="text-lg font-bold text-blue-900">{realBalance.toFixed(6)} {swapFrom}</span>
+            </div>
+          </div>
+
+          <form onSubmit={handleSubmit} className="space-y-4">
           {/* From Section */}
           <div>
             <label className="block text-sm font-medium text-foreground mb-2">From</label>
@@ -207,25 +223,25 @@ export const SwapTokens: React.FC = () => {
                 type="button"
                 onClick={() => handlePercentage(25)}
                 className="flex-1 px-2 py-1 text-xs font-medium bg-secondary text-muted-foreground rounded hover:bg-secondary/80 transition-colors"
-                disabled={isSwapping}
+                disabled={isSwapping || realBalance === 0}
               >
-                25%
+                25% ({(realBalance * 0.25).toFixed(2)})
               </button>
               <button
                 type="button"
                 onClick={() => handlePercentage(50)}
                 className="flex-1 px-2 py-1 text-xs font-medium bg-secondary text-muted-foreground rounded hover:bg-secondary/80 transition-colors"
-                disabled={isSwapping}
+                disabled={isSwapping || realBalance === 0}
               >
-                50%
+                50% ({(realBalance * 0.5).toFixed(2)})
               </button>
               <button
                 type="button"
                 onClick={() => handlePercentage(100)}
                 className="flex-1 px-2 py-1 text-xs font-medium bg-secondary text-muted-foreground rounded hover:bg-secondary/80 transition-colors"
-                disabled={isSwapping}
+                disabled={isSwapping || realBalance === 0}
               >
-                100%
+                100% ({realBalance.toFixed(2)})
               </button>
             </div>
           </div>
@@ -313,13 +329,20 @@ export const SwapTokens: React.FC = () => {
 
           <Button
             type="submit"
-            disabled={isSwapping || isLoading || !fromAmount || !toAmount}
+            disabled={isSwapping || isLoading || !fromAmount || !toAmount || realBalance === 0}
             className="w-full gap-2"
           >
             {isSwapping && <span className="animate-spin">⏳</span>}
-            {isSwapping ? 'Swapping...' : `Swap ${swapFrom} for ${swapTo}`}
+            {isSwapping ? 'Swapping...' : fromAmount ? `Swap ${fromAmount} ${swapFrom} → ${toAmount} ${swapTo}` : `Swap ${swapFrom} for ${swapTo}`}
           </Button>
+
+          {fromAmount && realBalance > 0 && (
+            <div className="text-xs text-muted-foreground text-center">
+              Remaining after swap: <span className="font-semibold">{(realBalance - parseFloat(fromAmount)).toFixed(6)} {swapFrom}</span>
+            </div>
+          )}
         </form>
+        </>
       )}
     </div>
   );
