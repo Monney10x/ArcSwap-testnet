@@ -39,7 +39,7 @@ export const Web3Provider: React.FC<{ children: ReactNode }> = ({ children }) =>
   // Check if wallet is already connected
   useEffect(() => {
     const checkWalletConnection = async () => {
-      setIsLoading(true);
+      // Don't set loading state during initial check - only for user actions
       try {
         const connectedAddress = await isWalletConnected();
         if (connectedAddress) {
@@ -57,9 +57,7 @@ export const Web3Provider: React.FC<{ children: ReactNode }> = ({ children }) =>
           }
         }
       } catch (err: any) {
-        console.log('[v0] Wallet check: No provider available - this is normal in preview');
-      } finally {
-        setIsLoading(false);
+        // Silently fail on initial check
       }
     };
 
