@@ -3,6 +3,7 @@
 import React, { useState, useEffect } from 'react';
 import { useWeb3 } from '@/context/Web3Context';
 import { claimFromFaucet, getFaucetStatus, getExplorerTxUrl } from '@/lib/web3';
+import { FAUCET_URL } from '@/lib/network';
 import { Button } from '@/components/ui/button';
 
 export const FaucetCard: React.FC = () => {
@@ -220,17 +221,17 @@ export const FaucetCard: React.FC = () => {
         </Button>
 
         <a
-          href="https://faucet.arc.network"
+          href={FAUCET_URL}
           target="_blank"
           rel="noopener noreferrer"
           className="block w-full px-4 py-2 text-center font-medium text-primary bg-primary/10 hover:bg-primary/20 border border-primary/30 rounded transition-colors"
         >
-          🔗 Official Arc Faucet
+          🔗 Official Circle Faucet
         </a>
       </div>
 
       <p className="text-xs text-muted-foreground mt-4">
-        Real faucet API: <code className="bg-muted px-2 py-1 rounded text-xs">faucet.arc.network</code>
+        Official faucet: <code className="bg-muted px-2 py-1 rounded text-xs">faucet.circle.com</code>
         <br />
         Claim limit: 1000 USDC per wallet every 24 hours
       </p>
