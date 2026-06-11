@@ -17,10 +17,17 @@ export const FaucetCard: React.FC = () => {
         <div className="text-2xl">💧</div>
       </div>
 
-      <div className="bg-blue-50 border border-blue-200 rounded-lg p-3 mb-4">
-        <p className="text-sm text-blue-900">
-          Click the button below to claim 1000 USDC from the official Circle faucet
-        </p>
+      <div className="bg-blue-50 border border-blue-200 rounded-lg p-4 mb-4">
+        <p className="text-sm font-semibold text-blue-900 mb-3">How to Claim Tokens:</p>
+        <ol className="text-sm text-blue-800 space-y-2 list-decimal list-inside">
+          <li>Click the button below</li>
+          <li>You will be taken to faucet.circle.com</li>
+          <li>Connect your wallet (MetaMask, OKX, or Rabby)</li>
+          <li>Make sure you are on Arc Testnet network</li>
+          <li>Click "Claim" or "Get Tokens"</li>
+          <li>Wait for confirmation - tokens will arrive in seconds</li>
+          <li>Check your wallet balance to see the new tokens</li>
+        </ol>
       </div>
 
       <a
