@@ -154,29 +154,22 @@ export const SwapTokens: React.FC = () => {
   };
 
   return (
-    <div className="bg-card border border-border rounded-lg p-6 hover:shadow-md transition-shadow">
-      <div className="mb-6">
-        <h3 className="text-lg font-semibold text-foreground mb-1">Swap Tokens</h3>
-        <p className="text-sm text-muted-foreground">
-          Exchange ARC, USDC, and USDT tokens
-        </p>
-      </div>
-
+    <div className="space-y-6">
       {!isConnected ? (
-        <div className="bg-amber-50 border border-amber-200 rounded-lg p-4 text-center">
-          <p className="text-sm text-amber-900">Connect your wallet to swap tokens</p>
+        <div className="glassmorphic cyan-glow rounded-lg p-4 text-center border border-cyan-500/20">
+          <p className="text-sm text-foreground">Connect your wallet to swap tokens</p>
         </div>
       ) : !isCorrectChain ? (
-        <div className="bg-red-50 border border-red-200 rounded-lg p-4 text-center">
-          <p className="text-sm text-red-900">Please switch to Arc Testnet</p>
+        <div className="glassmorphic rounded-lg p-4 text-center border border-red-500/20" style={{boxShadow: '0 0 20px rgba(255, 68, 68, 0.1)'}}>
+          <p className="text-sm text-foreground">Please switch to Arc Testnet</p>
         </div>
       ) : (
         <>
           {/* Balance Display */}
-          <div className="mb-4 bg-blue-50 border border-blue-200 rounded-lg p-3">
+          <div className="glassmorphic cyan-glow rounded-lg p-4">
             <div className="flex justify-between items-center">
-              <span className="text-sm text-blue-900 font-medium">Your {swapFrom} Balance</span>
-              <span className="text-lg font-bold text-blue-900">{realBalance.toFixed(6)} {swapFrom}</span>
+              <span className="text-sm text-foreground/80 font-medium">Your {swapFrom} Balance</span>
+              <span className="text-lg font-bold bg-gradient-to-r from-cyan-400 to-violet-400 bg-clip-text text-transparent">{realBalance.toFixed(6)} {swapFrom}</span>
             </div>
           </div>
 
@@ -247,11 +240,11 @@ export const SwapTokens: React.FC = () => {
           </div>
 
           {/* Swap Direction Button */}
-          <div className="flex justify-center">
+          <div className="flex justify-center py-2">
             <button
               type="button"
               onClick={handleSwapDirection}
-              className="bg-primary text-primary-foreground p-2 rounded-full hover:bg-primary/90 transition-colors"
+              className="swap-arrow neon-button text-white p-3 rounded-full font-bold text-xl disabled:opacity-50 disabled:cursor-not-allowed"
               disabled={isSwapping}
             >
               ⇅
@@ -327,14 +320,14 @@ export const SwapTokens: React.FC = () => {
             </div>
           )}
 
-          <Button
+          <button
             type="submit"
             disabled={isSwapping || isLoading || !fromAmount || !toAmount || realBalance === 0}
-            className="w-full gap-2"
+            className="pill-button w-full gap-2 text-white disabled:opacity-50 disabled:cursor-not-allowed"
           >
-            {isSwapping && <span className="animate-spin">⏳</span>}
+            {isSwapping && <span className="animate-spin inline-block mr-2">⏳</span>}
             {isSwapping ? 'Swapping...' : fromAmount ? `Swap ${fromAmount} ${swapFrom} → ${toAmount} ${swapTo}` : `Swap ${swapFrom} for ${swapTo}`}
-          </Button>
+          </button>
 
           {fromAmount && realBalance > 0 && (
             <div className="text-xs text-muted-foreground text-center">
