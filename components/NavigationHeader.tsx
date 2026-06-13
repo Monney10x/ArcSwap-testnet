@@ -41,10 +41,12 @@ export const NavigationHeader: React.FC<NavigationHeaderProps> = ({ currentPage,
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Top row: Logo and Wallet */}
         <div className="py-4 flex justify-between items-center border-b border-border/50">
-          <div className="flex items-center gap-2">
-            <div className="w-8 h-8 bg-gradient-to-br from-blue-400 to-blue-600 rounded-lg flex items-center justify-center">
-              <span className="text-white font-bold text-sm">A</span>
-            </div>
+          <div className="flex items-center gap-3">
+            <img 
+              src="/arc-logo.png" 
+              alt="Arc Network" 
+              className="w-10 h-10 object-contain"
+            />
             <h1 className="text-xl font-bold text-foreground">ArcSwap</h1>
           </div>
 
