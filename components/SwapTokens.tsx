@@ -323,10 +323,22 @@ export const SwapTokens: React.FC = () => {
           <button
             type="submit"
             disabled={isSwapping || isLoading || !fromAmount || !toAmount || realBalance === 0}
-            className="pill-button w-full gap-2 text-white disabled:opacity-50 disabled:cursor-not-allowed"
+            className="pill-button w-full text-white font-bold"
           >
-            {isSwapping && <span className="animate-spin inline-block mr-2">⏳</span>}
-            {isSwapping ? 'Swapping...' : fromAmount ? `Swap ${fromAmount} ${swapFrom} → ${toAmount} ${swapTo}` : `Swap ${swapFrom} for ${swapTo}`}
+            {isSwapping ? (
+              <span className="flex items-center justify-center gap-2">
+                <span className="animate-spin">⏳</span>
+                Swapping...
+              </span>
+            ) : fromAmount ? (
+              <span className="flex items-center justify-center gap-2">
+                <span>{swapFrom}</span>
+                <span>→</span>
+                <span>{swapTo}</span>
+              </span>
+            ) : (
+              `Swap ${swapFrom} for ${swapTo}`
+            )}
           </button>
 
           {fromAmount && realBalance > 0 && (
