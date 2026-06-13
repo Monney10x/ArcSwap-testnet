@@ -3,6 +3,7 @@ import type { Metadata } from 'next'
 import { Geist, Geist_Mono } from 'next/font/google'
 import './globals.css'
 import { Web3Provider } from '@/context/Web3Context'
+import { ThreeDBackground } from '@/components/ThreeDBackground'
 
 const geistSans = Geist({ variable: '--font-geist-sans', subsets: ['latin'] })
 const geistMono = Geist_Mono({
@@ -40,10 +41,13 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={`${geistSans.variable} ${geistMono.variable}`}>
-      <body className="font-sans antialiased bg-background text-foreground">
-        <Web3Provider>
-          {children}
-        </Web3Provider>
+      <body className="font-sans antialiased bg-background text-foreground relative overflow-x-hidden">
+        <ThreeDBackground />
+        <div className="relative z-10">
+          <Web3Provider>
+            {children}
+          </Web3Provider>
+        </div>
         {process.env.NODE_ENV === 'production' && <Analytics />}
       </body>
     </html>
