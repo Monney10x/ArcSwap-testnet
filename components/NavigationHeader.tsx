@@ -51,11 +51,11 @@ export const NavigationHeader: React.FC<NavigationHeaderProps> = ({ currentPage,
           </div>
 
           {!isConnected ? (
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-3">
               <button
                 onClick={() => handleConnect('metamask')}
                 disabled={isLoading}
-                className="px-3 py-2 border border-border rounded-lg hover:bg-secondary/50 transition-colors disabled:opacity-50 flex items-center gap-2 text-sm font-medium"
+                className="px-4 py-2.5 bg-gradient-to-r from-cyan-500 to-cyan-600 text-white rounded-lg hover:from-cyan-400 hover:to-cyan-500 transition-all shadow-lg shadow-cyan-500/40 hover:shadow-cyan-500/60 disabled:opacity-50 flex items-center gap-2 text-sm font-semibold"
               >
                 <span>🦊</span>
                 <span>MetaMask</span>
@@ -63,7 +63,7 @@ export const NavigationHeader: React.FC<NavigationHeaderProps> = ({ currentPage,
               <button
                 onClick={() => handleConnect('okx')}
                 disabled={isLoading}
-                className="px-3 py-2 border border-border rounded-lg hover:bg-secondary/50 transition-colors disabled:opacity-50 flex items-center gap-2 text-sm font-medium"
+                className="px-4 py-2.5 bg-gradient-to-r from-violet-600 to-violet-700 text-white rounded-lg hover:from-violet-500 hover:to-violet-600 transition-all shadow-lg shadow-violet-500/40 hover:shadow-violet-500/60 disabled:opacity-50 flex items-center gap-2 text-sm font-semibold"
               >
                 <span>⬜</span>
                 <span>OKX</span>
@@ -71,7 +71,7 @@ export const NavigationHeader: React.FC<NavigationHeaderProps> = ({ currentPage,
               <button
                 onClick={() => handleConnect('rabby')}
                 disabled={isLoading}
-                className="px-3 py-2 border border-border rounded-lg hover:bg-secondary/50 transition-colors disabled:opacity-50 flex items-center gap-2 text-sm font-medium"
+                className="px-4 py-2.5 bg-gradient-to-r from-pink-500 to-pink-600 text-white rounded-lg hover:from-pink-400 hover:to-pink-500 transition-all shadow-lg shadow-pink-500/40 hover:shadow-pink-500/60 disabled:opacity-50 flex items-center gap-2 text-sm font-semibold"
               >
                 <span>🐰</span>
                 <span>Rabby</span>
@@ -123,8 +123,8 @@ export const NavigationHeader: React.FC<NavigationHeaderProps> = ({ currentPage,
               onClick={() => onPageChange(item.id)}
               className={`px-4 py-3 font-medium text-sm transition-colors whitespace-nowrap border-b-2 ${
                 currentPage === item.id
-                  ? 'border-primary text-primary'
-                  : 'border-transparent text-muted-foreground hover:text-foreground'
+                  ? 'border-cyan-500 text-cyan-400 shadow-lg shadow-cyan-500/20'
+                  : 'border-transparent text-muted-foreground hover:text-cyan-300'
               }`}
             >
               {item.label}

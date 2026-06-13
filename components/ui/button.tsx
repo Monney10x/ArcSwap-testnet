@@ -8,16 +8,16 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
-        default: 'bg-primary text-primary-foreground [a]:hover:bg-primary/80',
+        default: 'bg-gradient-to-r from-cyan-500 to-cyan-600 text-white font-semibold shadow-lg shadow-cyan-500/50 hover:shadow-cyan-500/70 hover:from-cyan-400 hover:to-cyan-500 [a]:hover:opacity-90',
         outline:
-          'border-border bg-background hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground dark:border-input dark:bg-input/30 dark:hover:bg-input/50',
+          'border-2 border-cyan-500/50 bg-background/40 backdrop-blur hover:bg-cyan-500/10 hover:text-cyan-300 aria-expanded:bg-cyan-500/20 aria-expanded:text-cyan-300 dark:border-cyan-400/30 dark:bg-input/20 dark:hover:bg-cyan-500/20 shadow-lg shadow-cyan-500/20',
         secondary:
-          'bg-secondary text-secondary-foreground hover:bg-secondary/80 aria-expanded:bg-secondary aria-expanded:text-secondary-foreground',
+          'bg-gradient-to-r from-violet-600 to-violet-700 text-white font-semibold shadow-lg shadow-violet-500/40 hover:shadow-violet-500/60 hover:from-violet-500 hover:to-violet-600 aria-expanded:opacity-90',
         ghost:
-          'hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground dark:hover:bg-muted/50',
+          'text-cyan-300 hover:bg-cyan-500/20 hover:text-cyan-200 aria-expanded:bg-cyan-500/30 aria-expanded:text-cyan-100 dark:hover:bg-cyan-500/15 font-medium',
         destructive:
-          'bg-destructive/10 text-destructive hover:bg-destructive/20 focus-visible:border-destructive/40 focus-visible:ring-destructive/20 dark:bg-destructive/20 dark:hover:bg-destructive/30 dark:focus-visible:ring-destructive/40',
-        link: 'text-primary underline-offset-4 hover:underline',
+          'bg-red-600/80 text-white hover:bg-red-500 focus-visible:border-red-400 focus-visible:ring-red-500/30 dark:bg-red-700 dark:hover:bg-red-600 dark:focus-visible:ring-red-500/40 shadow-lg shadow-red-500/30',
+        link: 'text-cyan-400 underline-offset-4 hover:text-cyan-300 hover:underline font-medium',
       },
       size: {
         default:
