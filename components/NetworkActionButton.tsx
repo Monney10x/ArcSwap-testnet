@@ -34,15 +34,14 @@ export const NetworkActionButton: React.FC = () => {
         onClick={handleDisconnectAndAddNetwork}
         disabled={isProcessing || isLoading || isCorrectChain}
         style={{
-          fontFamily: 'var(--font-poppins), sans-serif',
-          paddingLeft: '192px',
-          paddingRight: '9px',
-          fontSize: '18px',
-          fontWeight: 400,
-          flexDirection: 'column',
-          gap: '0px'
+          fontFamily: 'system-ui',
+          paddingLeft: '1px',
+          paddingRight: '0px',
+          fontWeight: 600,
+          gap: '4px',
+          boxShadow: '0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1)'
         }}
-        className="group/button inline-flex shrink-0 items-center justify-center rounded-lg bg-clip-padding whitespace-nowrap transition-all outline-none select-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 active:not-aria-[haspopup]:translate-y-px disabled:pointer-events-none disabled:opacity-50 border-2 border-cyan-500/50 bg-background/40 backdrop-blur hover:bg-cyan-500/10 hover:text-cyan-300 aria-expanded:bg-cyan-500/20 aria-expanded:text-cyan-300 dark:border-cyan-400/30 dark:bg-input/20 dark:hover:bg-cyan-500/20 shadow-lg shadow-cyan-500/20 h-9"
+        className="group/button inline-flex shrink-0 items-center justify-center rounded-lg bg-clip-padding whitespace-nowrap transition-all outline-none select-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 active:not-aria-[haspopup]:translate-y-px disabled:pointer-events-none disabled:opacity-50 border-2 border-cyan-500/50 bg-background/40 backdrop-blur hover:bg-cyan-500/10 hover:text-cyan-300 aria-expanded:bg-cyan-500/20 aria-expanded:text-cyan-300 dark:border-cyan-400/30 dark:bg-input/20 dark:hover:bg-cyan-500/20 h-9"
       >
         {isProcessing && <span className="animate-spin">⚙️</span>}
         {!isCorrectChain ? (
