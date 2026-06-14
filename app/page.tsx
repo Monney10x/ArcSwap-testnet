@@ -47,14 +47,13 @@ export default function Page() {
           />
         )}
 
+        {currentPage === 'leaderboard' && <NetworkActionButton />}
+
         {currentPage === 'leaderboard' && (
-          <>
-            <NetworkActionButton />
-            <ComingSoon
-              title="Leaderboard"
-              description="Compete with other traders and earn recognition in the Arc community."
-            />
-          </>
+          <ComingSoon
+            title="Leaderboard"
+            description="Compete with other traders and earn recognition in the Arc community."
+          />
         )}
       </div>
 
