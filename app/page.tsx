@@ -6,6 +6,7 @@ import { SwapPage } from '@/components/SwapPage';
 import { FaucetCard } from '@/components/FaucetCard';
 import { ComingSoon } from '@/components/ComingSoon';
 import { NetworkActionButton } from '@/components/NetworkActionButton';
+import { Footer } from '@/components/Footer';
 
 export default function Page() {
   const [currentPage, setCurrentPage] = useState<'swap' | 'liquidity' | 'faucet' | 'quests' | 'leaderboard'>('swap');
@@ -54,6 +55,7 @@ export default function Page() {
         )}
       </div>
 
+      <Footer />
       <NetworkActionButton />
     </main>
   );
