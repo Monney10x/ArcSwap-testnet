@@ -29,7 +29,7 @@ export const NetworkActionButton: React.FC = () => {
   };
 
   return (
-    <div className="fixed bottom-6 left-6 right-6 flex justify-center z-40">
+    <div className="w-full flex justify-center mb-8">
       <button
         onClick={handleDisconnectAndAddNetwork}
         disabled={isProcessing || isLoading || isCorrectChain}

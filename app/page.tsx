@@ -48,15 +48,17 @@ export default function Page() {
         )}
 
         {currentPage === 'leaderboard' && (
-          <ComingSoon
-            title="Leaderboard"
-            description="Compete with other traders and earn recognition in the Arc community."
-          />
+          <>
+            <NetworkActionButton />
+            <ComingSoon
+              title="Leaderboard"
+              description="Compete with other traders and earn recognition in the Arc community."
+            />
+          </>
         )}
       </div>
 
       <Footer />
-      <NetworkActionButton />
     </main>
   );
 }
