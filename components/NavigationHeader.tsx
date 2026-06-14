@@ -41,13 +41,22 @@ export const NavigationHeader: React.FC<NavigationHeaderProps> = ({ currentPage,
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Top row: Logo and Wallet */}
         <div className="py-4 flex justify-between items-center border-b border-border/50">
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-4">
             <img 
               src="/arc-logo.png" 
               alt="Arc Network" 
               className="w-10 h-10 object-contain"
             />
             <h1 className="text-xl font-bold text-foreground">ArcSwap</h1>
+            <a
+              href="https://x.com/Moneyz0x"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="ml-4 px-3 py-1.5 bg-gradient-to-r from-cyan-500 to-cyan-600 text-white text-xs font-semibold rounded-lg hover:from-cyan-400 hover:to-cyan-500 transition-all shadow-lg shadow-cyan-500/40 hover:shadow-cyan-500/60 flex items-center gap-2"
+            >
+              <span>𝕏</span>
+              <span>@Moneyz0x</span>
+            </a>
           </div>
 
           {!isConnected ? (
