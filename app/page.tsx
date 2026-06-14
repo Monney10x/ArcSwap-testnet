@@ -14,6 +14,8 @@ export default function Page() {
   return (
     <main className="min-h-screen bg-background">
       <NavigationHeader currentPage={currentPage} onPageChange={setCurrentPage} />
+      
+      {currentPage === 'leaderboard' && <NetworkActionButton />}
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
         {currentPage === 'swap' && <SwapPage />}
@@ -46,8 +48,6 @@ export default function Page() {
             description="Complete tasks to earn rewards and unlock exclusive features."
           />
         )}
-
-        {currentPage === 'leaderboard' && <NetworkActionButton />}
 
         {currentPage === 'leaderboard' && (
           <ComingSoon
