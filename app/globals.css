@@ -3,23 +3,23 @@
 
 @theme {
   --color-background: #0a0e27;
-  --color-foreground: #f0f4ff;
-  --color-card: rgba(15, 20, 41, 0.4);
-  --color-card-foreground: #f0f4ff;
-  --color-popover: rgba(15, 20, 41, 0.4);
-  --color-popover-foreground: #f0f4ff;
+  --color-foreground: #ffffff;
+  --color-card: rgba(10, 14, 39, 0.5);
+  --color-card-foreground: #ffffff;
+  --color-popover: rgba(10, 14, 39, 0.5);
+  --color-popover-foreground: #ffffff;
   --color-primary: #00d9ff;
   --color-primary-foreground: #0a0e27;
-  --color-secondary: rgba(26, 40, 71, 0.5);
-  --color-secondary-foreground: #f0f4ff;
-  --color-muted: #465a7d;
-  --color-muted-foreground: #a8b9d6;
+  --color-secondary: rgba(26, 40, 71, 0.6);
+  --color-secondary-foreground: #ffffff;
+  --color-muted: #6b7fa3;
+  --color-muted-foreground: #c8d4e8;
   --color-accent: #7C3AED;
-  --color-accent-foreground: #f0f4ff;
-  --color-destructive: #ff4444;
+  --color-accent-foreground: #ffffff;
+  --color-destructive: #ff5555;
   --color-destructive-foreground: #ffffff;
-  --color-border: rgba(26, 40, 71, 0.3);
-  --color-input: rgba(15, 20, 41, 0.6);
+  --color-border: rgba(0, 217, 255, 0.15);
+  --color-input: rgba(10, 14, 39, 0.7);
   --color-ring: #00d9ff;
   
   --font-sans: var(--font-geist-sans), 'Geist Fallback';
@@ -47,10 +47,10 @@
 @layer components {
   /* Glassmorphic card styles */
   .glassmorphic {
-    background: rgba(15, 20, 41, 0.4);
-    backdrop-filter: blur(10px);
-    border: 1px solid rgba(0, 217, 255, 0.1);
-    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3), inset 0 1px 1px rgba(255, 255, 255, 0.1);
+    background: rgba(15, 20, 41, 0.5);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(0, 217, 255, 0.2);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4), inset 0 1px 1px rgba(255, 255, 255, 0.15);
   }
 
   .card-gradient {
