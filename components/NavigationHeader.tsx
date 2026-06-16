@@ -72,6 +72,7 @@ export const NavigationHeader: React.FC<NavigationHeaderProps> = ({ currentPage,
 
           {!isConnected ? (
             <div className="flex items-center gap-3">
+              <a href="/admin" className="text-xs text-muted-foreground hover:text-foreground transition-colors opacity-60 hover:opacity-100">Admin</a>
               <ThemeToggle />
               <button
                 onClick={openWalletSelector}
@@ -88,6 +89,7 @@ export const NavigationHeader: React.FC<NavigationHeaderProps> = ({ currentPage,
             </div>
           ) : isCorrectChain ? (
             <div className="relative flex items-center gap-3">
+              <a href="/admin" className="text-xs text-muted-foreground hover:text-foreground transition-colors opacity-60 hover:opacity-100">Admin</a>
               <button
                 onClick={() => setShowMenu(!showMenu)}
                 disabled={isLoading}
@@ -118,6 +120,7 @@ export const NavigationHeader: React.FC<NavigationHeaderProps> = ({ currentPage,
             </div>
           ) : (
             <div className="flex items-center gap-3">
+              <a href="/admin" className="text-xs text-muted-foreground hover:text-foreground transition-colors opacity-60 hover:opacity-100">Admin</a>
               <ThemeToggle />
               <button
                 onClick={handleSwitchNetwork}
