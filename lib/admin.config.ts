@@ -28,7 +28,7 @@ export const isValidSession = (): boolean => {
   if (typeof window === 'undefined') return false;
   
   const token = sessionStorage.getItem(ADMIN_CONFIG.SESSION_KEYS.TOKEN);
-  const loginTime = sessionStorage.getItem(ADMIN_CONFIG.SESSION_KEYS.TOKEN);
+  const loginTime = sessionStorage.getItem(ADMIN_CONFIG.SESSION_KEYS.LOGIN_TIME);
   const wallet = sessionStorage.getItem(ADMIN_CONFIG.SESSION_KEYS.WALLET);
   
   if (!token || !loginTime || !wallet) return false;

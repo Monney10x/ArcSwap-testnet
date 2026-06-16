@@ -23,9 +23,10 @@ export default function AdminDashboardPage() {
     setIsLoading(false);
   }, [router]);
 
-  const handleLogout = () => {
+  const handleLogout = async () => {
     clearAdminSession();
-    router.push('/admin');
+    // Force a hard redirect to ensure session is cleared
+    window.location.href = '/admin';
   };
 
   if (isLoading) {
