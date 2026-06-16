@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import { Button } from '@/components/ui/button';
+import { createPortal } from 'react-dom';
 
 export interface WalletProvider {
   id: string;
@@ -50,24 +50,40 @@ export const WalletSelectorModal: React.FC<WalletSelectorModalProps> = ({
   onClose,
   isLoading,
 }) => {
-  if (!isOpen) return null;
+  const [mounted, setMounted] = React.useState(false);
+
+  React.useEffect(() => {
+    setMounted(true);
+  }, []);
+
+  if (!isOpen || !mounted) return null;
 
   const handleWalletSelect = async (walletId: string) => {
     console.log('[v0] Wallet selected:', walletId);
     await onSelect(walletId);
   };
 
-  return (
+  return createPortal(
     <>
       {/* Backdrop */}
       <div
-        className="fixed inset-0 bg-black/60 backdrop-blur-sm z-40"
+        className="fixed inset-0 bg-black/60 backdrop-blur-sm"
+        style={{ zIndex: 9998 }}
         onClick={onClose}
       />
 
       {/* Modal */}
-      <div className="fixed inset-0 flex items-center justify-center z-50 pointer-events-none p-4">
-        <div className="glass-card rounded-2xl p-6 max-w-md w-full pointer-events-auto animate-fade-in-up">
+      <div
+        className="fixed inset-0 flex items-center justify-center p-4 overflow-y-auto pointer-events-none"
+        style={{ zIndex: 9999 }}
+      >
+        <div
+          className="rounded-2xl p-6 max-w-md w-full my-auto pointer-events-auto animate-fade-in-up border border-white/10"
+          style={{
+            background: '#0b1228',
+            boxShadow: '0 24px 70px -15px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(255,255,255,0.04)',
+          }}
+        >
           <h2 className="text-xl font-bold text-foreground mb-1">Select Wallet</h2>
           <p className="text-sm text-muted-foreground mb-6">
             Choose which wallet to connect
@@ -104,6 +120,7 @@ export const WalletSelectorModal: React.FC<WalletSelectorModalProps> = ({
           </button>
         </div>
       </div>
-    </>
+    </>,
+    document.body,
   );
 };
