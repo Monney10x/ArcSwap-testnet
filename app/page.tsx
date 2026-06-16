@@ -16,7 +16,7 @@ export default function Page() {
       <NavigationHeader currentPage={currentPage} onPageChange={setCurrentPage} />
       <NetworkActionButton />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-20 pt-6">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 pt-4">
         <div key={currentPage} className="animate-fade-in-up">
           {currentPage === 'swap' && <SwapPage />}
 
@@ -30,8 +30,8 @@ export default function Page() {
           {currentPage === 'faucet' && (
             <div>
               <div className="mb-10">
-                <h1 className="text-4xl sm:text-5xl font-bold tracking-tight text-gradient mb-3 text-balance">Arc Testnet Faucet</h1>
-                <p className="text-lg text-muted-foreground max-w-2xl text-pretty leading-relaxed">
+                <h1 className="text-4xl font-bold tracking-tight text-gradient mb-3 text-balance">Arc Testnet Faucet</h1>
+                <p className="text-lg text-muted-foreground max-w-2xl text-pretty">
                   Claim free testnet tokens to try out ArcSwap and the Arc ecosystem.
                 </p>
               </div>

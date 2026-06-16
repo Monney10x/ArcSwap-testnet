@@ -173,7 +173,7 @@ export const SwapTokens: React.FC = () => {
             </div>
           </div>
 
-          <form onSubmit={handleSubmit} className="glass-card card-lift rounded-2xl p-6 space-y-4 shadow-[0_24px_70px_-30px_rgba(0,229,255,0.35)]">
+          <form onSubmit={handleSubmit} className="glass-card rounded-2xl p-6 space-y-4">
           {/* From Section */}
           <div>
             <label className="block text-sm font-medium text-muted-foreground mb-2">From</label>

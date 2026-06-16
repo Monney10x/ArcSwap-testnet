@@ -48,11 +48,11 @@ export const NavigationHeader: React.FC<NavigationHeaderProps> = ({ currentPage,
   ] as const;
 
   return (
-    <header className="w-full sticky top-0 z-50 px-4 sm:px-6 lg:px-8 pt-4">
-      <div className="max-w-7xl mx-auto nav-floating rounded-2xl px-4 sm:px-6">
-        {/* Top row: Logo, Nav, Wallet */}
-        <div className="h-[72px] flex items-center justify-between gap-4">
-          <div className="flex items-center gap-3 shrink-0">
+    <header className="w-full sticky top-0 z-50 border-b border-border bg-[#050816]/80 backdrop-blur-xl">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        {/* Top row: Logo and Wallet */}
+        <div className="py-4 flex justify-between items-center">
+          <div className="flex items-center gap-3">
             <div className="relative">
               <div className="absolute inset-0 rounded-xl bg-primary/30 blur-lg" aria-hidden="true" />
               <img
@@ -66,31 +66,11 @@ export const NavigationHeader: React.FC<NavigationHeaderProps> = ({ currentPage,
             </h1>
           </div>
 
-          {/* Navigation tabs - centered on desktop */}
-          <nav className="hidden md:flex items-center gap-1 mx-auto">
-            {navItems.map((item) => (
-              <button
-                key={item.id}
-                onClick={() => onPageChange(item.id)}
-                className={`relative px-4 py-2 font-medium text-sm rounded-lg transition-all duration-300 whitespace-nowrap ${
-                  currentPage === item.id
-                    ? 'text-primary'
-                    : 'text-muted-foreground hover:text-foreground hover:bg-white/5'
-                }`}
-              >
-                {item.label}
-                {currentPage === item.id && (
-                  <span className="absolute -bottom-px left-3 right-3 h-0.5 rounded-full bg-primary shadow-[0_0_12px_rgba(0,229,255,0.8)] animate-fade-in-up" />
-                )}
-              </button>
-            ))}
-          </nav>
-
           {!isConnected ? (
             <button
               onClick={openWalletSelector}
               disabled={isLoading}
-              className="btn-gradient rounded-2xl px-5 py-2.5 text-sm glow-primary hover-scale disabled:opacity-50 shrink-0"
+              className="btn-gradient rounded-xl px-5 py-2.5 text-sm disabled:opacity-50"
             >
               {isLoading ? (
                 <span className="animate-spin" aria-hidden="true">⚙️</span>
@@ -100,22 +80,22 @@ export const NavigationHeader: React.FC<NavigationHeaderProps> = ({ currentPage,
               Connect Wallet
             </button>
           ) : isCorrectChain ? (
-            <div className="relative shrink-0">
+            <div className="relative">
               <button
                 onClick={() => setShowMenu(!showMenu)}
                 disabled={isLoading}
-                className="btn-ghost rounded-2xl px-4 py-2.5 text-sm font-mono"
+                className="btn-ghost rounded-xl px-4 py-2.5 text-sm font-mono"
               >
                 {isLoading ? (
                   <span className="animate-spin" aria-hidden="true">⚙️</span>
                 ) : (
-                  <span className="w-2 h-2 rounded-full bg-success animate-pulse-soft shadow-[0_0_8px_rgba(34,211,167,0.9)]" aria-hidden="true" />
+                  <span className="w-2 h-2 rounded-full bg-success animate-pulse-soft" aria-hidden="true" />
                 )}
                 {formatAddress(address!)}
               </button>
 
               {showMenu && (
-                <div className="absolute right-0 mt-2 w-60 glass-card rounded-2xl overflow-hidden z-50 animate-fade-in-up">
+                <div className="absolute right-0 mt-2 w-60 glass-card rounded-xl overflow-hidden z-50">
                   <div className="p-4 border-b border-border">
                     <p className="text-xs text-muted-foreground mb-1">Connected Address</p>
                     <p className="text-sm font-mono text-foreground break-all">{address}</p>
@@ -133,7 +113,7 @@ export const NavigationHeader: React.FC<NavigationHeaderProps> = ({ currentPage,
             <button
               onClick={handleSwitchNetwork}
               disabled={isLoading}
-              className="btn-primary rounded-2xl px-4 py-2.5 text-sm shrink-0"
+              className="btn-primary rounded-xl px-4 py-2.5 text-sm"
             >
               {isLoading && <span className="animate-spin" aria-hidden="true">⚙️</span>}
               Switch Network
@@ -141,15 +121,15 @@ export const NavigationHeader: React.FC<NavigationHeaderProps> = ({ currentPage,
           )}
         </div>
 
-        {/* Navigation tabs - mobile */}
-        <nav className="flex md:hidden gap-1 overflow-x-auto pb-2 -mt-1">
+        {/* Navigation tabs */}
+        <nav className="flex gap-1 overflow-x-auto">
           {navItems.map((item) => (
             <button
               key={item.id}
               onClick={() => onPageChange(item.id)}
-              className={`relative px-3 py-2 font-medium text-sm rounded-lg transition-colors whitespace-nowrap ${
+              className={`relative px-4 py-3 font-medium text-sm transition-colors whitespace-nowrap ${
                 currentPage === item.id
-                  ? 'text-primary bg-white/5'
+                  ? 'text-primary'
                   : 'text-muted-foreground hover:text-foreground'
               }`}
             >
