@@ -3,6 +3,7 @@
 import React, { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { AdminDashboard } from '@/components/AdminDashboard';
+import { isValidSession, clearAdminSession } from '@/lib/admin.config';
 
 export default function AdminDashboardPage() {
   const router = useRouter();
@@ -10,25 +11,10 @@ export default function AdminDashboardPage() {
   const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
-    // Check if user is authenticated
-    const sessionToken = sessionStorage.getItem('admin_session');
-    const loginTime = sessionStorage.getItem('admin_login_time');
-
-    if (!sessionToken || !loginTime) {
-      // No session, redirect to login
-      router.push('/admin');
-      return;
-    }
-
-    // Check if session has expired (24 hours)
-    const now = Date.now();
-    const sessionAge = now - parseInt(loginTime);
-    const sessionTimeout = 24 * 60 * 60 * 1000; // 24 hours
-
-    if (sessionAge > sessionTimeout) {
-      // Session expired, clear and redirect
-      sessionStorage.removeItem('admin_session');
-      sessionStorage.removeItem('admin_login_time');
+    // Check if session is valid (wallet + password verified)
+    if (!isValidSession()) {
+      // No valid session, redirect to login
+      clearAdminSession();
       router.push('/admin');
       return;
     }
@@ -38,8 +24,7 @@ export default function AdminDashboardPage() {
   }, [router]);
 
   const handleLogout = () => {
-    sessionStorage.removeItem('admin_session');
-    sessionStorage.removeItem('admin_login_time');
+    clearAdminSession();
     router.push('/admin');
   };
 
