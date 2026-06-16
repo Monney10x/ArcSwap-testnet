@@ -48,7 +48,10 @@ export const NavigationHeader: React.FC<NavigationHeaderProps> = ({ currentPage,
   ] as const;
 
   return (
-    <header className="w-full sticky top-0 z-50 border-b border-border bg-[#050816]/80 backdrop-blur-xl">
+    <header className="w-full sticky top-0 z-50 border-b border-border bg-[#050816]/80 backdrop-blur-xl group">
+      {/* Purple glow accent behind navbar */}
+      <div className="absolute -inset-4 bg-gradient-to-r from-purple-500/0 via-purple-500/8 to-purple-500/0 blur-2xl group-hover:via-purple-500/12 transition-all duration-500 -z-10" aria-hidden="true" />
+      
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Top row: Logo and Wallet */}
         <div className="py-4 flex justify-between items-center">

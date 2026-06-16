@@ -50,7 +50,9 @@ export default function RootLayout({
         <div className="glow-cyan" aria-hidden="true" />
         <div className="glow-purple" aria-hidden="true" />
         <div className="glow-blue" aria-hidden="true" />
+        <div className="glow-cyan-accent" aria-hidden="true" />
         <div className="mesh-gradient" aria-hidden="true" />
+        <div className="mesh-texture" aria-hidden="true" />
 
         <ThreeDBackground />
         <div className="relative z-10 content-wrapper">
