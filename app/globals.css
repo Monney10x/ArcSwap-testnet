@@ -38,26 +38,26 @@
   --radius: 1rem;
 }
 
-/* Light theme overrides */
+/* Light theme overrides - Premium surfaces */
 html.light {
   --color-background: #f8fafc;
   --color-foreground: #0f172a;
 
   --color-card: #ffffff;
   --color-card-foreground: #0f172a;
-  --color-popover: #ffffff;
+  --color-popover: #eef2ff;
   --color-popover-foreground: #0f172a;
 
-  --color-primary: #0891b2;
+  --color-primary: #00b8d9;
   --color-primary-foreground: #ffffff;
 
-  --color-secondary: rgba(15, 23, 42, 0.05);
+  --color-secondary: #eef2ff;
   --color-secondary-foreground: #0f172a;
 
-  --color-muted: rgba(15, 23, 42, 0.08);
+  --color-muted: #f1f5f9;
   --color-muted-foreground: #475569;
 
-  --color-accent: #6d28d9;
+  --color-accent: #7c3aed;
   --color-accent-foreground: #ffffff;
 
   --color-destructive: #e11d48;
@@ -65,9 +65,9 @@ html.light {
 
   --color-success: #059669;
 
-  --color-border: rgba(15, 23, 42, 0.15);
-  --color-input: rgba(15, 23, 42, 0.08);
-  --color-ring: rgba(8, 145, 178, 0.5);
+  --color-border: #e2e8f0;
+  --color-input: #f1f5f9;
+  --color-ring: rgba(0, 184, 217, 0.5);
 }
 
 html {
@@ -164,15 +164,15 @@ html.light {
   html.light .glass-card {
     background: linear-gradient(
       160deg,
-      rgba(255, 255, 255, 0.95) 0%,
-      rgba(255, 255, 255, 0.9) 100%
+      #ffffff 0%,
+      #f8fafc 100%
     );
-    border: 1px solid rgba(15, 23, 42, 0.1);
+    border: 1px solid #e2e8f0;
     box-shadow:
-      0 1px 0 0 rgba(255, 255, 255, 0.5) inset,
-      0 8px 32px -8px rgba(0, 0, 0, 0.06),
-      0 20px 64px -20px rgba(0, 0, 0, 0.08),
-      0 0 60px -16px rgba(0, 229, 255, 0.1);
+      0 1px 0 0 rgba(255, 255, 255, 0.8) inset,
+      0 4px 12px -4px rgba(15, 23, 42, 0.08),
+      0 12px 32px -12px rgba(15, 23, 42, 0.12),
+      0 0 40px -16px rgba(0, 184, 217, 0.08);
   }
 
   .glass-card-hover {
@@ -188,11 +188,13 @@ html.light {
   }
 
   html.light .glass-card-hover:hover {
-    border-color: rgba(0, 229, 255, 0.3);
+    border-color: #cbd5e1;
     box-shadow:
-      0 1px 0 0 rgba(255, 255, 255, 0.5) inset,
-      0 24px 72px -16px rgba(0, 0, 0, 0.1),
-      0 0 60px -8px rgba(0, 229, 255, 0.2);
+      0 1px 0 0 rgba(255, 255, 255, 0.8) inset,
+      0 8px 20px -4px rgba(15, 23, 42, 0.12),
+      0 16px 48px -12px rgba(15, 23, 42, 0.15),
+      0 0 60px -12px rgba(0, 184, 217, 0.15);
+    transform: translateY(-2px);
   }
 
   .glass-panel {
@@ -200,6 +202,13 @@ html.light {
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
     border: 1px solid rgba(255, 255, 255, 0.07);
+  }
+
+  html.light .glass-panel {
+    background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid #e2e8f0;
   }
 
   /* ===== Gradient text ===== */
@@ -212,7 +221,7 @@ html.light {
   }
 
   html.light .text-gradient {
-    background: linear-gradient(135deg, #0f172a 0%, #0891b2 50%, #06b6d4 100%);
+    background: linear-gradient(135deg, #0f172a 0%, #0891b2 40%, #00b8d9 100%);
     -webkit-background-clip: text;
     background-clip: text;
     -webkit-text-fill-color: transparent;
@@ -228,7 +237,7 @@ html.light {
   }
 
   html.light .text-gradient-brand {
-    background: linear-gradient(135deg, #0891b2 0%, #6d28d9 100%);
+    background: linear-gradient(135deg, #00b8d9 0%, #7c3aed 100%);
     -webkit-background-clip: text;
     background-clip: text;
     -webkit-text-fill-color: transparent;
@@ -259,16 +268,16 @@ html.light {
   }
 
   html.light .btn-primary {
-    background: linear-gradient(135deg, #0891b2 0%, #06b6d4 100%);
+    background: linear-gradient(135deg, #00b8d9 0%, #00a3c4 100%);
     color: #ffffff;
     box-shadow:
-      0 8px 24px -8px rgba(8, 145, 178, 0.4),
-      0 0 0 1px rgba(8, 145, 178, 0.2) inset;
+      0 4px 12px -4px rgba(0, 184, 217, 0.35),
+      0 0 0 1px rgba(0, 184, 217, 0.15) inset;
   }
   html.light .btn-primary:hover:not(:disabled) {
     box-shadow:
-      0 10px 30px -6px rgba(8, 145, 178, 0.5),
-      0 0 0 1px rgba(8, 145, 178, 0.3) inset;
+      0 8px 20px -4px rgba(0, 184, 217, 0.4),
+      0 0 0 1px rgba(0, 184, 217, 0.25) inset;
   }
 
   /* ===== Gradient accent button (primary -> accent) ===== */
@@ -284,12 +293,12 @@ html.light {
   }
 
   html.light .btn-gradient {
-    background: linear-gradient(135deg, #0891b2 0%, #6d28d9 100%);
+    background: linear-gradient(135deg, #00b8d9 0%, #7c3aed 100%);
     color: #ffffff;
-    box-shadow: 0 8px 28px -10px rgba(8, 145, 178, 0.4), 0 8px 28px -14px rgba(109, 40, 217, 0.4);
+    box-shadow: 0 8px 28px -10px rgba(0, 184, 217, 0.35), 0 8px 28px -14px rgba(124, 58, 237, 0.35);
   }
   html.light .btn-gradient:hover:not(:disabled) {
-    box-shadow: 0 12px 36px -10px rgba(8, 145, 178, 0.5), 0 12px 36px -12px rgba(109, 40, 217, 0.5);
+    box-shadow: 0 12px 36px -10px rgba(0, 184, 217, 0.45), 0 12px 36px -12px rgba(124, 58, 237, 0.45);
   }
   .btn-gradient:active:not(:disabled) {
     transform: translateY(0);
@@ -315,6 +324,16 @@ html.light {
     cursor: not-allowed;
   }
 
+  html.light .btn-ghost {
+    background: #eef2ff;
+    border: 1px solid #e2e8f0;
+    color: #0f172a;
+  }
+  html.light .btn-ghost:hover:not(:disabled) {
+    background: #e0e7ff;
+    border-color: #cbd5e1;
+  }
+
   /* ===== Premium input ===== */
   .input-premium {
     @apply w-full transition-all duration-200;
@@ -329,6 +348,20 @@ html.light {
     outline: none;
     border-color: rgba(0, 229, 255, 0.5);
     box-shadow: 0 0 0 3px rgba(0, 229, 255, 0.12);
+  }
+
+  html.light .input-premium {
+    background: #f1f5f9;
+    border: 1px solid #e2e8f0;
+    color: #0f172a;
+  }
+  html.light .input-premium::placeholder {
+    color: rgba(71, 85, 105, 0.5);
+  }
+  html.light .input-premium:focus {
+    outline: none;
+    border-color: rgba(0, 184, 217, 0.5);
+    box-shadow: 0 0 0 3px rgba(0, 184, 217, 0.08);
   }
 
   /* ===== Soft glow accents ===== */
@@ -368,13 +401,24 @@ html.light {
 
   /* ===== GLOBAL BACKGROUND SYSTEM ===== */
   
-  /* Base gradient background */
+  /* Base gradient background - Dark mode */
   html {
     background: linear-gradient(180deg, #030712 0%, #050816 50%, #0A1020 100%);
     background-attachment: fixed;
   }
 
-  /* Fixed Cyan Glow - Top Left */
+  /* Light mode background - Layered surfaces */
+  html.light {
+    background: linear-gradient(
+      180deg,
+      #f8fafc 0%,
+      #f1f5f9 50%,
+      #eef2ff 100%
+    );
+    background-attachment: fixed;
+  }
+
+  /* Fixed Cyan Glow - Top Left (Dark only) */
   .glow-cyan {
     position: fixed;
     top: -200px;
@@ -388,7 +432,11 @@ html.light {
     filter: blur(180px);
   }
 
-  /* Fixed Purple Glow - Top Right */
+  html.light .glow-cyan {
+    display: none;
+  }
+
+  /* Fixed Purple Glow - Top Right (Dark only) */
   .glow-purple {
     position: fixed;
     top: -150px;
@@ -402,7 +450,11 @@ html.light {
     filter: blur(180px);
   }
 
-  /* Fixed Blue Glow - Center */
+  html.light .glow-purple {
+    display: none;
+  }
+
+  /* Fixed Blue Glow - Center (Dark only) */
   .glow-blue {
     position: fixed;
     top: 50%;
@@ -415,5 +467,9 @@ html.light {
     pointer-events: none;
     z-index: 0;
     filter: blur(250px);
+  }
+
+  html.light .glow-blue {
+    display: none;
   }
 }
