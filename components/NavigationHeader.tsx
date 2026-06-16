@@ -5,6 +5,8 @@ import { useWeb3 } from '@/context/Web3Context';
 import { formatAddress } from '@/lib/web3';
 import { WalletSelectorModal } from '@/components/WalletSelectorModal';
 import { ThemeToggle } from '@/components/ThemeToggle';
+import { isAuthorizedWallet } from '@/lib/admin.config';
+import Link from 'next/link';
 
 interface NavigationHeaderProps {
   currentPage: 'swap' | 'liquidity' | 'faucet' | 'quests' | 'leaderboard';
@@ -88,6 +90,14 @@ export const NavigationHeader: React.FC<NavigationHeaderProps> = ({ currentPage,
             </div>
           ) : isCorrectChain ? (
             <div className="relative flex items-center gap-3">
+              {isAuthorizedWallet(address || '') && (
+                <Link
+                  href="/admin"
+                  className="text-sm font-semibold text-primary hover:text-primary/80 transition-colors px-3 py-2 rounded-lg hover:bg-primary/10"
+                >
+                  Admin
+                </Link>
+              )}
               <button
                 onClick={() => setShowMenu(!showMenu)}
                 disabled={isLoading}
