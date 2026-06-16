@@ -67,7 +67,7 @@ export default function AdminLoginPage() {
       <div className="relative z-10 w-full max-w-md">
         <div className="glass-card rounded-2xl p-8 space-y-6">
           <div className="text-center space-y-2">
-            <h1 className="text-3xl font-bold text-gradient">Admin Dashboard</h1>
+            <h1 className="text-3xl font-bold text-amber-400">Admin Dashboard</h1>
             <p className="text-sm text-muted-foreground">Enter password to access</p>
           </div>
 
