@@ -47,13 +47,11 @@
 
   /* Gradient text */
   .text-gradient {
-    @apply bg-clip-text text-transparent;
-    background: linear-gradient(135deg, #ffa500 0%, #ff8c00 50%, #ff6347 100%);
+    color: #ffa500;
   }
 
   .text-gradient-brand {
-    @apply bg-clip-text text-transparent;
-    background: linear-gradient(135deg, #ffa500 0%, #ffb84d 100%);
+    color: #ffa500;
   }
 
   /* Primary button */
