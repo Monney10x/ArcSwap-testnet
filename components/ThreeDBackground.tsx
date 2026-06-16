@@ -35,7 +35,22 @@ export const ThreeDBackground: React.FC = () => {
       maxLife: number;
     }
 
+    // Ember particles for floating sparks
+    interface EmberParticle {
+      x: number;
+      y: number;
+      vx: number;
+      vy: number;
+      brightness: number;
+      size: number;
+      life: number;
+      maxLife: number;
+      rotation: number;
+      rotationSpeed: number;
+    }
+
     const particles: SmokeParticle[] = [];
+    const embers: EmberParticle[] = [];
 
     const createSmokeParticle = () => {
       const x = Math.random() * canvas.width;
@@ -51,6 +66,26 @@ export const ThreeDBackground: React.FC = () => {
         size,
         life: 0,
         maxLife: 700 + Math.random() * 400,
+      });
+    };
+
+    const createEmber = () => {
+      const angle = Math.random() * Math.PI * 2;
+      const distance = 50 + Math.random() * 200;
+      const x = canvas.width * 0.5 + Math.cos(angle) * distance;
+      const y = canvas.height * 0.3 + Math.sin(angle) * distance;
+
+      embers.push({
+        x,
+        y,
+        vx: (Math.random() - 0.5) * 0.4,
+        vy: (Math.random() - 0.5) * 0.3 - 0.1,
+        brightness: 0.6 + Math.random() * 0.4,
+        size: 1.5 + Math.random() * 3,
+        life: 0,
+        maxLife: 200 + Math.random() * 300,
+        rotation: Math.random() * Math.PI * 2,
+        rotationSpeed: (Math.random() - 0.5) * 0.1,
       });
     };
 
@@ -199,7 +234,66 @@ export const ThreeDBackground: React.FC = () => {
         }
       });
 
-      // Layer 9: Very subtle animated noise texture overlay
+      // Layer 9: Floating ember sparks (cinematic bokeh effect)
+      if (Math.random() < 0.04) {
+        createEmber();
+      }
+
+      embers.forEach((ember, idx) => {
+        ember.life++;
+        ember.x += ember.vx;
+        ember.y += ember.vy;
+        ember.rotation += ember.rotationSpeed;
+        ember.vy -= 0.02; // Slight upward drift
+
+        const progress = ember.life / ember.maxLife;
+        const brightness = ember.brightness * Math.cos(progress * Math.PI);
+        const currentSize = ember.size * (0.5 + Math.sin(progress * Math.PI) * 0.5);
+
+        ctx.save();
+        ctx.translate(ember.x, ember.y);
+        ctx.rotate(ember.rotation);
+
+        // Bright ember core
+        const emberGradient = ctx.createRadialGradient(0, 0, 0, 0, currentSize * 2);
+        emberGradient.addColorStop(0, `rgba(255, 200, 100, ${brightness * 0.8})`);
+        emberGradient.addColorStop(0.5, `rgba(255, 140, 0, ${brightness * 0.4})`);
+        emberGradient.addColorStop(1, `rgba(255, 100, 0, 0)`);
+
+        ctx.fillStyle = emberGradient;
+        ctx.beginPath();
+        ctx.arc(0, 0, currentSize * 1.5, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Glow halo
+        ctx.strokeStyle = `rgba(255, 165, 0, ${brightness * 0.3})`;
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.arc(0, 0, currentSize * 2.5, 0, Math.PI * 2);
+        ctx.stroke();
+
+        ctx.restore();
+
+        if (ember.life > ember.maxLife) {
+          embers.splice(idx, 1);
+        }
+      });
+
+      // Layer 10: Pulsing energy rings (expanding waves from center)
+      const ringCount = 3;
+      for (let ringIdx = 0; ringIdx < ringCount; ringIdx++) {
+        const ringPhase = (time * 1.2 + ringIdx * 2) % 10;
+        const ringRadius = (ringPhase / 10) * canvas.height * 1.2;
+        const ringAlpha = (1 - ringPhase / 10) * 0.08;
+
+        ctx.strokeStyle = `rgba(255, 165, 0, ${ringAlpha})`;
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.arc(vpX, vpY, ringRadius, 0, Math.PI * 2);
+        ctx.stroke();
+      }
+
+      // Layer 11: Very subtle animated noise texture overlay
       ctx.strokeStyle = 'rgba(255, 255, 255, 0.008)';
       ctx.lineWidth = 0.3;
       
