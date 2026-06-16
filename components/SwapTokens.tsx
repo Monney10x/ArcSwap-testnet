@@ -173,7 +173,7 @@ export const SwapTokens: React.FC = () => {
             </div>
           </div>
 
-          <form onSubmit={handleSubmit} className="glass-card rounded-2xl p-6 space-y-4 relative group">
+          <form onSubmit={handleSubmit} className="glass-card rounded-2xl p-6 space-y-4 relative group text-xl">
             {/* Cyan glow accent behind card */}
             <div className="absolute -inset-12 bg-gradient-to-r from-cyan-500/0 via-cyan-500/10 to-cyan-500/0 rounded-3xl blur-2xl group-hover:via-cyan-500/15 transition-all duration-500 -z-10" aria-hidden="true" />
           {/* From Section */}
