@@ -5,6 +5,7 @@ import './globals.css'
 import { Web3Provider } from '@/context/Web3Context'
 import { ThemeProvider } from '@/context/ThemeContext'
 import { ThreeDBackground } from '@/components/ThreeDBackground'
+import { AdminKeyboardShortcut } from '@/components/AdminKeyboardShortcut'
 
 const inter = Inter({
   variable: '--font-inter',
@@ -56,6 +57,7 @@ export default function RootLayout({
         <div className="relative z-10 content-wrapper">
           <ThemeProvider>
             <Web3Provider>
+              <AdminKeyboardShortcut />
               {children}
             </Web3Provider>
           </ThemeProvider>
