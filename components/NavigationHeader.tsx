@@ -49,9 +49,9 @@ export const NavigationHeader: React.FC<NavigationHeaderProps> = ({ currentPage,
   ] as const;
 
   return (
-    <header className="w-full sticky top-0 z-50 border-b border-border bg-[#050816]/80 backdrop-blur-xl group">
-      {/* Purple glow accent behind navbar */}
-      <div className="absolute -inset-4 bg-gradient-to-r from-purple-500/0 via-purple-500/8 to-purple-500/0 blur-2xl group-hover:via-purple-500/12 transition-all duration-500 -z-10" aria-hidden="true" />
+    <header className="w-full sticky top-0 z-50 border-b border-border bg-[#1a0f05]/80 backdrop-blur-xl group">
+      {/* Golden glow accent behind navbar */}
+      <div className="absolute -inset-4 bg-gradient-to-r from-orange-500/0 via-orange-500/8 to-orange-500/0 blur-2xl group-hover:via-orange-500/12 transition-all duration-500 -z-10" aria-hidden="true" />
       
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Top row: Logo and Wallet */}
@@ -145,7 +145,7 @@ export const NavigationHeader: React.FC<NavigationHeaderProps> = ({ currentPage,
             >
               {item.label}
               {currentPage === item.id && (
-                <span className="absolute bottom-0 left-2 right-2 h-0.5 rounded-full bg-primary shadow-[0_0_12px_rgba(0,229,255,0.7)]" />
+                <span className="absolute bottom-0 left-2 right-2 h-0.5 rounded-full bg-primary shadow-[0_0_12px_rgba(255,165,0,0.7)]" />
               )}
             </button>
           ))}

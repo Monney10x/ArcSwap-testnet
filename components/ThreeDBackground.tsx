@@ -26,22 +26,22 @@ export const ThreeDBackground: React.FC = () => {
     const animate = () => {
       time += 0.0005;
 
-      // Premium dark base
-      ctx.fillStyle = '#050816';
+      // Warm dark base - golden brown
+      ctx.fillStyle = '#1a0f05';
       ctx.fillRect(0, 0, canvas.width, canvas.height);
 
       const vpX = canvas.width * 0.5;
       const vpY = canvas.height * 0.32;
 
-      // Ambient cyan glow from upper center
+      // Ambient orange glow from upper center
       const topGlow = ctx.createRadialGradient(vpX, vpY * 0.6, 0, vpX, vpY * 0.6, canvas.height * 0.9);
-      topGlow.addColorStop(0, 'rgba(0, 229, 255, 0.10)');
-      topGlow.addColorStop(0.5, 'rgba(0, 229, 255, 0.03)');
-      topGlow.addColorStop(1, 'rgba(0, 229, 255, 0)');
+      topGlow.addColorStop(0, 'rgba(255, 165, 0, 0.10)');
+      topGlow.addColorStop(0.5, 'rgba(255, 165, 0, 0.03)');
+      topGlow.addColorStop(1, 'rgba(255, 165, 0, 0)');
       ctx.fillStyle = topGlow;
       ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-      // Violet accent glow lower-left
+      // Golden accent glow lower-left
       const violetGlow = ctx.createRadialGradient(
         canvas.width * 0.18,
         canvas.height * 0.85,
@@ -50,8 +50,8 @@ export const ThreeDBackground: React.FC = () => {
         canvas.height * 0.85,
         canvas.height * 0.7,
       );
-      violetGlow.addColorStop(0, 'rgba(124, 58, 237, 0.12)');
-      violetGlow.addColorStop(1, 'rgba(124, 58, 237, 0)');
+      violetGlow.addColorStop(0, 'rgba(217, 119, 6, 0.12)');
+      violetGlow.addColorStop(1, 'rgba(217, 119, 6, 0)');
       ctx.fillStyle = violetGlow;
       ctx.fillRect(0, 0, canvas.width, canvas.height);
 
@@ -75,12 +75,12 @@ export const ThreeDBackground: React.FC = () => {
         ctx.stroke();
       }
 
-      // Glowing horizontal accent lines that gently pulse
+      // Glowing horizontal accent lines that gently pulse - warm golden tones
       const accentLines = [0.3, 0.6];
       accentLines.forEach((position, index) => {
         const y = canvas.height * position;
         const glow = Math.sin(time * 4 + index) * 0.04 + 0.06;
-        ctx.strokeStyle = `rgba(0, 229, 255, ${glow})`;
+        ctx.strokeStyle = `rgba(255, 165, 0, ${glow})`;
         ctx.lineWidth = 1;
         ctx.beginPath();
         ctx.moveTo(0, y);

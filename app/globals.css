@@ -2,25 +2,25 @@
 @import 'shadcn/tailwind.css';
 
 @theme {
-  /* Core palette - Dark mode (default) */
-  --color-background: #050816;
+  /* Core palette - Warm orange/golden (default) */
+  --color-background: #1a0f05;
   --color-foreground: #ffffff;
 
   --color-card: rgba(255, 255, 255, 0.03);
   --color-card-foreground: #ffffff;
-  --color-popover: #0a0f24;
+  --color-popover: #2a1810;
   --color-popover-foreground: #ffffff;
 
-  --color-primary: #00e5ff;
-  --color-primary-foreground: #050816;
+  --color-primary: #ffa500;
+  --color-primary-foreground: #1a0f05;
 
   --color-secondary: rgba(255, 255, 255, 0.05);
   --color-secondary-foreground: #ffffff;
 
   --color-muted: rgba(255, 255, 255, 0.04);
-  --color-muted-foreground: #94a3b8;
+  --color-muted-foreground: #d4a574;
 
-  --color-accent: #7c3aed;
+  --color-accent: #d97706;
   --color-accent-foreground: #ffffff;
 
   --color-destructive: #f43f5e;
@@ -30,7 +30,7 @@
 
   --color-border: rgba(255, 255, 255, 0.08);
   --color-input: rgba(255, 255, 255, 0.04);
-  --color-ring: rgba(0, 229, 255, 0.5);
+  --color-ring: rgba(255, 165, 0, 0.5);
 
   --font-sans: var(--font-inter), 'Inter Fallback', system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), 'Geist Mono Fallback', monospace;
@@ -40,24 +40,24 @@
 
 /* Light theme overrides - Premium surfaces */
 html.light {
-  --color-background: #f8fafc;
-  --color-foreground: #0f172a;
+  --color-background: #f5ede2;
+  --color-foreground: #2d1f14;
 
   --color-card: #ffffff;
-  --color-card-foreground: #0f172a;
-  --color-popover: #eef2ff;
-  --color-popover-foreground: #0f172a;
+  --color-card-foreground: #2d1f14;
+  --color-popover: #f9f3ed;
+  --color-popover-foreground: #2d1f14;
 
-  --color-primary: #00b8d9;
+  --color-primary: #d97706;
   --color-primary-foreground: #ffffff;
 
-  --color-secondary: #eef2ff;
-  --color-secondary-foreground: #0f172a;
+  --color-secondary: #fef3c7;
+  --color-secondary-foreground: #2d1f14;
 
-  --color-muted: #f1f5f9;
-  --color-muted-foreground: #475569;
+  --color-muted: #f5ede2;
+  --color-muted-foreground: #78663c;
 
-  --color-accent: #7c3aed;
+  --color-accent: #92400e;
   --color-accent-foreground: #ffffff;
 
   --color-destructive: #e11d48;
@@ -65,9 +65,9 @@ html.light {
 
   --color-success: #059669;
 
-  --color-border: #e2e8f0;
-  --color-input: #f1f5f9;
-  --color-ring: rgba(0, 184, 217, 0.5);
+  --color-border: #d9cfc4;
+  --color-input: #f5ede2;
+  --color-ring: rgba(217, 119, 6, 0.5);
 }
 
 html {
@@ -157,8 +157,44 @@ html.light {
       0 1px 0 0 rgba(255, 255, 255, 0.12) inset,
       0 8px 32px -8px rgba(0, 0, 0, 0.8),
       0 20px 64px -20px rgba(0, 0, 0, 0.9),
-      0 0 60px -16px rgba(0, 229, 255, 0.15);
+      0 0 60px -16px rgba(255, 165, 0, 0.15);
     position: relative;
+  }
+
+  html.light .glass-card {
+    background: linear-gradient(
+      160deg,
+      #ffffff 0%,
+      #f8fafc 100%
+    );
+    border: 1px solid #e2e8f0;
+    box-shadow:
+      0 1px 0 0 rgba(255, 255, 255, 0.8) inset,
+      0 4px 12px -4px rgba(15, 23, 42, 0.08),
+      0 12px 32px -12px rgba(15, 23, 42, 0.12),
+      0 0 40px -16px rgba(217, 119, 6, 0.08);
+  }
+
+  .glass-card-hover {
+    transition: border-color 250ms ease, box-shadow 250ms ease, transform 250ms ease;
+  }
+  .glass-card-hover:hover {
+    border-color: rgba(255, 165, 0, 0.4);
+    box-shadow:
+      0 1px 0 0 rgba(255, 255, 255, 0.1) inset,
+      0 24px 72px -16px rgba(0, 0, 0, 0.85),
+      0 0 60px -8px rgba(255, 165, 0, 0.4);
+    transform: translateY(-2px);
+  }
+
+  html.light .glass-card-hover:hover {
+    border-color: #cbd5e1;
+    box-shadow:
+      0 1px 0 0 rgba(255, 255, 255, 0.8) inset,
+      0 8px 20px -4px rgba(15, 23, 42, 0.12),
+      0 16px 48px -12px rgba(15, 23, 42, 0.15),
+      0 0 60px -12px rgba(217, 119, 6, 0.15);
+    transform: translateY(-2px);
   }
 
   html.light .glass-card {
@@ -213,7 +249,7 @@ html.light {
 
   /* ===== Gradient text ===== */
   .text-gradient {
-    background: linear-gradient(135deg, #ffffff 0%, #8be9ff 60%, #00e5ff 100%);
+    background: linear-gradient(135deg, #ffd700 0%, #ffb84d 60%, #ffa500 100%);
     -webkit-background-clip: text;
     background-clip: text;
     -webkit-text-fill-color: transparent;
@@ -221,7 +257,7 @@ html.light {
   }
 
   html.light .text-gradient {
-    background: linear-gradient(135deg, #0f172a 0%, #0891b2 40%, #00b8d9 100%);
+    background: linear-gradient(135deg, #8B4513 0%, #cd7f32 40%, #daa520 100%);
     -webkit-background-clip: text;
     background-clip: text;
     -webkit-text-fill-color: transparent;
@@ -229,7 +265,7 @@ html.light {
   }
 
   .text-gradient-brand {
-    background: linear-gradient(135deg, #00e5ff 0%, #7c3aed 100%);
+    background: linear-gradient(135deg, #ffa500 0%, #ff8c00 100%);
     -webkit-background-clip: text;
     background-clip: text;
     -webkit-text-fill-color: transparent;
@@ -237,7 +273,7 @@ html.light {
   }
 
   html.light .text-gradient-brand {
-    background: linear-gradient(135deg, #00b8d9 0%, #7c3aed 100%);
+    background: linear-gradient(135deg, #d97706 0%, #b45309 100%);
     -webkit-background-clip: text;
     background-clip: text;
     -webkit-text-fill-color: transparent;
@@ -247,16 +283,16 @@ html.light {
   /* ===== Primary action button ===== */
   .btn-primary {
     @apply inline-flex items-center justify-center gap-2 font-semibold transition-all duration-200;
-    background: linear-gradient(135deg, #00e5ff 0%, #38bdf8 100%);
-    color: #050816;
+    background: linear-gradient(135deg, #ffa500 0%, #ff8c00 100%);
+    color: #1a0f05;
     box-shadow:
-      0 8px 24px -8px rgba(0, 229, 255, 0.6),
-      0 0 0 1px rgba(0, 229, 255, 0.2) inset;
+      0 8px 24px -8px rgba(255, 165, 0, 0.6),
+      0 0 0 1px rgba(255, 165, 0, 0.2) inset;
   }
   .btn-primary:hover:not(:disabled) {
     box-shadow:
-      0 10px 30px -6px rgba(0, 229, 255, 0.7),
-      0 0 0 1px rgba(0, 229, 255, 0.3) inset;
+      0 10px 30px -6px rgba(255, 165, 0, 0.7),
+      0 0 0 1px rgba(255, 165, 0, 0.3) inset;
     transform: translateY(-1px);
   }
   .btn-primary:active:not(:disabled) {
@@ -268,37 +304,37 @@ html.light {
   }
 
   html.light .btn-primary {
-    background: linear-gradient(135deg, #00b8d9 0%, #00a3c4 100%);
+    background: linear-gradient(135deg, #d97706 0%, #b45309 100%);
     color: #ffffff;
     box-shadow:
-      0 4px 12px -4px rgba(0, 184, 217, 0.35),
-      0 0 0 1px rgba(0, 184, 217, 0.15) inset;
+      0 8px 24px -8px rgba(217, 119, 6, 0.4),
+      0 0 0 1px rgba(217, 119, 6, 0.2) inset;
   }
   html.light .btn-primary:hover:not(:disabled) {
     box-shadow:
-      0 8px 20px -4px rgba(0, 184, 217, 0.4),
-      0 0 0 1px rgba(0, 184, 217, 0.25) inset;
+      0 10px 30px -6px rgba(217, 119, 6, 0.5),
+      0 0 0 1px rgba(217, 119, 6, 0.3) inset;
   }
 
   /* ===== Gradient accent button (primary -> accent) ===== */
   .btn-gradient {
     @apply inline-flex items-center justify-center gap-2 font-semibold transition-all duration-200;
-    background: linear-gradient(135deg, #00e5ff 0%, #7c3aed 100%);
+    background: linear-gradient(135deg, #ffa500 0%, #d97706 100%);
     color: #ffffff;
-    box-shadow: 0 8px 28px -10px rgba(0, 229, 255, 0.55), 0 8px 28px -14px rgba(124, 58, 237, 0.6);
+    box-shadow: 0 8px 28px -10px rgba(255, 165, 0, 0.55), 0 8px 28px -14px rgba(217, 119, 6, 0.6);
   }
   .btn-gradient:hover:not(:disabled) {
-    box-shadow: 0 12px 36px -10px rgba(0, 229, 255, 0.7), 0 12px 36px -12px rgba(124, 58, 237, 0.7);
+    box-shadow: 0 12px 36px -10px rgba(255, 165, 0, 0.7), 0 12px 36px -12px rgba(217, 119, 6, 0.7);
     transform: translateY(-1px);
   }
 
   html.light .btn-gradient {
-    background: linear-gradient(135deg, #00b8d9 0%, #7c3aed 100%);
+    background: linear-gradient(135deg, #d97706 0%, #92400e 100%);
     color: #ffffff;
-    box-shadow: 0 8px 28px -10px rgba(0, 184, 217, 0.35), 0 8px 28px -14px rgba(124, 58, 237, 0.35);
+    box-shadow: 0 8px 28px -10px rgba(217, 119, 6, 0.35), 0 8px 28px -14px rgba(146, 64, 14, 0.35);
   }
   html.light .btn-gradient:hover:not(:disabled) {
-    box-shadow: 0 12px 36px -10px rgba(0, 184, 217, 0.45), 0 12px 36px -12px rgba(124, 58, 237, 0.45);
+    box-shadow: 0 12px 36px -10px rgba(217, 119, 6, 0.45), 0 12px 36px -12px rgba(146, 64, 14, 0.45);
   }
   .btn-gradient:active:not(:disabled) {
     transform: translateY(0);
@@ -401,9 +437,9 @@ html.light {
 
   /* ===== GLOBAL BACKGROUND SYSTEM ===== */
   
-  /* Base gradient background - Dark mode */
+  /* Base gradient background - Warm mode */
   html {
-    background: linear-gradient(180deg, #030712 0%, #050816 50%, #0A1020 100%);
+    background: linear-gradient(180deg, #2a1810 0%, #1a0f05 50%, #0f0804 100%);
     background-attachment: fixed;
   }
 
@@ -411,21 +447,21 @@ html.light {
   html.light {
     background: linear-gradient(
       180deg,
-      #f8fafc 0%,
-      #f1f5f9 50%,
-      #eef2ff 100%
+      #f5ede2 0%,
+      #eae3d8 50%,
+      #dfd5ca 100%
     );
     background-attachment: fixed;
   }
 
-  /* Fixed Cyan Glow - Top Left (Dark only) */
+  /* Fixed Orange Glow - Top Left */
   .glow-cyan {
     position: fixed;
     top: -200px;
     left: -200px;
     width: 600px;
     height: 600px;
-    background: radial-gradient(circle, rgba(0, 229, 255, 0.35) 0%, rgba(0, 229, 255, 0.1) 40%, transparent 70%);
+    background: radial-gradient(circle, rgba(255, 165, 0, 0.35) 0%, rgba(255, 165, 0, 0.1) 40%, transparent 70%);
     border-radius: 9999px;
     pointer-events: none;
     z-index: 0;
@@ -436,14 +472,14 @@ html.light {
     display: none;
   }
 
-  /* Fixed Purple Glow - Top Right (Dark only) */
+  /* Fixed Golden Glow - Top Right */
   .glow-purple {
     position: fixed;
     top: -150px;
     right: -150px;
     width: 500px;
     height: 500px;
-    background: radial-gradient(circle, rgba(124, 58, 237, 0.3) 0%, rgba(124, 58, 237, 0.08) 40%, transparent 70%);
+    background: radial-gradient(circle, rgba(217, 119, 6, 0.3) 0%, rgba(217, 119, 6, 0.08) 40%, transparent 70%);
     border-radius: 9999px;
     pointer-events: none;
     z-index: 0;
@@ -454,7 +490,7 @@ html.light {
     display: none;
   }
 
-  /* Fixed Blue Glow - Center (Dark only) */
+  /* Fixed Amber Glow - Center */
   .glow-blue {
     position: fixed;
     top: 50%;
@@ -462,7 +498,7 @@ html.light {
     transform: translate(-50%, -50%);
     width: 700px;
     height: 700px;
-    background: radial-gradient(circle, rgba(59, 130, 246, 0.25) 0%, rgba(59, 130, 246, 0.08) 45%, transparent 70%);
+    background: radial-gradient(circle, rgba(180, 83, 9, 0.25) 0%, rgba(180, 83, 9, 0.08) 45%, transparent 70%);
     border-radius: 9999px;
     pointer-events: none;
     z-index: 0;
