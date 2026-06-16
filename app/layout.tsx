@@ -3,6 +3,7 @@ import type { Metadata } from 'next'
 import { Inter, Geist_Mono } from 'next/font/google'
 import './globals.css'
 import { Web3Provider } from '@/context/Web3Context'
+import { ThemeProvider } from '@/context/ThemeContext'
 import { ThreeDBackground } from '@/components/ThreeDBackground'
 
 const inter = Inter({
@@ -53,9 +54,11 @@ export default function RootLayout({
 
         <ThreeDBackground />
         <div className="relative z-10 content-wrapper">
-          <Web3Provider>
-            {children}
-          </Web3Provider>
+          <ThemeProvider>
+            <Web3Provider>
+              {children}
+            </Web3Provider>
+          </ThemeProvider>
         </div>
         {process.env.NODE_ENV === 'production' && <Analytics />}
       </body>

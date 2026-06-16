@@ -4,6 +4,7 @@ import React from 'react';
 import { useWeb3 } from '@/context/Web3Context';
 import { formatAddress } from '@/lib/web3';
 import { WalletSelectorModal } from '@/components/WalletSelectorModal';
+import { ThemeToggle } from '@/components/ThemeToggle';
 
 interface NavigationHeaderProps {
   currentPage: 'swap' | 'liquidity' | 'faucet' | 'quests' | 'leaderboard';
@@ -70,20 +71,23 @@ export const NavigationHeader: React.FC<NavigationHeaderProps> = ({ currentPage,
           </div>
 
           {!isConnected ? (
-            <button
-              onClick={openWalletSelector}
-              disabled={isLoading}
-              className="btn-gradient rounded-xl px-5 py-2.5 text-sm disabled:opacity-50"
-            >
-              {isLoading ? (
-                <span className="animate-spin" aria-hidden="true">⚙️</span>
-              ) : (
-                <span aria-hidden="true">👛</span>
-              )}
-              Connect Wallet
-            </button>
+            <div className="flex items-center gap-3">
+              <ThemeToggle />
+              <button
+                onClick={openWalletSelector}
+                disabled={isLoading}
+                className="btn-gradient rounded-xl px-5 py-2.5 text-sm disabled:opacity-50"
+              >
+                {isLoading ? (
+                  <span className="animate-spin" aria-hidden="true">⚙️</span>
+                ) : (
+                  <span aria-hidden="true">👛</span>
+                )}
+                Connect Wallet
+              </button>
+            </div>
           ) : isCorrectChain ? (
-            <div className="relative">
+            <div className="relative flex items-center gap-3">
               <button
                 onClick={() => setShowMenu(!showMenu)}
                 disabled={isLoading}
@@ -113,14 +117,17 @@ export const NavigationHeader: React.FC<NavigationHeaderProps> = ({ currentPage,
               )}
             </div>
           ) : (
-            <button
-              onClick={handleSwitchNetwork}
-              disabled={isLoading}
-              className="btn-primary rounded-xl px-4 py-2.5 text-sm"
-            >
-              {isLoading && <span className="animate-spin" aria-hidden="true">⚙️</span>}
-              Switch Network
-            </button>
+            <div className="flex items-center gap-3">
+              <ThemeToggle />
+              <button
+                onClick={handleSwitchNetwork}
+                disabled={isLoading}
+                className="btn-primary rounded-xl px-4 py-2.5 text-sm"
+              >
+                {isLoading && <span className="animate-spin" aria-hidden="true">⚙️</span>}
+                Switch Network
+              </button>
+            </div>
           )}
         </div>
 

@@ -2,7 +2,7 @@
 @import 'shadcn/tailwind.css';
 
 @theme {
-  /* Core palette */
+  /* Core palette - Dark mode (default) */
   --color-background: #050816;
   --color-foreground: #ffffff;
 
@@ -38,9 +38,51 @@
   --radius: 1rem;
 }
 
+/* Light theme overrides */
+html.light {
+  --color-background: #f8fafc;
+  --color-foreground: #0f172a;
+
+  --color-card: #ffffff;
+  --color-card-foreground: #0f172a;
+  --color-popover: #ffffff;
+  --color-popover-foreground: #0f172a;
+
+  --color-primary: #00e5ff;
+  --color-primary-foreground: #050816;
+
+  --color-secondary: rgba(15, 23, 42, 0.05);
+  --color-secondary-foreground: #0f172a;
+
+  --color-muted: rgba(15, 23, 42, 0.08);
+  --color-muted-foreground: #64748b;
+
+  --color-accent: #7c3aed;
+  --color-accent-foreground: #ffffff;
+
+  --color-destructive: #f43f5e;
+  --color-destructive-foreground: #ffffff;
+
+  --color-success: #22d3a7;
+
+  --color-border: rgba(15, 23, 42, 0.12);
+  --color-input: rgba(15, 23, 42, 0.08);
+  --color-ring: rgba(0, 229, 255, 0.5);
+}
+
+html {
+  color-scheme: dark;
+}
+
+html.light {
+  color-scheme: light;
+}
+
+
 @layer base {
   * {
     border-color: var(--color-border);
+    @apply transition-colors duration-300;
   }
 
   body {
@@ -54,6 +96,11 @@
   ::selection {
     background: rgba(0, 229, 255, 0.25);
     color: #ffffff;
+  }
+
+  html.light ::selection {
+    background: rgba(0, 229, 255, 0.2);
+    color: #0f172a;
   }
 
   /* Refined scrollbar */
@@ -72,6 +119,15 @@
   }
   ::-webkit-scrollbar-thumb:hover {
     background: rgba(0, 229, 255, 0.3);
+    background-clip: padding-box;
+  }
+
+  html.light ::-webkit-scrollbar-thumb {
+    background: rgba(15, 23, 42, 0.2);
+  }
+
+  html.light ::-webkit-scrollbar-thumb:hover {
+    background: rgba(0, 229, 255, 0.4);
     background-clip: padding-box;
   }
 
@@ -105,6 +161,20 @@
     position: relative;
   }
 
+  html.light .glass-card {
+    background: linear-gradient(
+      160deg,
+      rgba(255, 255, 255, 0.95) 0%,
+      rgba(255, 255, 255, 0.9) 100%
+    );
+    border: 1px solid rgba(15, 23, 42, 0.1);
+    box-shadow:
+      0 1px 0 0 rgba(255, 255, 255, 0.5) inset,
+      0 8px 32px -8px rgba(0, 0, 0, 0.06),
+      0 20px 64px -20px rgba(0, 0, 0, 0.08),
+      0 0 60px -16px rgba(0, 229, 255, 0.1);
+  }
+
   .glass-card-hover {
     transition: border-color 250ms ease, box-shadow 250ms ease, transform 250ms ease;
   }
@@ -115,6 +185,14 @@
       0 24px 72px -16px rgba(0, 0, 0, 0.85),
       0 0 60px -8px rgba(0, 229, 255, 0.4);
     transform: translateY(-2px);
+  }
+
+  html.light .glass-card-hover:hover {
+    border-color: rgba(0, 229, 255, 0.3);
+    box-shadow:
+      0 1px 0 0 rgba(255, 255, 255, 0.5) inset,
+      0 24px 72px -16px rgba(0, 0, 0, 0.1),
+      0 0 60px -8px rgba(0, 229, 255, 0.2);
   }
 
   .glass-panel {
