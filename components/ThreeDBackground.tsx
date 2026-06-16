@@ -2,29 +2,6 @@
 
 import React, { useEffect, useRef } from 'react';
 
-// Simplex noise implementation for organic animations
-const perlinNoise = (() => {
-  const p = [151, 160, 137, 91, 90, 15, 131, 13, 201, 95, 96, 53, 194, 233, 7, 225, 140, 36, 103, 30, 69, 142, 8, 99, 37, 240, 21, 10, 23, 190, 6, 148, 247, 120, 234, 75, 0, 26, 197, 62, 94, 252, 219, 203, 117, 35, 11, 32, 57, 177, 33, 88, 237, 149, 56, 87, 174, 20, 125, 136, 171, 168, 68, 175, 74, 165, 71, 134, 139, 48, 27, 166, 102, 143, 54, 65, 25, 63, 161, 1, 215, 104, 142, 212, 124, 165, 82, 180, 36, 89, 130, 149, 138, 115, 239, 130, 189, 17, 58, 87, 244, 20, 113, 95, 130, 140, 2, 113, 98, 16, 4, 33, 46, 137, 13, 65, 27, 39, 97, 76, 73, 20, 37, 102, 72, 3, 246, 14, 97, 53, 87, 185, 134, 193, 29, 158, 225, 248, 152, 17, 105, 217, 142, 148, 155, 30, 135, 233, 206, 85, 40, 223, 140, 161, 137, 13, 191, 230, 66, 104, 153, 167, 51, 0, 65, 153, 33, 23, 5, 165, 1, 165, 142, 1, 6, 143, 92, 200, 16, 4, 33, 46, 200, 206, 86, 40, 123, 140, 60, 137, 13, 201, 202, 112, 45, 51, 233, 79, 220, 135, 161, 137, 13, 191, 230, 66, 104, 153, 167, 51, 0, 65, 153, 33, 23, 5, 165, 1, 165, 142, 1, 6, 143, 92, 200, 16, 4, 33, 46, 200, 206, 86, 40, 123, 140, 60, 137, 13, 201, 202, 112, 45, 51];
-  const perm = [...p, ...p];
-  
-  const fade = (t: number) => t * t * t * (t * (t * 6 - 15) + 10);
-  const lerp = (t: number, a: number, b: number) => a + t * (b - a);
-  const grad = (hash: number, x: number) => {
-    const h = hash & 15;
-    const u = h < 8 ? x : -x;
-    return u;
-  };
-  
-  return (x: number) => {
-    const xi = Math.floor(x) & 255;
-    const xf = x - Math.floor(x);
-    const u = fade(xf);
-    const a = perm[xi];
-    const b = perm[xi + 1];
-    return lerp(u, grad(a, xf), grad(b, xf - 1));
-  };
-})();
-
 export const ThreeDBackground: React.FC = () => {
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
@@ -46,8 +23,8 @@ export const ThreeDBackground: React.FC = () => {
     let animationFrameId: number;
     let time = 0;
 
-    // Particle system for smoke/fog
-    interface Particle {
+    // Particle system for large smoke clouds
+    interface SmokeParticle {
       x: number;
       y: number;
       vx: number;
@@ -58,147 +35,186 @@ export const ThreeDBackground: React.FC = () => {
       maxLife: number;
     }
 
-    const particles: Particle[] = [];
-    
+    const particles: SmokeParticle[] = [];
+
     const createSmokeParticle = () => {
       const x = Math.random() * canvas.width;
-      const y = canvas.height + 20;
+      const y = canvas.height + 50;
+      const size = 100 + Math.random() * 250;
+      
       particles.push({
         x,
         y,
-        vx: (Math.random() - 0.5) * 0.5,
-        vy: -0.3 - Math.random() * 0.4,
-        alpha: 0.3 + Math.random() * 0.2,
-        size: 60 + Math.random() * 100,
+        vx: (Math.random() - 0.5) * 0.25,
+        vy: -0.12 - Math.random() * 0.18,
+        alpha: 0.2 + Math.random() * 0.12,
+        size,
         life: 0,
-        maxLife: 400 + Math.random() * 200,
+        maxLife: 700 + Math.random() * 400,
       });
     };
 
     const animate = () => {
       time += 0.0005;
 
-      // Base color
-      ctx.fillStyle = '#1a0f05';
+      // Base warm dark background
+      ctx.fillStyle = '#120600';
       ctx.fillRect(0, 0, canvas.width, canvas.height);
 
       const vpX = canvas.width * 0.5;
-      const vpY = canvas.height * 0.32;
+      const vpY = canvas.height * 0.35;
 
-      // Animated fog layer 1 - using noise
-      const fogGradient1 = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
-      const fog1Alpha = 0.08 + Math.sin(time * 1.2) * 0.03;
-      fogGradient1.addColorStop(0, `rgba(255, 165, 0, ${fog1Alpha})`);
-      fogGradient1.addColorStop(0.5, `rgba(217, 119, 6, ${fog1Alpha * 0.6})`);
-      fogGradient1.addColorStop(1, `rgba(180, 83, 9, 0)`);
-      ctx.fillStyle = fogGradient1;
+      // Layer 1: Deep atmospheric base fog
+      const baseGradient = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
+      const baseAlpha = 0.15 + Math.sin(time * 0.6) * 0.04;
+      baseGradient.addColorStop(0, `rgba(255, 165, 0, ${baseAlpha * 0.3})`);
+      baseGradient.addColorStop(0.5, `rgba(217, 119, 6, ${baseAlpha * 0.5})`);
+      baseGradient.addColorStop(1, `rgba(180, 83, 9, ${baseAlpha * 0.2})`);
+      ctx.fillStyle = baseGradient;
       ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-      // Animated primary glow
-      const topGlow = ctx.createRadialGradient(vpX, vpY * 0.6 + Math.sin(time * 0.8) * 30, 0, vpX, vpY * 0.6, canvas.height * 0.9);
-      const primaryGlowAlpha = 0.10 + Math.sin(time * 1.5) * 0.04;
-      topGlow.addColorStop(0, `rgba(255, 165, 0, ${primaryGlowAlpha})`);
-      topGlow.addColorStop(0.5, `rgba(255, 165, 0, ${primaryGlowAlpha * 0.4})`);
-      topGlow.addColorStop(1, `rgba(255, 165, 0, 0)`);
-      ctx.fillStyle = topGlow;
+      // Layer 2: Primary moving glow (large, slow)
+      const primaryX = vpX + Math.sin(time * 0.5) * canvas.width * 0.15;
+      const primaryY = vpY * 0.5 + Math.cos(time * 0.45) * 60;
+      const primaryGlow = ctx.createRadialGradient(primaryX, primaryY, 0, primaryX, primaryY, canvas.height * 0.95);
+      const primaryAlpha = 0.14 + Math.sin(time * 0.9) * 0.06;
+      primaryGlow.addColorStop(0, `rgba(255, 165, 0, ${primaryAlpha})`);
+      primaryGlow.addColorStop(0.35, `rgba(255, 140, 0, ${primaryAlpha * 0.6})`);
+      primaryGlow.addColorStop(0.7, `rgba(255, 140, 0, ${primaryAlpha * 0.2})`);
+      primaryGlow.addColorStop(1, `rgba(255, 140, 0, 0)`);
+      ctx.fillStyle = primaryGlow;
       ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-      // Animated secondary glow
-      const secondaryX = canvas.width * (0.18 + Math.sin(time * 0.6) * 0.08);
-      const secondaryY = canvas.height * (0.85 + Math.cos(time * 0.7) * 0.1);
-      const violetGlow = ctx.createRadialGradient(secondaryX, secondaryY, 0, secondaryX, secondaryY, canvas.height * 0.7);
-      const secondaryGlowAlpha = 0.12 + Math.sin(time * 1.8) * 0.05;
-      violetGlow.addColorStop(0, `rgba(217, 119, 6, ${secondaryGlowAlpha})`);
-      violetGlow.addColorStop(1, `rgba(217, 119, 6, 0)`);
-      ctx.fillStyle = violetGlow;
+      // Layer 3: Secondary warm glow (left side, pulsing)
+      const secondaryX = canvas.width * (0.2 + Math.sin(time * 0.35) * 0.15);
+      const secondaryY = canvas.height * (0.7 + Math.cos(time * 0.4) * 0.2);
+      const secondaryGlow = ctx.createRadialGradient(secondaryX, secondaryY, 0, secondaryX, secondaryY, canvas.height * 0.75);
+      const secondaryAlpha = 0.16 + Math.sin(time * 1.1 + 1.5) * 0.07;
+      secondaryGlow.addColorStop(0, `rgba(217, 119, 6, ${secondaryAlpha})`);
+      secondaryGlow.addColorStop(0.4, `rgba(217, 119, 6, ${secondaryAlpha * 0.45})`);
+      secondaryGlow.addColorStop(1, `rgba(217, 119, 6, 0)`);
+      ctx.fillStyle = secondaryGlow;
       ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-      // Animated light rays
-      const rayCount = 5;
+      // Layer 4: Tertiary accent glow (right side, slow drift)
+      const tertiaryX = canvas.width * (0.75 + Math.sin(time * 0.3) * 0.12);
+      const tertiaryY = canvas.height * (0.65 + Math.cos(time * 0.35) * 0.15);
+      const tertiaryGlow = ctx.createRadialGradient(tertiaryX, tertiaryY, 0, tertiaryX, tertiaryY, canvas.height * 0.8);
+      const tertiaryAlpha = 0.12 + Math.sin(time * 0.75 + 2.5) * 0.05;
+      tertiaryGlow.addColorStop(0, `rgba(255, 140, 0, ${tertiaryAlpha})`);
+      tertiaryGlow.addColorStop(0.5, `rgba(255, 140, 0, ${tertiaryAlpha * 0.3})`);
+      tertiaryGlow.addColorStop(1, `rgba(255, 140, 0, 0)`);
+      ctx.fillStyle = tertiaryGlow;
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      // Layer 5: Center golden ambient glow
+      const ambientGlow = ctx.createRadialGradient(vpX, vpY, 0, vpX, vpY, canvas.height * 1.2);
+      const ambientAlpha = 0.08 + Math.sin(time * 0.7) * 0.03;
+      ambientGlow.addColorStop(0, `rgba(255, 200, 100, ${ambientAlpha})`);
+      ambientGlow.addColorStop(0.6, `rgba(255, 165, 0, ${ambientAlpha * 0.4})`);
+      ambientGlow.addColorStop(1, `rgba(255, 140, 0, 0)`);
+      ctx.fillStyle = ambientGlow;
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      // Layer 6: Animated light rays (cinematic streaks)
+      const rayCount = 7;
       for (let i = 0; i < rayCount; i++) {
-        const rayAngle = (time * 0.3 + (i / rayCount) * Math.PI * 2) % (Math.PI * 2);
-        const rayX = vpX + Math.cos(rayAngle) * canvas.width * 0.3;
-        const rayY = vpY + Math.sin(rayAngle) * canvas.height * 0.2;
+        const rayAngle = (time * 0.15 + (i / rayCount) * Math.PI * 2) % (Math.PI * 2);
+        const rayDistance = canvas.width * 0.45;
+        const rayX = vpX + Math.cos(rayAngle) * rayDistance;
+        const rayY = vpY + Math.sin(rayAngle) * rayDistance * 0.6;
         
         const rayGradient = ctx.createLinearGradient(vpX, vpY, rayX, rayY);
-        const rayAlpha = (Math.sin(time * 2 + i) * 0.5 + 0.5) * 0.06;
-        rayGradient.addColorStop(0, `rgba(255, 200, 100, ${rayAlpha})`);
-        rayGradient.addColorStop(1, `rgba(255, 165, 0, 0)`);
+        const rayAlpha = (Math.sin(time * 1.2 + i * 0.5) * 0.5 + 0.5) * 0.1;
+        rayGradient.addColorStop(0, `rgba(255, 220, 120, ${rayAlpha * 1.3})`);
+        rayGradient.addColorStop(0.4, `rgba(255, 180, 80, ${rayAlpha})`);
+        rayGradient.addColorStop(1, `rgba(255, 140, 0, 0)`);
         
         ctx.fillStyle = rayGradient;
         ctx.beginPath();
         ctx.moveTo(vpX, vpY);
         ctx.lineTo(rayX, rayY);
-        ctx.lineTo(rayX - 50, rayY - 50);
+        ctx.lineTo(rayX - 80, rayY - 80);
         ctx.closePath();
         ctx.fill();
       }
 
-      // Subtle animated grid
-      ctx.strokeStyle = 'rgba(255, 255, 255, 0.02)';
-      ctx.lineWidth = 1;
-
-      for (let i = 0; i < 16; i++) {
-        const yOffset = Math.sin(time * 0.5 + i * 0.3) * 2;
-        const y = (canvas.height / 16) * i + yOffset;
-        ctx.beginPath();
-        ctx.moveTo(0, y);
-        ctx.lineTo(canvas.width, y);
-        ctx.stroke();
+      // Layer 7: Horizontal animated fog bands (slow wave motion)
+      for (let bandIdx = 0; bandIdx < 5; bandIdx++) {
+        const bandY = (canvas.height / 6) * (bandIdx + 1);
+        const bandWave = Math.sin(time * 0.4 + bandIdx * 0.6) * 5;
+        const bandWave2 = Math.cos(time * 0.3 + bandIdx * 0.7) * 3;
+        
+        const bandGradient = ctx.createLinearGradient(0, bandY + bandWave, canvas.width, bandY + bandWave);
+        const bandAlpha = (0.06 + Math.sin(time * 0.6 + bandIdx * 0.3) * 0.03);
+        
+        bandGradient.addColorStop(0, `rgba(255, 165, 0, 0)`);
+        bandGradient.addColorStop(0.5, `rgba(255, 165, 0, ${bandAlpha})`);
+        bandGradient.addColorStop(1, `rgba(255, 165, 0, 0)`);
+        
+        ctx.fillStyle = bandGradient;
+        ctx.fillRect(0, bandY - 60 + bandWave + bandWave2, canvas.width, 120);
       }
 
-      for (let i = 0; i < 12; i++) {
-        const xOffset = Math.cos(time * 0.4 + i * 0.4) * 2;
-        const x = (canvas.width / 12) * i + xOffset;
-        ctx.beginPath();
-        ctx.moveTo(x, 0);
-        ctx.lineTo(x, canvas.height);
-        ctx.stroke();
-      }
-
-      // Animated accent lines with more dynamic motion
-      const accentLines = [0.25, 0.5, 0.75];
-      accentLines.forEach((position, index) => {
-        const y = canvas.height * position;
-        const glow = Math.sin(time * (4 + index * 0.5) + index) * 0.06 + 0.08;
-        const waveOffset = Math.sin(time * 1.2 + index * 2) * 5;
-        
-        ctx.strokeStyle = `rgba(255, 165, 0, ${glow})`;
-        ctx.lineWidth = 1.5;
-        ctx.beginPath();
-        ctx.moveTo(0, y + waveOffset);
-        
-        for (let x = 0; x < canvas.width; x += 20) {
-          const noiseVal = Math.sin((x * 0.005 + time * 0.8) * Math.PI) * 3;
-          ctx.lineTo(x, y + waveOffset + noiseVal);
-        }
-        ctx.stroke();
-      });
-
-      // Smoke/fog particle system
-      if (Math.random() < 0.15) {
+      // Layer 8: Large slow-moving smoke particles (most visible element)
+      if (Math.random() < 0.06) {
         createSmokeParticle();
       }
 
+      // Render particles with soft blending
       particles.forEach((particle, idx) => {
         particle.life++;
         particle.x += particle.vx;
         particle.y += particle.vy;
-        particle.vy *= 0.98;
-        particle.vx += (Math.random() - 0.5) * 0.05;
+        
+        // Subtle wind drift
+        particle.vx += Math.sin(time * 0.4 + particle.x * 0.0008) * 0.008;
+        particle.vy *= 0.996;
 
         const progress = particle.life / particle.maxLife;
-        const currentAlpha = particle.alpha * (1 - progress * progress);
+        const easeOut = Math.pow(1 - progress, 1.8);
+        const currentAlpha = particle.alpha * easeOut;
+        const currentSize = particle.size * (0.5 + progress * 0.6);
 
-        ctx.fillStyle = `rgba(255, 165, 0, ${currentAlpha * 0.15})`;
+        // Draw smoke with soft edges
+        const particleGradient = ctx.createRadialGradient(
+          particle.x,
+          particle.y,
+          0,
+          particle.x,
+          particle.y,
+          currentSize
+        );
+        particleGradient.addColorStop(0, `rgba(255, 165, 0, ${currentAlpha * 0.3})`);
+        particleGradient.addColorStop(0.6, `rgba(217, 119, 6, ${currentAlpha * 0.15})`);
+        particleGradient.addColorStop(1, `rgba(255, 140, 0, 0)`);
+
+        ctx.fillStyle = particleGradient;
         ctx.beginPath();
-        ctx.arc(particle.x, particle.y, particle.size * (0.5 + progress * 0.3), 0, Math.PI * 2);
+        ctx.arc(particle.x, particle.y, currentSize, 0, Math.PI * 2);
         ctx.fill();
 
         if (particle.life > particle.maxLife) {
           particles.splice(idx, 1);
         }
       });
+
+      // Layer 9: Very subtle animated noise texture overlay
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.008)';
+      ctx.lineWidth = 0.3;
+      
+      for (let i = 0; i < 6; i++) {
+        const noiseY = (canvas.height / 7) * (i + 1);
+        const waveY = Math.sin(time * 0.25 + i * 0.5) * 6;
+        ctx.beginPath();
+        ctx.moveTo(0, noiseY + waveY);
+        
+        for (let x = 0; x < canvas.width; x += 50) {
+          const noiseVal = Math.sin((x * 0.003 + time * 0.5 + i) * Math.PI) * 3;
+          ctx.lineTo(x, noiseY + waveY + noiseVal);
+        }
+        ctx.stroke();
+      }
 
       animationFrameId = requestAnimationFrame(animate);
     };
