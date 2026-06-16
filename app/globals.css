@@ -246,4 +246,75 @@
   .animate-pulse-soft {
     animation: pulse-soft 2s ease-in-out infinite;
   }
+
+  /* ===== Atmospheric Background Glows ===== */
+  @keyframes glow-pulse {
+    0%, 100% {
+      opacity: 0.4;
+      filter: blur(80px);
+    }
+    50% {
+      opacity: 0.6;
+      filter: blur(100px);
+    }
+  }
+
+  /* Cyan glow - top right */
+  .glow-cyan {
+    position: fixed;
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(0, 229, 255, 0.15) 0%, transparent 70%);
+    border-radius: 9999px;
+    top: -200px;
+    right: -150px;
+    pointer-events: none;
+    animation: glow-pulse 8s ease-in-out infinite;
+    z-index: 0;
+  }
+
+  /* Purple glow - middle left */
+  .glow-purple {
+    position: fixed;
+    width: 700px;
+    height: 700px;
+    background: radial-gradient(circle, rgba(124, 58, 237, 0.12) 0%, transparent 70%);
+    border-radius: 9999px;
+    top: 30%;
+    left: -250px;
+    pointer-events: none;
+    animation: glow-pulse 10s ease-in-out infinite reverse;
+    z-index: 0;
+  }
+
+  /* Blue glow - bottom right */
+  .glow-blue {
+    position: fixed;
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle, rgba(59, 130, 246, 0.1) 0%, transparent 70%);
+    border-radius: 9999px;
+    bottom: -150px;
+    right: 10%;
+    pointer-events: none;
+    animation: glow-pulse 12s ease-in-out infinite;
+    z-index: 0;
+  }
+
+  /* Mesh gradient overlay for depth */
+  .mesh-gradient {
+    position: fixed;
+    inset: 0;
+    background: 
+      linear-gradient(135deg, rgba(0, 229, 255, 0.02) 0%, transparent 50%),
+      linear-gradient(45deg, rgba(124, 58, 237, 0.02) 0%, transparent 50%);
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  /* Content wrapper to stack above glows */
+  .content-wrapper {
+    position: relative;
+    z-index: 10;
+  }
 }
