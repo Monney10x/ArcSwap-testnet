@@ -31,8 +31,8 @@ export default function AdminLoginPage() {
       const hashHex = hashArray.map((b) => b.toString(16).padStart(2, '0')).join('');
 
       // Compare with stored hash (admin123 hashed)
-      // SHA-256 of "admin123" = 0192523c1d6cba5c0b6370138a4172e0287cd5cbfe291eefaf1242a27126eaa6
-      const correctHash = '0192523c1d6cba5c0b6370138a4172e0287cd5cbfe291eefaf1242a27126eaa6';
+      // SHA-256 of "admin123" = 240be518fabd2724ddb6f04eeb1da5967448d7e831c08c8fa822809f74c720a9
+      const correctHash = '240be518fabd2724ddb6f04eeb1da5967448d7e831c08c8fa822809f74c720a9';
 
       if (hashHex === correctHash) {
         // Create session token
