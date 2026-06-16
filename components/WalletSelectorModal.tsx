@@ -54,15 +54,15 @@ export const WalletSelectorModal: React.FC<WalletSelectorModalProps> = ({
   return (
     <>
       {/* Backdrop */}
-      <div 
-        className="fixed inset-0 bg-black/50 z-40"
+      <div
+        className="fixed inset-0 bg-black/60 backdrop-blur-sm z-40"
         onClick={onClose}
       />
-      
+
       {/* Modal */}
-      <div className="fixed inset-0 flex items-center justify-center z-50 pointer-events-none">
-        <div className="bg-card border border-border rounded-lg p-6 max-w-md w-full mx-4 pointer-events-auto shadow-xl">
-          <h2 className="text-xl font-bold text-foreground mb-2">Select Wallet</h2>
+      <div className="fixed inset-0 flex items-center justify-center z-50 pointer-events-none p-4">
+        <div className="glass-card rounded-2xl p-6 max-w-md w-full pointer-events-auto animate-fade-in-up">
+          <h2 className="text-xl font-bold text-foreground mb-1">Select Wallet</h2>
           <p className="text-sm text-muted-foreground mb-6">
             Choose which wallet to connect
           </p>
@@ -73,16 +73,16 @@ export const WalletSelectorModal: React.FC<WalletSelectorModalProps> = ({
                 key={wallet.id}
                 onClick={() => handleWalletSelect(wallet.id)}
                 disabled={isLoading}
-                className="w-full p-4 border border-border rounded-lg hover:bg-secondary/50 transition-colors disabled:opacity-50 disabled:cursor-not-allowed text-left bg-background"
+                className="w-full p-4 glass-panel rounded-xl hover:border-primary/40 hover:bg-primary/5 transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed text-left"
               >
                 <div className="flex items-center gap-3">
-                  <span className="text-3xl">{wallet.icon}</span>
+                  <span className="text-3xl" aria-hidden="true">{wallet.icon}</span>
                   <div className="flex-1">
                     <p className="font-semibold text-foreground text-base">{wallet.name}</p>
                     <p className="text-xs text-muted-foreground">{wallet.description}</p>
                   </div>
                   {isLoading && (
-                    <span className="animate-spin text-xl">⚙️</span>
+                    <span className="animate-spin text-xl" aria-hidden="true">⚙️</span>
                   )}
                 </div>
               </button>
@@ -92,7 +92,7 @@ export const WalletSelectorModal: React.FC<WalletSelectorModalProps> = ({
           <button
             onClick={onClose}
             disabled={isLoading}
-            className="w-full mt-6 py-2 px-4 text-muted-foreground hover:text-foreground transition-colors disabled:opacity-50 text-sm"
+            className="w-full mt-6 py-2.5 px-4 text-muted-foreground hover:text-foreground transition-colors disabled:opacity-50 text-sm"
           >
             Cancel
           </button>

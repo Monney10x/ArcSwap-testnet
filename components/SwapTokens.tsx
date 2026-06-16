@@ -156,28 +156,28 @@ export const SwapTokens: React.FC = () => {
   return (
     <div className="space-y-6">
       {!isConnected ? (
-        <div className="glassmorphic cyan-glow rounded-lg p-4 text-center border border-cyan-500/20">
-          <p className="text-sm text-foreground">Connect your wallet to swap tokens</p>
+        <div className="glass-card rounded-2xl p-6 text-center">
+          <p className="text-sm text-muted-foreground">Connect your wallet to swap tokens</p>
         </div>
       ) : !isCorrectChain ? (
-        <div className="glassmorphic rounded-lg p-4 text-center border border-red-500/20" style={{boxShadow: '0 0 20px rgba(255, 68, 68, 0.1)'}}>
+        <div className="glass-card rounded-2xl p-6 text-center border border-destructive/30">
           <p className="text-sm text-foreground">Please switch to Arc Testnet</p>
         </div>
       ) : (
         <>
           {/* Balance Display */}
-          <div className="glassmorphic cyan-glow rounded-lg p-4">
+          <div className="glass-card rounded-2xl p-5">
             <div className="flex justify-between items-center">
-              <span className="text-sm text-foreground/80 font-medium">Your {swapFrom} Balance</span>
-              <span className="text-lg font-bold bg-gradient-to-r from-cyan-400 to-violet-400 bg-clip-text text-transparent">{realBalance.toFixed(6)} {swapFrom}</span>
+              <span className="text-sm text-muted-foreground font-medium">Your {swapFrom} Balance</span>
+              <span className="text-lg font-bold text-gradient-brand">{realBalance.toFixed(6)} {swapFrom}</span>
             </div>
           </div>
 
-          <form onSubmit={handleSubmit} className="space-y-4">
+          <form onSubmit={handleSubmit} className="glass-card rounded-2xl p-6 space-y-4">
           {/* From Section */}
           <div>
-            <label className="block text-sm font-medium text-foreground mb-2">From</label>
-            <div className="flex gap-2 mb-2">
+            <label className="block text-sm font-medium text-muted-foreground mb-2">From</label>
+            <div className="flex gap-2 mb-3">
               {(['ARC', 'USDC', 'USDT'] as const).map((token) => (
                 <button
                   key={token}
@@ -191,10 +191,10 @@ export const SwapTokens: React.FC = () => {
                       setToAmount('');
                     }
                   }}
-                  className={`px-3 py-1.5 rounded-lg text-sm font-medium transition-colors ${
+                  className={`px-4 py-1.5 rounded-lg text-sm font-semibold transition-all duration-200 ${
                     swapFrom === token
-                      ? 'bg-primary text-primary-foreground'
-                      : 'bg-secondary text-muted-foreground hover:bg-secondary/80'
+                      ? 'bg-primary text-primary-foreground shadow-[0_4px_16px_-6px_rgba(0,229,255,0.6)]'
+                      : 'glass-panel text-muted-foreground hover:text-foreground'
                   }`}
                 >
                   {token}
@@ -208,14 +208,14 @@ export const SwapTokens: React.FC = () => {
               placeholder="0.00"
               step="0.000001"
               min="0"
-              className="w-full px-4 py-2 border border-input rounded-lg focus:outline-none focus:ring-2 focus:ring-primary bg-background text-foreground"
+              className="input-premium rounded-xl px-4 py-3 text-lg font-medium"
               disabled={isSwapping}
             />
             <div className="flex gap-2 mt-2">
               <button
                 type="button"
                 onClick={() => handlePercentage(25)}
-                className="flex-1 px-2 py-1 text-xs font-medium bg-secondary text-muted-foreground rounded hover:bg-secondary/80 transition-colors"
+                className="flex-1 px-2 py-1.5 text-xs font-medium glass-panel text-muted-foreground rounded-lg hover:text-primary transition-colors disabled:opacity-40"
                 disabled={isSwapping || realBalance === 0}
               >
                 25% ({(realBalance * 0.25).toFixed(2)})
@@ -223,7 +223,7 @@ export const SwapTokens: React.FC = () => {
               <button
                 type="button"
                 onClick={() => handlePercentage(50)}
-                className="flex-1 px-2 py-1 text-xs font-medium bg-secondary text-muted-foreground rounded hover:bg-secondary/80 transition-colors"
+                className="flex-1 px-2 py-1.5 text-xs font-medium glass-panel text-muted-foreground rounded-lg hover:text-primary transition-colors disabled:opacity-40"
                 disabled={isSwapping || realBalance === 0}
               >
                 50% ({(realBalance * 0.5).toFixed(2)})
@@ -231,7 +231,7 @@ export const SwapTokens: React.FC = () => {
               <button
                 type="button"
                 onClick={() => handlePercentage(100)}
-                className="flex-1 px-2 py-1 text-xs font-medium bg-secondary text-muted-foreground rounded hover:bg-secondary/80 transition-colors"
+                className="flex-1 px-2 py-1.5 text-xs font-medium glass-panel text-muted-foreground rounded-lg hover:text-primary transition-colors disabled:opacity-40"
                 disabled={isSwapping || realBalance === 0}
               >
                 100% ({realBalance.toFixed(2)})
@@ -240,12 +240,13 @@ export const SwapTokens: React.FC = () => {
           </div>
 
           {/* Swap Direction Button */}
-          <div className="flex justify-center py-2">
+          <div className="flex justify-center">
             <button
               type="button"
               onClick={handleSwapDirection}
-              className="swap-arrow neon-button text-white p-3 rounded-full font-bold text-xl disabled:opacity-50 disabled:cursor-not-allowed"
+              className="btn-gradient w-11 h-11 rounded-xl text-lg disabled:opacity-50 disabled:cursor-not-allowed"
               disabled={isSwapping}
+              aria-label="Swap direction"
             >
               ⇅
             </button>
@@ -253,18 +254,18 @@ export const SwapTokens: React.FC = () => {
 
           {/* To Section */}
           <div>
-            <label className="block text-sm font-medium text-foreground mb-2">To</label>
-            <div className="flex gap-2 mb-2">
+            <label className="block text-sm font-medium text-muted-foreground mb-2">To</label>
+            <div className="flex gap-2 mb-3">
               {(['ARC', 'USDC', 'USDT'] as const).map((token) => (
                 swapFrom !== token && (
                   <button
                     key={token}
                     type="button"
                     onClick={() => handleSwapTokenTo(token)}
-                    className={`px-3 py-1.5 rounded-lg text-sm font-medium transition-colors ${
+                    className={`px-4 py-1.5 rounded-lg text-sm font-semibold transition-all duration-200 ${
                       swapTo === token
-                        ? 'bg-primary text-primary-foreground'
-                        : 'bg-secondary text-muted-foreground hover:bg-secondary/80'
+                        ? 'bg-primary text-primary-foreground shadow-[0_4px_16px_-6px_rgba(0,229,255,0.6)]'
+                        : 'glass-panel text-muted-foreground hover:text-foreground'
                     }`}
                   >
                     {token}
@@ -279,40 +280,40 @@ export const SwapTokens: React.FC = () => {
               placeholder="0.00"
               step="0.000001"
               min="0"
-              className="w-full px-4 py-2 border border-input rounded-lg focus:outline-none focus:ring-2 focus:ring-primary bg-background text-foreground"
+              className="input-premium rounded-xl px-4 py-3 text-lg font-medium"
               disabled={isSwapping}
             />
           </div>
 
           {/* Rate Display */}
-          <div className="bg-secondary rounded-lg p-3 text-sm">
+          <div className="glass-panel rounded-xl p-4 text-sm">
             <div className="flex justify-between text-muted-foreground">
               <span>Exchange Rate</span>
-              <span>1 {swapFrom} = {exchangeRates[swapFrom][swapTo].toFixed(4)} {swapTo}</span>
+              <span className="text-foreground font-medium">1 {swapFrom} = {exchangeRates[swapFrom][swapTo].toFixed(4)} {swapTo}</span>
             </div>
             {fromAmount && toAmount && (
-              <div className="flex justify-between text-foreground mt-2">
-                <span>You will get</span>
-                <span className="font-medium">{toAmount} {swapTo}</span>
+              <div className="flex justify-between text-foreground mt-2 pt-2 border-t border-border">
+                <span className="text-muted-foreground">You will get</span>
+                <span className="font-semibold text-primary">{toAmount} {swapTo}</span>
               </div>
             )}
           </div>
 
           {error && (
-            <div className="bg-red-50 border border-red-200 rounded-lg p-3">
-              <p className="text-sm text-red-900">{error}</p>
+            <div className="rounded-xl p-3 bg-destructive/10 border border-destructive/30">
+              <p className="text-sm text-destructive">{error}</p>
             </div>
           )}
 
           {success && (
-            <div className="bg-green-50 border border-green-200 rounded-lg p-3">
-              <p className="text-sm text-green-900 mb-2">{success}</p>
+            <div className="rounded-xl p-3 bg-success/10 border border-success/30">
+              <p className="text-sm text-success mb-2">{success}</p>
               {transactionHash && (
                 <a
                   href={getExplorerTxUrl(transactionHash)}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-xs text-green-700 hover:underline font-medium"
+                  className="text-xs text-success hover:underline font-medium"
                 >
                   View on ArcScan Explorer →
                 </a>
@@ -323,7 +324,7 @@ export const SwapTokens: React.FC = () => {
           <button
             type="submit"
             disabled={isSwapping || isLoading || !fromAmount || !toAmount || realBalance === 0}
-            className="pill-button w-full text-white font-bold"
+            className="btn-gradient w-full rounded-xl py-3.5 text-base"
           >
             {isSwapping ? (
               <span className="flex items-center justify-center gap-2">
@@ -343,7 +344,7 @@ export const SwapTokens: React.FC = () => {
 
           {fromAmount && realBalance > 0 && (
             <div className="text-xs text-muted-foreground text-center">
-              Remaining after swap: <span className="font-semibold">{(realBalance - parseFloat(fromAmount)).toFixed(6)} {swapFrom}</span>
+              Remaining after swap: <span className="font-semibold text-foreground">{(realBalance - parseFloat(fromAmount)).toFixed(6)} {swapFrom}</span>
             </div>
           )}
         </form>

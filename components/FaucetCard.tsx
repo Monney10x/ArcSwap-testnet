@@ -5,19 +5,19 @@ import { FAUCET_URL } from '@/lib/network';
 
 export const FaucetCard: React.FC = () => {
   return (
-    <div className="bg-white border border-border rounded-lg p-6 hover:shadow-md transition-shadow">
-      <div className="flex items-start justify-between mb-4">
+    <div className="glass-card glass-card-hover rounded-2xl p-6">
+      <div className="flex items-start justify-between mb-5">
         <div>
           <h3 className="text-lg font-semibold text-foreground">Get Testnet Tokens</h3>
           <p className="text-sm text-muted-foreground mt-1">
             Claim USDC tokens from the Circle faucet
           </p>
         </div>
-        <div className="text-2xl">💧</div>
+        <div className="flex items-center justify-center w-11 h-11 rounded-xl glass-panel text-2xl" aria-hidden="true">💧</div>
       </div>
 
-      <div className="bg-blue-50 border border-blue-200 rounded-lg p-3 mb-4">
-        <p className="text-sm text-blue-900">
+      <div className="glass-panel rounded-xl p-4 mb-5">
+        <p className="text-sm text-muted-foreground">
           Click below to open the official Circle faucet and claim tokens
         </p>
       </div>
@@ -26,12 +26,12 @@ export const FaucetCard: React.FC = () => {
         href={FAUCET_URL}
         target="_blank"
         rel="noopener noreferrer"
-        className="block w-full px-4 py-3 text-center font-semibold text-white bg-blue-500 hover:bg-blue-600 rounded transition-colors"
+        className="btn-gradient block w-full rounded-xl px-4 py-3.5 text-center"
       >
         Open Circle Faucet
       </a>
 
-      <p className="text-xs text-muted-foreground mt-4 text-center">
+      <p className="text-xs text-muted-foreground mt-4 text-center leading-relaxed">
         Visit faucet.circle.com to claim 1000 USDC per wallet every 24 hours
       </p>
     </div>

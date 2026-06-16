@@ -3,7 +3,6 @@
 import React from 'react';
 import { useWeb3 } from '@/context/Web3Context';
 import { formatAddress } from '@/lib/web3';
-import { Button } from '@/components/ui/button';
 
 interface NavigationHeaderProps {
   currentPage: 'swap' | 'liquidity' | 'faucet' | 'quests' | 'leaderboard';
@@ -37,66 +36,75 @@ export const NavigationHeader: React.FC<NavigationHeaderProps> = ({ currentPage,
   ] as const;
 
   return (
-    <header className="w-full border-b border-border bg-background sticky top-0 z-50">
+    <header className="w-full sticky top-0 z-50 border-b border-border bg-[#050816]/80 backdrop-blur-xl">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Top row: Logo and Wallet */}
-        <div className="py-4 flex justify-between items-center border-b border-border/50">
+        <div className="py-4 flex justify-between items-center">
           <div className="flex items-center gap-3">
-            <img 
-              src="/arc-logo.png" 
-              alt="Arc Network" 
-              className="w-10 h-10 object-contain"
-            />
-            <h1 className="text-xl font-bold text-foreground">ArcSwap</h1>
+            <div className="relative">
+              <div className="absolute inset-0 rounded-xl bg-primary/30 blur-lg" aria-hidden="true" />
+              <img
+                src="/arc-logo.png"
+                alt="Arc Network"
+                className="relative w-9 h-9 object-contain"
+              />
+            </div>
+            <h1 className="text-xl font-bold tracking-tight text-foreground">
+              Arc<span className="text-primary">Swap</span>
+            </h1>
           </div>
 
           {!isConnected ? (
-            <div className="flex items-center gap-3">
+            <div className="flex items-center gap-2">
               <button
                 onClick={() => handleConnect('metamask')}
                 disabled={isLoading}
-                className="px-4 py-2.5 bg-gradient-to-r from-cyan-500 to-cyan-600 text-white rounded-lg hover:from-cyan-400 hover:to-cyan-500 transition-all shadow-lg shadow-cyan-500/40 hover:shadow-cyan-500/60 disabled:opacity-50 flex items-center gap-2 text-sm font-semibold"
+                className="btn-ghost rounded-xl px-4 py-2.5 text-sm disabled:opacity-50"
               >
-                <span>🦊</span>
-                <span>MetaMask</span>
+                <span aria-hidden="true">🦊</span>
+                <span className="hidden sm:inline">MetaMask</span>
               </button>
               <button
                 onClick={() => handleConnect('okx')}
                 disabled={isLoading}
-                className="px-4 py-2.5 bg-gradient-to-r from-violet-600 to-violet-700 text-white rounded-lg hover:from-violet-500 hover:to-violet-600 transition-all shadow-lg shadow-violet-500/40 hover:shadow-violet-500/60 disabled:opacity-50 flex items-center gap-2 text-sm font-semibold"
+                className="btn-ghost rounded-xl px-4 py-2.5 text-sm disabled:opacity-50"
               >
-                <span>⬜</span>
-                <span>OKX</span>
+                <span aria-hidden="true">⬜</span>
+                <span className="hidden sm:inline">OKX</span>
               </button>
               <button
                 onClick={() => handleConnect('rabby')}
                 disabled={isLoading}
-                className="px-4 py-2.5 bg-gradient-to-r from-pink-500 to-pink-600 text-white rounded-lg hover:from-pink-400 hover:to-pink-500 transition-all shadow-lg shadow-pink-500/40 hover:shadow-pink-500/60 disabled:opacity-50 flex items-center gap-2 text-sm font-semibold"
+                className="btn-primary rounded-xl px-4 py-2.5 text-sm disabled:opacity-50"
               >
-                <span>🐰</span>
-                <span>Rabby</span>
+                <span aria-hidden="true">🐰</span>
+                <span className="hidden sm:inline">Rabby</span>
               </button>
             </div>
           ) : isCorrectChain ? (
             <div className="relative">
-              <Button
+              <button
                 onClick={() => setShowMenu(!showMenu)}
                 disabled={isLoading}
-                className="gap-2"
+                className="btn-ghost rounded-xl px-4 py-2.5 text-sm font-mono"
               >
-                {isLoading && <span className="animate-spin">⚙️</span>}
+                {isLoading ? (
+                  <span className="animate-spin" aria-hidden="true">⚙️</span>
+                ) : (
+                  <span className="w-2 h-2 rounded-full bg-success animate-pulse-soft" aria-hidden="true" />
+                )}
                 {formatAddress(address!)}
-              </Button>
-              
+              </button>
+
               {showMenu && (
-                <div className="absolute right-0 mt-2 w-48 bg-card border border-border rounded-lg shadow-lg z-50">
-                  <div className="p-3 border-b border-border">
-                    <p className="text-xs text-muted-foreground">Connected Address</p>
+                <div className="absolute right-0 mt-2 w-60 glass-card rounded-xl overflow-hidden z-50">
+                  <div className="p-4 border-b border-border">
+                    <p className="text-xs text-muted-foreground mb-1">Connected Address</p>
                     <p className="text-sm font-mono text-foreground break-all">{address}</p>
                   </div>
                   <button
                     onClick={handleDisconnect}
-                    className="w-full text-left px-4 py-2 hover:bg-secondary text-destructive font-medium text-sm"
+                    className="w-full text-left px-4 py-3 hover:bg-destructive/10 text-destructive font-medium text-sm transition-colors"
                   >
                     Disconnect Wallet
                   </button>
@@ -104,30 +112,33 @@ export const NavigationHeader: React.FC<NavigationHeaderProps> = ({ currentPage,
               )}
             </div>
           ) : (
-            <Button
+            <button
               onClick={handleSwitchNetwork}
               disabled={isLoading}
-              className="gap-2"
+              className="btn-primary rounded-xl px-4 py-2.5 text-sm"
             >
-              {isLoading && <span className="animate-spin">⚙️</span>}
+              {isLoading && <span className="animate-spin" aria-hidden="true">⚙️</span>}
               Switch Network
-            </Button>
+            </button>
           )}
         </div>
 
         {/* Navigation tabs */}
-        <nav className="flex gap-1 py-0 overflow-x-auto">
+        <nav className="flex gap-1 overflow-x-auto">
           {navItems.map((item) => (
             <button
               key={item.id}
               onClick={() => onPageChange(item.id)}
-              className={`px-4 py-3 font-medium text-sm transition-colors whitespace-nowrap border-b-2 ${
+              className={`relative px-4 py-3 font-medium text-sm transition-colors whitespace-nowrap ${
                 currentPage === item.id
-                  ? 'border-cyan-500 text-cyan-400 shadow-lg shadow-cyan-500/20'
-                  : 'border-transparent text-muted-foreground hover:text-cyan-300'
+                  ? 'text-primary'
+                  : 'text-muted-foreground hover:text-foreground'
               }`}
             >
               {item.label}
+              {currentPage === item.id && (
+                <span className="absolute bottom-0 left-2 right-2 h-0.5 rounded-full bg-primary shadow-[0_0_12px_rgba(0,229,255,0.7)]" />
+              )}
             </button>
           ))}
         </nav>

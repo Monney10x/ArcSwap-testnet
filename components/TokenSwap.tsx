@@ -3,7 +3,6 @@
 import React, { useState, ChangeEvent, FormEvent } from 'react';
 import { useWeb3 } from '@/context/Web3Context';
 import { transferUSDC, getExplorerTxUrl } from '@/lib/web3';
-import { Button } from '@/components/ui/button';
 
 export const SendUSDC: React.FC = () => {
   const { address, isConnected, isCorrectChain, balance, isLoading, refreshBalance } = useWeb3();
@@ -97,7 +96,7 @@ export const SendUSDC: React.FC = () => {
   };
 
   return (
-    <div className="bg-white border border-border rounded-lg p-6 hover:shadow-md transition-shadow">
+    <div className="glass-card rounded-2xl p-6">
       <div className="mb-6">
         <h3 className="text-lg font-semibold text-foreground mb-1">Transfer USDC</h3>
         <p className="text-sm text-muted-foreground">
@@ -106,32 +105,32 @@ export const SendUSDC: React.FC = () => {
       </div>
 
       {!isConnected ? (
-        <div className="bg-amber-50 border border-amber-200 rounded-lg p-4 text-center">
-          <p className="text-sm text-amber-900">
+        <div className="rounded-xl p-4 text-center bg-accent/10 border border-accent/30">
+          <p className="text-sm text-foreground">
             Connect your wallet to transfer tokens
           </p>
         </div>
       ) : !isCorrectChain ? (
-        <div className="bg-red-50 border border-red-200 rounded-lg p-4 text-center">
-          <p className="text-sm text-red-900">
+        <div className="rounded-xl p-4 text-center bg-destructive/10 border border-destructive/30">
+          <p className="text-sm text-foreground">
             Please switch to Arc Testnet to transfer tokens
           </p>
         </div>
       ) : (
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
-            <label className="block text-sm font-medium text-foreground mb-2">
+            <label className="block text-sm font-medium text-muted-foreground mb-2">
               Your Balance
             </label>
-            <div className="bg-muted rounded-lg p-3 text-center">
-              <p className="text-2xl font-bold text-foreground">
+            <div className="glass-panel rounded-xl p-4 text-center">
+              <p className="text-2xl font-bold text-gradient-brand">
                 {balance ? `${parseFloat(balance).toFixed(2)} USDC` : 'Loading...'}
               </p>
             </div>
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-foreground mb-2">
+            <label className="block text-sm font-medium text-muted-foreground mb-2">
               Recipient Address
             </label>
             <input
@@ -139,13 +138,13 @@ export const SendUSDC: React.FC = () => {
               value={recipientAddress}
               onChange={handleAddressChange}
               placeholder="0x..."
-              className="w-full px-4 py-2 border border-input rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 bg-background text-foreground"
+              className="input-premium rounded-xl px-4 py-3 font-mono text-sm"
               disabled={isTransferring}
             />
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-foreground mb-2">
+            <label className="block text-sm font-medium text-muted-foreground mb-2">
               Amount (USDC)
             </label>
             <input
@@ -155,14 +154,14 @@ export const SendUSDC: React.FC = () => {
               placeholder="0.00"
               step="0.000001"
               min="0"
-              className="w-full px-4 py-2 border border-input rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 bg-background text-foreground"
+              className="input-premium rounded-xl px-4 py-3 text-lg font-medium"
               disabled={isTransferring}
             />
             <div className="flex gap-2 mt-2">
               <button
                 type="button"
                 onClick={() => handlePercentage(25)}
-                className="flex-1 px-2 py-1 text-xs font-medium bg-secondary text-muted-foreground rounded hover:bg-secondary/80 transition-colors"
+                className="flex-1 px-2 py-1.5 text-xs font-medium glass-panel text-muted-foreground rounded-lg hover:text-primary transition-colors disabled:opacity-40"
                 disabled={isTransferring || !balance}
               >
                 25%
@@ -170,7 +169,7 @@ export const SendUSDC: React.FC = () => {
               <button
                 type="button"
                 onClick={() => handlePercentage(50)}
-                className="flex-1 px-2 py-1 text-xs font-medium bg-secondary text-muted-foreground rounded hover:bg-secondary/80 transition-colors"
+                className="flex-1 px-2 py-1.5 text-xs font-medium glass-panel text-muted-foreground rounded-lg hover:text-primary transition-colors disabled:opacity-40"
                 disabled={isTransferring || !balance}
               >
                 50%
@@ -178,7 +177,7 @@ export const SendUSDC: React.FC = () => {
               <button
                 type="button"
                 onClick={() => handlePercentage(100)}
-                className="flex-1 px-2 py-1 text-xs font-medium bg-secondary text-muted-foreground rounded hover:bg-secondary/80 transition-colors"
+                className="flex-1 px-2 py-1.5 text-xs font-medium glass-panel text-muted-foreground rounded-lg hover:text-primary transition-colors disabled:opacity-40"
                 disabled={isTransferring || !balance}
               >
                 100%
@@ -187,20 +186,20 @@ export const SendUSDC: React.FC = () => {
           </div>
 
           {error && (
-            <div className="bg-red-50 border border-red-200 rounded-lg p-3">
-              <p className="text-sm text-red-900">{error}</p>
+            <div className="rounded-xl p-3 bg-destructive/10 border border-destructive/30">
+              <p className="text-sm text-destructive">{error}</p>
             </div>
           )}
 
           {success && (
-            <div className="bg-green-50 border border-green-200 rounded-lg p-3">
-              <p className="text-sm text-green-900 mb-2">{success}</p>
+            <div className="rounded-xl p-3 bg-success/10 border border-success/30">
+              <p className="text-sm text-success mb-2">{success}</p>
               {transactionHash && (
                 <a
                   href={getExplorerTxUrl(transactionHash)}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-xs text-green-700 hover:underline"
+                  className="text-xs text-success hover:underline font-medium"
                 >
                   View on ArcScan →
                 </a>
@@ -208,14 +207,14 @@ export const SendUSDC: React.FC = () => {
             </div>
           )}
 
-          <Button
+          <button
             type="submit"
             disabled={isTransferring || isLoading || !recipientAddress || !amount}
-            className="w-full gap-2"
+            className="btn-gradient w-full rounded-xl py-3.5 text-base"
           >
             {isTransferring && <span className="animate-spin">⏳</span>}
             {isTransferring ? 'Processing...' : 'Transfer USDC'}
-          </Button>
+          </button>
         </form>
       )}
     </div>

@@ -26,97 +26,67 @@ export const ThreeDBackground: React.FC = () => {
     const animate = () => {
       time += 0.0005;
 
-      // Main gradient background - dark navy to light cyan
-      const mainGradient = ctx.createLinearGradient(0, 0, 0, canvas.height);
-      mainGradient.addColorStop(0, '#0a0e27');
-      mainGradient.addColorStop(0.4, '#1a3a52');
-      mainGradient.addColorStop(0.7, '#00a8cc');
-      mainGradient.addColorStop(1, '#f0f4ff');
-
-      ctx.fillStyle = mainGradient;
+      // Premium dark base
+      ctx.fillStyle = '#050816';
       ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-      // Draw 3D perspective grid/lines
-      ctx.strokeStyle = 'rgba(0, 217, 255, 0.15)';
-      ctx.lineWidth = 1.5;
-
-      // Vanishing point in center
       const vpX = canvas.width * 0.5;
-      const vpY = canvas.height * 0.3;
+      const vpY = canvas.height * 0.32;
 
-      // Horizontal perspective lines
-      for (let i = 0; i < 15; i++) {
-        const y = (canvas.height / 15) * i;
-        const perspective = y / canvas.height;
+      // Ambient cyan glow from upper center
+      const topGlow = ctx.createRadialGradient(vpX, vpY * 0.6, 0, vpX, vpY * 0.6, canvas.height * 0.9);
+      topGlow.addColorStop(0, 'rgba(0, 229, 255, 0.10)');
+      topGlow.addColorStop(0.5, 'rgba(0, 229, 255, 0.03)');
+      topGlow.addColorStop(1, 'rgba(0, 229, 255, 0)');
+      ctx.fillStyle = topGlow;
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
 
+      // Violet accent glow lower-left
+      const violetGlow = ctx.createRadialGradient(
+        canvas.width * 0.18,
+        canvas.height * 0.85,
+        0,
+        canvas.width * 0.18,
+        canvas.height * 0.85,
+        canvas.height * 0.7,
+      );
+      violetGlow.addColorStop(0, 'rgba(124, 58, 237, 0.12)');
+      violetGlow.addColorStop(1, 'rgba(124, 58, 237, 0)');
+      ctx.fillStyle = violetGlow;
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      // Subtle perspective grid
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.035)';
+      ctx.lineWidth = 1;
+
+      for (let i = 0; i < 16; i++) {
+        const y = (canvas.height / 16) * i;
         ctx.beginPath();
         ctx.moveTo(0, y);
-
-        // Left side curve
-        const leftX = vpX - canvas.width * 0.5 * (1 - perspective * 0.3);
-        ctx.quadraticCurveTo(vpX * 0.3, y, leftX, y);
-
-        ctx.stroke();
-
-        ctx.beginPath();
-        // Right side curve
-        const rightX = vpX + canvas.width * 0.5 * (1 - perspective * 0.3);
-        ctx.quadraticCurveTo(vpX * 1.7, y, rightX, y);
-
+        ctx.lineTo(canvas.width, y);
         ctx.stroke();
       }
 
-      // Vertical perspective lines
-      ctx.strokeStyle = 'rgba(0, 217, 255, 0.1)';
-      for (let i = 0; i < 8; i++) {
-        const x = (canvas.width / 8) * i;
-        const perspective = (x / canvas.width - 0.5) * 2;
-
+      for (let i = 0; i < 12; i++) {
+        const x = (canvas.width / 12) * i;
         ctx.beginPath();
         ctx.moveTo(x, 0);
-
-        // Create curved lines toward vanishing point
-        ctx.quadraticCurveTo(
-          x + perspective * 30 * Math.sin(time),
-          canvas.height * 0.5,
-          vpX + (x - vpX) * 0.3,
-          canvas.height
-        );
-
+        ctx.lineTo(x, canvas.height);
         ctx.stroke();
       }
 
-      // Glowing horizontal accent lines
-      ctx.strokeStyle = 'rgba(0, 217, 255, 0.25)';
-      ctx.lineWidth = 2;
-
-      const accentLines = [0.25, 0.5, 0.75];
+      // Glowing horizontal accent lines that gently pulse
+      const accentLines = [0.3, 0.6];
       accentLines.forEach((position, index) => {
         const y = canvas.height * position;
-        const glow = Math.sin(time + index) * 0.15 + 0.25;
-
-        ctx.strokeStyle = `rgba(0, 217, 255, ${glow})`;
+        const glow = Math.sin(time * 4 + index) * 0.04 + 0.06;
+        ctx.strokeStyle = `rgba(0, 229, 255, ${glow})`;
+        ctx.lineWidth = 1;
         ctx.beginPath();
         ctx.moveTo(0, y);
         ctx.lineTo(canvas.width, y);
         ctx.stroke();
       });
-
-      // Subtle radial glow from center
-      const radialGradient = ctx.createRadialGradient(vpX, vpY, 0, vpX, vpY, 800);
-      radialGradient.addColorStop(0, 'rgba(0, 217, 255, 0.1)');
-      radialGradient.addColorStop(1, 'rgba(0, 217, 255, 0)');
-
-      ctx.fillStyle = radialGradient;
-      ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-      // Subtle light leak effect
-      const lightLeak = ctx.createLinearGradient(canvas.width, 0, canvas.width * 0.5, canvas.height);
-      lightLeak.addColorStop(0, 'rgba(255, 255, 255, 0.05)');
-      lightLeak.addColorStop(1, 'rgba(255, 255, 255, 0)');
-
-      ctx.fillStyle = lightLeak;
-      ctx.fillRect(0, 0, canvas.width, canvas.height);
 
       animationFrameId = requestAnimationFrame(animate);
     };
