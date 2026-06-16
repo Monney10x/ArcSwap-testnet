@@ -5,7 +5,7 @@ import { FAUCET_URL } from '@/lib/network';
 
 export const FaucetCard: React.FC = () => {
   return (
-    <div className="glass-card glass-card-hover rounded-2xl p-6">
+    <div className="glass-card card-lift rounded-2xl p-6">
       <div className="flex items-start justify-between mb-5">
         <div>
           <h3 className="text-lg font-semibold text-foreground">Get Testnet Tokens</h3>
@@ -13,7 +13,7 @@ export const FaucetCard: React.FC = () => {
             Claim USDC tokens from the Circle faucet
           </p>
         </div>
-        <div className="flex items-center justify-center w-11 h-11 rounded-xl glass-panel text-2xl" aria-hidden="true">💧</div>
+        <div className="stat-tile bg-primary/10 text-2xl shrink-0" aria-hidden="true">💧</div>
       </div>
 
       <div className="glass-panel rounded-xl p-4 mb-5">
