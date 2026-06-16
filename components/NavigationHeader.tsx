@@ -3,6 +3,7 @@
 import React from 'react';
 import { useWeb3 } from '@/context/Web3Context';
 import { formatAddress } from '@/lib/web3';
+import { WalletSelectorModal } from '@/components/WalletSelectorModal';
 
 interface NavigationHeaderProps {
   currentPage: 'swap' | 'liquidity' | 'faucet' | 'quests' | 'leaderboard';
@@ -10,10 +11,21 @@ interface NavigationHeaderProps {
 }
 
 export const NavigationHeader: React.FC<NavigationHeaderProps> = ({ currentPage, onPageChange }) => {
-  const { address, isConnected, isLoading, isCorrectChain, connect, disconnect, switchNetwork } = useWeb3();
+  const {
+    address,
+    isConnected,
+    isLoading,
+    isCorrectChain,
+    connect,
+    disconnect,
+    switchNetwork,
+    showWalletSelector,
+    openWalletSelector,
+    closeWalletSelector,
+  } = useWeb3();
   const [showMenu, setShowMenu] = React.useState(false);
 
-  const handleConnect = async (walletId: string) => {
+  const handleSelectWallet = async (walletId: string) => {
     await connect(walletId);
   };
 
@@ -55,32 +67,18 @@ export const NavigationHeader: React.FC<NavigationHeaderProps> = ({ currentPage,
           </div>
 
           {!isConnected ? (
-            <div className="flex items-center gap-2">
-              <button
-                onClick={() => handleConnect('metamask')}
-                disabled={isLoading}
-                className="btn-ghost rounded-xl px-4 py-2.5 text-sm disabled:opacity-50"
-              >
-                <span aria-hidden="true">🦊</span>
-                <span className="hidden sm:inline">MetaMask</span>
-              </button>
-              <button
-                onClick={() => handleConnect('okx')}
-                disabled={isLoading}
-                className="btn-ghost rounded-xl px-4 py-2.5 text-sm disabled:opacity-50"
-              >
-                <span aria-hidden="true">⬜</span>
-                <span className="hidden sm:inline">OKX</span>
-              </button>
-              <button
-                onClick={() => handleConnect('rabby')}
-                disabled={isLoading}
-                className="btn-primary rounded-xl px-4 py-2.5 text-sm disabled:opacity-50"
-              >
-                <span aria-hidden="true">🐰</span>
-                <span className="hidden sm:inline">Rabby</span>
-              </button>
-            </div>
+            <button
+              onClick={openWalletSelector}
+              disabled={isLoading}
+              className="btn-gradient rounded-xl px-5 py-2.5 text-sm disabled:opacity-50"
+            >
+              {isLoading ? (
+                <span className="animate-spin" aria-hidden="true">⚙️</span>
+              ) : (
+                <span aria-hidden="true">👛</span>
+              )}
+              Connect Wallet
+            </button>
           ) : isCorrectChain ? (
             <div className="relative">
               <button
@@ -150,6 +148,13 @@ export const NavigationHeader: React.FC<NavigationHeaderProps> = ({ currentPage,
           onClick={() => setShowMenu(false)}
         />
       )}
+
+      <WalletSelectorModal
+        isOpen={showWalletSelector}
+        onSelect={handleSelectWallet}
+        onClose={closeWalletSelector}
+        isLoading={isLoading}
+      />
     </header>
   );
 };

@@ -18,16 +18,22 @@ export const SUPPORTED_WALLETS: WalletProvider[] = [
     description: 'Popular Web3 wallet browser extension',
   },
   {
+    id: 'rabby',
+    name: 'Rabby Wallet',
+    icon: '🐰',
+    description: 'User-friendly wallet for DeFi',
+  },
+  {
     id: 'okx',
     name: 'OKX Wallet',
     icon: '⬜',
     description: 'OKX multichain crypto wallet',
   },
   {
-    id: 'rabby',
-    name: 'Rabby Wallet',
-    icon: '🐰',
-    description: 'User-friendly wallet for DeFi',
+    id: 'walletconnect',
+    name: 'WalletConnect',
+    icon: '🔗',
+    description: 'Connect any mobile wallet via QR code',
   },
 ];
 
