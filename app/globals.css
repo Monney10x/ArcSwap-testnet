@@ -38,38 +38,6 @@
   --radius: 1rem;
 }
 
-/* Light theme overrides - Premium surfaces */
-html.light {
-  --color-background: #f5ede2;
-  --color-foreground: #2d1f14;
-
-  --color-card: #ffffff;
-  --color-card-foreground: #2d1f14;
-  --color-popover: #f9f3ed;
-  --color-popover-foreground: #2d1f14;
-
-  --color-primary: #d97706;
-  --color-primary-foreground: #ffffff;
-
-  --color-secondary: #fef3c7;
-  --color-secondary-foreground: #2d1f14;
-
-  --color-muted: #f5ede2;
-  --color-muted-foreground: #78663c;
-
-  --color-accent: #92400e;
-  --color-accent-foreground: #ffffff;
-
-  --color-destructive: #e11d48;
-  --color-destructive-foreground: #ffffff;
-
-  --color-success: #059669;
-
-  --color-border: #d9cfc4;
-  --color-input: #f5ede2;
-  --color-ring: rgba(217, 119, 6, 0.5);
-}
-
 html {
   color-scheme: dark;
 }
