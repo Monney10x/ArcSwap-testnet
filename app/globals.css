@@ -38,16 +38,16 @@
   --radius: 1rem;
 }
 
-html {
-  color-scheme: dark;
-}
-
-html.light {
-  color-scheme: light;
-}
-
-
 @layer base {
+  html {
+    color-scheme: dark;
+  }
+
+  html.light {
+    color-scheme: light;
+  }
+
+  /* ===== Reset & Base Styles ===== */
   * {
     border-color: var(--color-border);
     @apply transition-colors duration-300;
