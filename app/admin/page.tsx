@@ -28,27 +28,14 @@ export default function AdminLoginPage() {
     setIsLoading(true);
 
     try {
-      // Step 1: Check if wallet is authorized
-      if (!currentWallet) {
-        setError('Please connect your wallet first');
-        setIsLoading(false);
-        return;
-      }
-
-      if (!isAuthorizedWallet(currentWallet)) {
-        setError('This wallet is not authorized for admin access');
-        setIsLoading(false);
-        return;
-      }
-
-      // Step 2: Hash the password on client side for security
+      // Hash the password on client side for security
       const encoder = new TextEncoder();
       const data = encoder.encode(password);
       const hashBuffer = await crypto.subtle.digest('SHA-256', data);
       const hashArray = Array.from(new Uint8Array(hashBuffer));
       const hashHex = hashArray.map((b) => b.toString(16).padStart(2, '0')).join('');
 
-      // Step 3: Compare with stored hash
+      // Compare with stored hash
       if (hashHex !== ADMIN_CONFIG.ADMIN_PASSWORD_HASH) {
         setError('Incorrect password');
         setPassword('');
@@ -56,11 +43,13 @@ export default function AdminLoginPage() {
         return;
       }
 
-      // Step 4: Create session with wallet verification
-      setAdminSession(currentWallet);
+      // Create session (with or without wallet)
+      setAdminSession(currentWallet || 'admin-no-wallet');
       
-      // Redirect to dashboard
-      router.push('/admin/dashboard');
+      // Redirect to dashboard with hard reload
+      setTimeout(() => {
+        window.location.href = '/admin/dashboard';
+      }, 500);
     } catch (err) {
       setError('Authentication error. Please try again.');
       setIsLoading(false);
@@ -79,19 +68,17 @@ export default function AdminLoginPage() {
         <div className="glass-card rounded-2xl p-8 space-y-6">
           <div className="text-center space-y-2">
             <h1 className="text-3xl font-bold text-gradient">Admin Dashboard</h1>
-            <p className="text-sm text-muted-foreground">Secure wallet + password authentication</p>
+            <p className="text-sm text-muted-foreground">Enter password to access</p>
           </div>
 
-          <div className="p-4 rounded-lg bg-muted/50 border border-border space-y-2">
-            <p className="text-xs font-medium text-muted-foreground">Connected Wallet:</p>
-            {currentWallet ? (
+          {currentWallet && (
+            <div className="p-4 rounded-lg bg-muted/50 border border-border space-y-2">
+              <p className="text-xs font-medium text-muted-foreground">Connected Wallet:</p>
               <p className="text-sm font-mono text-foreground truncate break-all">
                 {currentWallet}
               </p>
-            ) : (
-              <p className="text-sm text-destructive">No wallet connected</p>
-            )}
-          </div>
+            </div>
+          )}
 
           <form onSubmit={handleLogin} className="space-y-4">
             <div className="space-y-2">
@@ -105,7 +92,7 @@ export default function AdminLoginPage() {
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="Enter admin password"
                 className="w-full px-4 py-2 rounded-lg bg-input text-foreground placeholder-muted-foreground border border-border focus:outline-none focus:ring-2 focus:ring-primary transition-all"
-                disabled={isLoading || !currentWallet}
+                disabled={isLoading}
               />
             </div>
 
@@ -117,7 +104,7 @@ export default function AdminLoginPage() {
 
             <button
               type="submit"
-              disabled={isLoading || !password || !currentWallet}
+              disabled={isLoading || !password}
               className="w-full py-2 px-4 rounded-lg bg-primary text-primary-foreground font-semibold hover:opacity-90 disabled:opacity-50 transition-all"
             >
               {isLoading ? 'Authenticating...' : 'Login'}
@@ -125,7 +112,7 @@ export default function AdminLoginPage() {
           </form>
 
           <p className="text-xs text-center text-muted-foreground">
-            Requires authorized wallet + correct password. Session expires on logout.
+            Password required for admin access
           </p>
         </div>
       </div>

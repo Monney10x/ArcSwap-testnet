@@ -29,9 +29,8 @@ export const isValidSession = (): boolean => {
   
   const token = sessionStorage.getItem(ADMIN_CONFIG.SESSION_KEYS.TOKEN);
   const loginTime = sessionStorage.getItem(ADMIN_CONFIG.SESSION_KEYS.LOGIN_TIME);
-  const wallet = sessionStorage.getItem(ADMIN_CONFIG.SESSION_KEYS.WALLET);
   
-  if (!token || !loginTime || !wallet) return false;
+  if (!token || !loginTime) return false;
   
   const elapsed = Date.now() - parseInt(loginTime);
   if (elapsed > ADMIN_CONFIG.SESSION_TIMEOUT) {
@@ -39,7 +38,7 @@ export const isValidSession = (): boolean => {
     return false;
   }
   
-  return isAuthorizedWallet(wallet);
+  return true;
 };
 
 // Clear admin session

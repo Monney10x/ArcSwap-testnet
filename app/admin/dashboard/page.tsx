@@ -25,8 +25,8 @@ export default function AdminDashboardPage() {
 
   const handleLogout = async () => {
     clearAdminSession();
-    // Force a hard redirect to ensure session is cleared
-    window.location.href = '/admin';
+    // Force a hard redirect to home page
+    window.location.href = '/';
   };
 
   if (isLoading) {
