@@ -48,26 +48,26 @@ html.light {
   --color-popover: #ffffff;
   --color-popover-foreground: #0f172a;
 
-  --color-primary: #00e5ff;
-  --color-primary-foreground: #050816;
+  --color-primary: #0891b2;
+  --color-primary-foreground: #ffffff;
 
   --color-secondary: rgba(15, 23, 42, 0.05);
   --color-secondary-foreground: #0f172a;
 
   --color-muted: rgba(15, 23, 42, 0.08);
-  --color-muted-foreground: #64748b;
+  --color-muted-foreground: #475569;
 
-  --color-accent: #7c3aed;
+  --color-accent: #6d28d9;
   --color-accent-foreground: #ffffff;
 
-  --color-destructive: #f43f5e;
+  --color-destructive: #e11d48;
   --color-destructive-foreground: #ffffff;
 
-  --color-success: #22d3a7;
+  --color-success: #059669;
 
-  --color-border: rgba(15, 23, 42, 0.12);
+  --color-border: rgba(15, 23, 42, 0.15);
   --color-input: rgba(15, 23, 42, 0.08);
-  --color-ring: rgba(0, 229, 255, 0.5);
+  --color-ring: rgba(8, 145, 178, 0.5);
 }
 
 html {
@@ -211,8 +211,24 @@ html.light {
     color: transparent;
   }
 
+  html.light .text-gradient {
+    background: linear-gradient(135deg, #0f172a 0%, #0891b2 50%, #06b6d4 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+  }
+
   .text-gradient-brand {
     background: linear-gradient(135deg, #00e5ff 0%, #7c3aed 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+  }
+
+  html.light .text-gradient-brand {
+    background: linear-gradient(135deg, #0891b2 0%, #6d28d9 100%);
     -webkit-background-clip: text;
     background-clip: text;
     -webkit-text-fill-color: transparent;
@@ -242,6 +258,19 @@ html.light {
     cursor: not-allowed;
   }
 
+  html.light .btn-primary {
+    background: linear-gradient(135deg, #0891b2 0%, #06b6d4 100%);
+    color: #ffffff;
+    box-shadow:
+      0 8px 24px -8px rgba(8, 145, 178, 0.4),
+      0 0 0 1px rgba(8, 145, 178, 0.2) inset;
+  }
+  html.light .btn-primary:hover:not(:disabled) {
+    box-shadow:
+      0 10px 30px -6px rgba(8, 145, 178, 0.5),
+      0 0 0 1px rgba(8, 145, 178, 0.3) inset;
+  }
+
   /* ===== Gradient accent button (primary -> accent) ===== */
   .btn-gradient {
     @apply inline-flex items-center justify-center gap-2 font-semibold transition-all duration-200;
@@ -252,6 +281,15 @@ html.light {
   .btn-gradient:hover:not(:disabled) {
     box-shadow: 0 12px 36px -10px rgba(0, 229, 255, 0.7), 0 12px 36px -12px rgba(124, 58, 237, 0.7);
     transform: translateY(-1px);
+  }
+
+  html.light .btn-gradient {
+    background: linear-gradient(135deg, #0891b2 0%, #6d28d9 100%);
+    color: #ffffff;
+    box-shadow: 0 8px 28px -10px rgba(8, 145, 178, 0.4), 0 8px 28px -14px rgba(109, 40, 217, 0.4);
+  }
+  html.light .btn-gradient:hover:not(:disabled) {
+    box-shadow: 0 12px 36px -10px rgba(8, 145, 178, 0.5), 0 12px 36px -12px rgba(109, 40, 217, 0.5);
   }
   .btn-gradient:active:not(:disabled) {
     transform: translateY(0);
