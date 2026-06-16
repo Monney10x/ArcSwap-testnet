@@ -250,126 +250,54 @@
     animation: pulse-soft 2s ease-in-out infinite;
   }
 
-  /* ===== Atmospheric Background Glows ===== */
-  @keyframes glow-pulse {
-    0%, 100% {
-      opacity: 0.4;
-      filter: blur(80px);
-    }
-    50% {
-      opacity: 0.6;
-      filter: blur(100px);
-    }
+  /* ===== GLOBAL BACKGROUND SYSTEM ===== */
+  
+  /* Base gradient background */
+  html {
+    background: linear-gradient(180deg, #030712 0%, #050816 50%, #0A1020 100%);
+    background-attachment: fixed;
   }
 
-  @keyframes glow-pulse-slow {
-    0%, 100% {
-      opacity: 0.3;
-      filter: blur(120px);
-    }
-    50% {
-      opacity: 0.5;
-      filter: blur(140px);
-    }
-  }
-
-  @keyframes glow-shift {
-    0%, 100% {
-      transform: translate(0, 0);
-    }
-    50% {
-      transform: translate(20px, -30px);
-    }
-  }
-
-  /* Large cyan orb - top right */
+  /* Fixed Cyan Glow - Top Left */
   .glow-cyan {
     position: fixed;
-    width: 800px;
-    height: 800px;
-    background: radial-gradient(circle at 30% 30%, rgba(0, 229, 255, 0.25) 0%, rgba(0, 229, 255, 0.08) 30%, transparent 70%);
+    top: -200px;
+    left: -200px;
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(0, 229, 255, 0.35) 0%, rgba(0, 229, 255, 0.1) 40%, transparent 70%);
     border-radius: 9999px;
-    top: -300px;
-    right: -200px;
     pointer-events: none;
-    animation: glow-pulse-slow 8s ease-in-out infinite, glow-shift 14s ease-in-out infinite;
     z-index: 0;
-    filter: blur(60px);
+    filter: blur(180px);
   }
 
-  /* Large purple orb - middle left */
+  /* Fixed Purple Glow - Top Right */
   .glow-purple {
     position: fixed;
-    width: 900px;
-    height: 900px;
-    background: radial-gradient(circle at 70% 60%, rgba(124, 58, 237, 0.2) 0%, rgba(124, 58, 237, 0.06) 35%, transparent 70%);
-    border-radius: 9999px;
-    top: 20%;
-    left: -350px;
-    pointer-events: none;
-    animation: glow-pulse-slow 10s ease-in-out infinite reverse, glow-shift 16s ease-in-out infinite reverse;
-    z-index: 0;
-    filter: blur(80px);
-  }
-
-  /* Large blue orb - bottom */
-  .glow-blue {
-    position: fixed;
-    width: 700px;
-    height: 700px;
-    background: radial-gradient(circle at 50% 40%, rgba(59, 130, 246, 0.18) 0%, rgba(59, 130, 246, 0.05) 40%, transparent 70%);
-    border-radius: 9999px;
-    bottom: -250px;
-    right: 5%;
-    pointer-events: none;
-    animation: glow-pulse 12s ease-in-out infinite, glow-shift 18s ease-in-out infinite;
-    z-index: 0;
-    filter: blur(70px);
-  }
-
-  /* Secondary cyan accent - bottom left */
-  .glow-cyan-accent {
-    position: fixed;
+    top: -150px;
+    right: -150px;
     width: 500px;
     height: 500px;
-    background: radial-gradient(circle, rgba(0, 229, 255, 0.12) 0%, transparent 70%);
+    background: radial-gradient(circle, rgba(124, 58, 237, 0.3) 0%, rgba(124, 58, 237, 0.08) 40%, transparent 70%);
     border-radius: 9999px;
-    bottom: 10%;
-    left: 5%;
     pointer-events: none;
-    animation: glow-pulse 9s ease-in-out infinite 1s;
     z-index: 0;
-    filter: blur(60px);
+    filter: blur(180px);
   }
 
-  /* Layered mesh gradient for depth */
-  .mesh-gradient {
+  /* Fixed Blue Glow - Center */
+  .glow-blue {
     position: fixed;
-    inset: 0;
-    background: 
-      linear-gradient(135deg, rgba(0, 229, 255, 0.04) 0%, transparent 40%),
-      linear-gradient(45deg, rgba(124, 58, 237, 0.03) 0%, transparent 50%),
-      linear-gradient(180deg, rgba(59, 130, 246, 0.02) 0%, transparent 60%);
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 700px;
+    height: 700px;
+    background: radial-gradient(circle, rgba(59, 130, 246, 0.25) 0%, rgba(59, 130, 246, 0.08) 45%, transparent 70%);
+    border-radius: 9999px;
     pointer-events: none;
-    z-index: 1;
-  }
-
-  /* Additional subtle texture layer */
-  .mesh-texture {
-    position: fixed;
-    inset: 0;
-    background-image: 
-      repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.01) 0px, rgba(255, 255, 255, 0.01) 1px, transparent 1px, transparent 2px),
-      repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.01) 0px, rgba(255, 255, 255, 0.01) 1px, transparent 1px, transparent 2px);
-    pointer-events: none;
-    z-index: 2;
-    mix-blend-mode: screen;
-    opacity: 0.5;
-  }
-
-  /* Content wrapper to stack above glows */
-  .content-wrapper {
-    position: relative;
-    z-index: 10;
+    z-index: 0;
+    filter: blur(250px);
   }
 }

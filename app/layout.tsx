@@ -46,13 +46,10 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${inter.variable} ${geistMono.variable}`}>
       <body className="font-sans antialiased bg-background text-foreground relative overflow-x-hidden">
-        {/* Atmospheric glows */}
+        {/* Atmospheric glows - static positioning */}
         <div className="glow-cyan" aria-hidden="true" />
         <div className="glow-purple" aria-hidden="true" />
         <div className="glow-blue" aria-hidden="true" />
-        <div className="glow-cyan-accent" aria-hidden="true" />
-        <div className="mesh-gradient" aria-hidden="true" />
-        <div className="mesh-texture" aria-hidden="true" />
 
         <ThreeDBackground />
         <div className="relative z-10 content-wrapper">
