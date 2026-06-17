@@ -1,15 +1,15 @@
 @import 'tailwindcss';
 
 @theme {
-  --color-background: #0a0015;
-  --color-foreground: #e8d5f2;
-  --color-muted: #2d1a40;
-  --color-muted-foreground: #a890b8;
-  --color-border: #1f1028;
-  --color-input: #140028;
-  --color-primary: #b366ff;
-  --color-primary-foreground: #0a0015;
-  --color-secondary: #8844ff;
+  --color-background: #120600;
+  --color-foreground: #fef7f2;
+  --color-muted: #3d2b1f;
+  --color-muted-foreground: #a89080;
+  --color-border: #2d1f15;
+  --color-input: #1a0f05;
+  --color-primary: #ffa500;
+  --color-primary-foreground: #120600;
+  --color-secondary: #ff8c00;
   --color-destructive: #ef4444;
   --radius: 0.5rem;
 }
@@ -17,15 +17,15 @@
 @layer base {
   html {
     color-scheme: dark;
-    --color-background: #0a0015;
-    --color-foreground: #e8d5f2;
-    --color-muted: #2d1a40;
-    --color-muted-foreground: #a890b8;
-    --color-border: #1f1028;
-    --color-input: #140028;
-    --color-primary: #b366ff;
-    --color-primary-foreground: #0a0015;
-    --color-secondary: #8844ff;
+    --color-background: #120600;
+    --color-foreground: #fef7f2;
+    --color-muted: #3d2b1f;
+    --color-muted-foreground: #a89080;
+    --color-border: #2d1f15;
+    --color-input: #1a0f05;
+    --color-primary: #ffa500;
+    --color-primary-foreground: #120600;
+    --color-secondary: #ff8c00;
     --color-destructive: #ef4444;
   }
 
@@ -56,44 +56,44 @@
   /* Glass card effect */
   .glass-card {
     @apply relative backdrop-blur-xl rounded-2xl border border-white/10;
-    background: rgba(10, 0, 21, 0.3);
-    box-shadow: 0 8px 32px 0 rgba(179, 102, 255, 0.15);
+    background: rgba(18, 6, 0, 0.3);
+    box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.15);
   }
 
   .glass-card:hover {
     @apply border-white/20;
-    background: rgba(10, 0, 21, 0.4);
+    background: rgba(18, 6, 0, 0.4);
   }
 
   html.light .glass-card {
     background: rgba(250, 248, 246, 0.5);
-    @apply border-purple-200/30;
+    @apply border-orange-200/30;
   }
 
   html.light .glass-card:hover {
     background: rgba(250, 248, 246, 0.7);
-    @apply border-purple-200/50;
+    @apply border-orange-200/50;
   }
 
   /* Gradient text */
   .text-gradient {
-    color: #b366ff;
+    color: #ffa500;
   }
 
   .text-gradient-brand {
-    color: #b366ff;
+    color: #ffa500;
   }
 
   /* Primary button */
   .btn-primary {
     @apply inline-flex items-center justify-center gap-2 font-semibold transition-all duration-200;
-    background: linear-gradient(135deg, #b366ff 0%, #8844ff 100%);
-    color: #0a0015;
+    background: linear-gradient(135deg, #ffa500 0%, #ff8c00 100%);
+    color: #120600;
     border: none;
 
     &:hover {
       transform: translateY(-2px);
-      box-shadow: 0 8px 16px rgba(179, 102, 255, 0.3);
+      box-shadow: 0 8px 16px rgba(255, 165, 0, 0.3);
     }
 
     &:active {
@@ -111,11 +111,11 @@
   .btn-ghost {
     @apply inline-flex items-center justify-center gap-2 font-semibold transition-all duration-200;
     background: transparent;
-    color: #b366ff;
-    border: 1px solid #b366ff;
+    color: #ffa500;
+    border: 1px solid #ffa500;
 
     &:hover {
-      background: rgba(179, 102, 255, 0.1);
+      background: rgba(255, 165, 0, 0.1);
     }
 
     &:disabled {
@@ -127,13 +127,13 @@
   /* Gradient button */
   .btn-gradient {
     @apply inline-flex items-center justify-center gap-2 font-semibold transition-all duration-200;
-    background: linear-gradient(135deg, #b366ff 0%, #8844ff 100%);
-    color: #0a0015;
+    background: linear-gradient(135deg, #ffa500 0%, #ff8c00 100%);
+    color: #120600;
     border: none;
 
     &:hover {
       transform: translateY(-2px);
-      box-shadow: 0 8px 16px rgba(179, 102, 255, 0.3);
+      box-shadow: 0 8px 16px rgba(255, 165, 0, 0.3);
     }
 
     &:active {
