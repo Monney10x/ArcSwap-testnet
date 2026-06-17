@@ -46,7 +46,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={`${inter.variable} ${geistMono.variable}`}>
-      <body className="font-sans antialiased bg-background text-foreground relative overflow-x-hidden">
+      <body className="font-sans antialiased text-foreground relative overflow-x-hidden"  style={{ background: 'transparent' }}>
         {/* Atmospheric glows - static positioning */}
         <div className="glow-cyan" aria-hidden="true" />
         <div className="glow-purple" aria-hidden="true" />

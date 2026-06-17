@@ -17,7 +17,8 @@
 @layer base {
   html {
     color-scheme: dark;
-    --color-background: #120600;
+    background: radial-gradient(circle at 50% 35%, #FFE699 0%, #FFD966 5%, #FFC966 10%, #FF8800 20%, #CC5500 35%, #663300 55%, #221100 80%, #000000 100%) !important;
+    --color-background: transparent;
     --color-foreground: #fef7f2;
     --color-muted: #3d2b1f;
     --color-muted-foreground: #a89080;
