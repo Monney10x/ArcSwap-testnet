@@ -5,15 +5,21 @@ import { ARC_TESTNET, RPC_URL, USDC_TOKEN } from './network';
 export const getWalletProvider = (walletId: string): any => {
   if (typeof window === 'undefined') return null;
   
-  switch (walletId) {
-    case 'metamask':
-      return window.ethereum;
-    case 'okx':
-      return (window as any).okxwallet;
-    case 'rabby':
-      return (window as any).rabby;
-    default:
-      return window.ethereum;
+  try {
+    switch (walletId) {
+      case 'metamask':
+        return window.ethereum || null;
+      case 'okx':
+        return (window as any).okxwallet || null;
+      case 'rabby':
+        return (window as any).rabby || null;
+      default:
+        return window.ethereum || null;
+    }
+  } catch (err) {
+    // Silently handle errors when accessing wallet properties
+    console.log('[v0] Wallet provider not available:', walletId);
+    return null;
   }
 };
 
@@ -23,14 +29,19 @@ export const getAvailableWallets = (): string[] => {
   
   const available: string[] = [];
   
-  if (window.ethereum) {
-    available.push('metamask');
-  }
-  if ((window as any).okxwallet) {
-    available.push('okx');
-  }
-  if ((window as any).rabby) {
-    available.push('rabby');
+  try {
+    if (window.ethereum) {
+      available.push('metamask');
+    }
+    if ((window as any).okxwallet) {
+      available.push('okx');
+    }
+    if ((window as any).rabby) {
+      available.push('rabby');
+    }
+  } catch (err) {
+    // Silently handle errors when checking for wallet extensions
+    console.log('[v0] Error checking for available wallets');
   }
   
   return available;
