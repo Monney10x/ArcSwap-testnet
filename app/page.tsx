@@ -7,16 +7,19 @@ import { FaucetCard } from '@/components/FaucetCard';
 import { ComingSoon } from '@/components/ComingSoon';
 import { NetworkActionButton } from '@/components/NetworkActionButton';
 import { Footer } from '@/components/Footer';
+import { CosmicParallaxBg } from '@/components/CosmicParallaxBackground';
 
 export default function Page() {
   const [currentPage, setCurrentPage] = useState<'swap' | 'liquidity' | 'faucet' | 'quests' | 'leaderboard'>('swap');
 
   return (
-    <main className="min-h-screen bg-background">
-      <NavigationHeader currentPage={currentPage} onPageChange={setCurrentPage} />
-      <NetworkActionButton />
+    <>
+      <CosmicParallaxBg head="ArcSwap" text="Trade, Swap, Earn" loop={true} />
+      <main className="min-h-screen bg-background relative z-10">
+        <NavigationHeader currentPage={currentPage} onPageChange={setCurrentPage} />
+        <NetworkActionButton />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 pt-4">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 pt-4">
         <div key={currentPage} className="animate-fade-in-up">
           {currentPage === 'swap' && <SwapPage />}
 
@@ -58,8 +61,9 @@ export default function Page() {
         </div>
       </div>
 
-      <Footer />
-    </main>
+        <Footer />
+      </main>
+    </>
   );
 }
 
