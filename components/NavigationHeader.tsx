@@ -51,10 +51,7 @@ export const NavigationHeader: React.FC<NavigationHeaderProps> = ({ currentPage,
   ] as const;
 
   return (
-    <header className="w-full sticky top-0 z-50 border-b border-border bg-[#1a0f05]/80 backdrop-blur-xl group">
-      {/* Golden glow accent behind navbar */}
-      <div className="absolute -inset-4 bg-gradient-to-r from-orange-500/0 via-orange-500/8 to-orange-500/0 blur-2xl group-hover:via-orange-500/12 transition-all duration-500 -z-10" aria-hidden="true" />
-      
+    <header className="w-full sticky top-0 z-50 border-b border-white/10 bg-black/20 backdrop-blur-md">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Top row: Logo and Wallet */}
         <div className="py-4 flex justify-between items-center">
@@ -67,8 +64,8 @@ export const NavigationHeader: React.FC<NavigationHeaderProps> = ({ currentPage,
                 className="relative w-9 h-9 object-contain"
               />
             </div>
-            <h1 className="text-xl font-bold tracking-tight text-foreground">
-              Arc<span className="text-primary">Swap</span>
+            <h1 className="text-xl font-bold tracking-tight text-white">
+              Arc<span className="text-yellow-400">Swap</span>
             </h1>
           </div>
 
@@ -101,7 +98,7 @@ export const NavigationHeader: React.FC<NavigationHeaderProps> = ({ currentPage,
               <button
                 onClick={() => setShowMenu(!showMenu)}
                 disabled={isLoading}
-                className="btn-ghost rounded-xl px-4 py-2.5 text-sm font-mono"
+                className="rounded-xl px-4 py-2.5 text-sm font-mono text-white hover:bg-white/10 transition-colors disabled:opacity-50"
               >
                 {isLoading ? (
                   <span className="animate-spin" aria-hidden="true">⚙️</span>
@@ -113,13 +110,13 @@ export const NavigationHeader: React.FC<NavigationHeaderProps> = ({ currentPage,
 
               {showMenu && (
                 <div className="absolute right-0 mt-2 w-60 glass-card rounded-xl overflow-hidden z-50">
-                  <div className="p-4 border-b border-border">
-                    <p className="text-xs text-muted-foreground mb-1">Connected Address</p>
-                    <p className="text-sm font-mono text-foreground break-all">{address}</p>
+                  <div className="p-4 border-b border-white/10 bg-black/40">
+                    <p className="text-xs text-gray-400 mb-1">Connected Address</p>
+                    <p className="text-sm font-mono text-white break-all">{address}</p>
                   </div>
                   <button
                     onClick={handleDisconnect}
-                    className="w-full text-left px-4 py-3 hover:bg-destructive/10 text-destructive font-medium text-sm transition-colors"
+                    className="w-full text-left px-4 py-3 hover:bg-red-500/20 text-red-400 font-medium text-sm transition-colors"
                   >
                     Disconnect Wallet
                   </button>
@@ -149,8 +146,8 @@ export const NavigationHeader: React.FC<NavigationHeaderProps> = ({ currentPage,
               onClick={() => onPageChange(item.id)}
               className={`relative px-4 py-3 font-medium text-sm transition-colors whitespace-nowrap ${
                 currentPage === item.id
-                  ? 'text-primary'
-                  : 'text-muted-foreground hover:text-foreground'
+                  ? 'text-yellow-400'
+                  : 'text-gray-300 hover:text-white'
               }`}
             >
               {item.label}
