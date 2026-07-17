@@ -17,7 +17,6 @@ export default function Page() {
       <CosmicParallaxBg head="ArcSwap" text="Trade, Swap, Earn" loop={true} />
       <main className="min-h-screen bg-background relative z-10">
         <NavigationHeader currentPage={currentPage} onPageChange={setCurrentPage} />
-        <NetworkActionButton />
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 pt-4">
         <div key={currentPage} className="animate-fade-in-up">
@@ -59,8 +58,9 @@ export default function Page() {
             />
           )}
         </div>
-      </div>
+        </div>
 
+        <NetworkActionButton />
         <Footer />
       </main>
     </>
