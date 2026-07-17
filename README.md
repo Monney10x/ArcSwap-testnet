@@ -11,6 +11,9 @@
 ## Live Demo
 https://v0-arc-testnet.vercel.app/
 
+## live Video
+https://x.com/Moneyz0x/status/2066430561263231007
+
 ## GitHub
 https://github.com/Monney10x/arc-testnet
 
