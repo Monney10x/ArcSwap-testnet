@@ -9,10 +9,6 @@ export const NetworkActionButton: React.FC = () => {
   const { isConnected, isLoading, isCorrectChain, disconnect } = useWeb3();
   const [isProcessing, setIsProcessing] = React.useState(false);
 
-  if (!isConnected) {
-    return null;
-  }
-
   const handleDisconnectAndAddNetwork = async () => {
     setIsProcessing(true);
     try {
@@ -29,26 +25,33 @@ export const NetworkActionButton: React.FC = () => {
   };
 
   return (
-    <div className="w-full flex justify-center pt-6">
+    <div className="w-full flex justify-center py-8 px-4">
       <button
         onClick={handleDisconnectAndAddNetwork}
-        disabled={isProcessing || isLoading || isCorrectChain}
-        className={`inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-medium transition-all duration-200 disabled:cursor-not-allowed ${
-          isCorrectChain
-            ? 'glass-panel text-success disabled:opacity-100'
-            : 'btn-ghost hover:border-primary/40'
+        disabled={isProcessing || isLoading || (isConnected && isCorrectChain)}
+        className={`inline-flex items-center gap-3 rounded-lg px-6 py-3 text-sm font-semibold transition-all duration-300 disabled:cursor-not-allowed ${
+          isConnected && isCorrectChain
+            ? 'bg-gradient-to-r from-green-500/20 to-emerald-500/20 border border-green-500/50 text-green-300 shadow-lg shadow-green-500/20 disabled:opacity-100'
+            : isConnected && !isCorrectChain
+            ? 'bg-gradient-to-r from-orange-500/20 to-yellow-500/20 border border-orange-500/50 text-orange-300 hover:shadow-orange-500/30 shadow-lg shadow-orange-500/20 hover:bg-gradient-to-r hover:from-orange-500/30 hover:to-yellow-500/30'
+            : 'bg-gradient-to-r from-blue-500/20 to-cyan-500/20 border border-blue-500/50 text-blue-300 shadow-lg shadow-blue-500/20'
         }`}
       >
-        {isProcessing && <span className="animate-spin" aria-hidden="true">⚙️</span>}
-        {!isCorrectChain ? (
+        {isProcessing && <span className="animate-spin text-lg" aria-hidden="true">⚙️</span>}
+        {isConnected && isCorrectChain ? (
           <>
-            <span aria-hidden="true">🔌</span>
-            Disconnect &amp; Add Arc Network
+            <span className="w-3 h-3 rounded-full bg-green-400 animate-pulse" aria-hidden="true" />
+            <span>Arc Network Connected ✓</span>
+          </>
+        ) : isConnected && !isCorrectChain ? (
+          <>
+            <span className="text-lg" aria-hidden="true">🔌</span>
+            <span>Disconnect &amp; Add Arc Network</span>
           </>
         ) : (
           <>
-            <span className="w-2 h-2 rounded-full bg-success animate-pulse-soft" aria-hidden="true" />
-            Network Connected
+            <span className="w-3 h-3 rounded-full bg-blue-400" aria-hidden="true" />
+            <span>Wallet Not Connected</span>
           </>
         )}
       </button>

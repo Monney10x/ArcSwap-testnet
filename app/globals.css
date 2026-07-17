@@ -1,5 +1,82 @@
 @import 'tailwindcss';
 
+:root {
+  --animation-iteration: infinite;
+}
+
+@keyframes animStar {
+  from {
+    transform: translateY(0px);
+  }
+  to {
+    transform: translateY(-2000px);
+  }
+}
+
+@keyframes animGravity {
+  0% {
+    transform: translateY(-26px);
+    opacity: 0;
+  }
+  30%, 80% {
+    letter-spacing: 40px;
+    padding-left: 40px;
+    transform: translateY(0px);
+    opacity: 1;
+  }
+  92%, 100% {
+    letter-spacing: 35px;
+    padding-left: 35px;
+    transform: translateY(-4px);
+    opacity: 0;
+  }
+}
+
+@keyframes animDont {
+  0%, 15% {
+    transform: translateY(-26px);
+    opacity: 0;
+  }
+  35%, 80% {
+    transform: translateY(0px);
+    opacity: 1;
+  }
+  92%, 100% {
+    transform: translateY(-4px);
+    opacity: 0;
+  }
+}
+
+@keyframes animLet {
+  0%, 25% {
+    transform: translateY(-26px);
+    opacity: 0;
+  }
+  45%, 80% {
+    transform: translateY(0px);
+    opacity: 1;
+  }
+  92%, 100% {
+    transform: translateY(-4px);
+    opacity: 0;
+  }
+}
+
+@keyframes animGo {
+  0%, 35% {
+    transform: translateY(-26px);
+    opacity: 0;
+  }
+  55%, 80% {
+    transform: translateY(0px);
+    opacity: 1;
+  }
+  92%, 100% {
+    transform: translateY(-4px);
+    opacity: 0;
+  }
+}
+
 @theme {
   --color-background: #120600;
   --color-foreground: #fef7f2;
@@ -145,37 +222,15 @@
 
   /* Glow effects */
   .glow-cyan {
-    position: absolute;
-    width: 300px;
-    height: 300px;
-    background: radial-gradient(circle, rgba(0, 255, 255, 0.1) 0%, transparent 70%);
-    top: -100px;
-    left: 50%;
-    transform: translateX(-50%);
-    filter: blur(40px);
-    pointer-events: none;
+    display: none;
   }
 
   .glow-purple {
-    position: absolute;
-    width: 300px;
-    height: 300px;
-    background: radial-gradient(circle, rgba(168, 85, 247, 0.1) 0%, transparent 70%);
-    bottom: 10%;
-    right: 5%;
-    filter: blur(40px);
-    pointer-events: none;
+    display: none;
   }
 
   .glow-blue {
-    position: absolute;
-    width: 300px;
-    height: 300px;
-    background: radial-gradient(circle, rgba(59, 130, 246, 0.08) 0%, transparent 70%);
-    top: 30%;
-    left: 5%;
-    filter: blur(40px);
-    pointer-events: none;
+    display: none;
   }
 
   /* Animations */
@@ -245,4 +300,123 @@
   .text-pretty {
     text-wrap: pretty;
   }
+}
+
+/* Cosmic Parallax Styles */
+.cosmic-parallax-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(180deg, #000, #001a4d, #000);
+  overflow: hidden;
+  z-index: 0;
+}
+
+.cosmic-stars {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  background: #fff;
+  box-shadow: var(--cosmic-small-stars);
+  animation: animStar 200s linear var(--animation-iteration);
+}
+
+.cosmic-stars-medium {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  background: #fff;
+  box-shadow: var(--cosmic-medium-stars);
+  animation: animStar 150s linear var(--animation-iteration);
+}
+
+.cosmic-stars-large {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  background: #fff;
+  box-shadow: var(--cosmic-large-stars);
+  animation: animStar 100s linear var(--animation-iteration);
+}
+
+#horizon {
+  position: absolute;
+  bottom: 30%;
+  left: 50%;
+  width: 300px;
+  height: 300px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, #0066ff, #001a4d);
+  transform: translateX(-50%);
+  opacity: 0.3;
+}
+
+#horizon .glow {
+  position: absolute;
+  inset: -50px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(0, 102, 255, 0.1), transparent);
+  filter: blur(40px);
+}
+
+#earth {
+  position: absolute;
+  bottom: 30%;
+  left: 50%;
+  width: 250px;
+  height: 250px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #004488, #001100);
+  transform: translateX(-50%);
+  box-shadow: 0 0 80px rgba(0, 102, 255, 0.2), inset -30px -30px 60px rgba(0, 0, 0, 0.5);
+}
+
+#title {
+  position: absolute;
+  top: -500px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 4rem;
+  font-weight: bold;
+  color: #fff;
+  text-align: center;
+  letter-spacing: 3px;
+  z-index: 5;
+  pointer-events: none;
+  visibility: hidden;
+}
+
+#subtitle {
+  position: absolute;
+  top: -500px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 1.5rem;
+  color: #aaa;
+  text-align: center;
+  z-index: 5;
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  flex-wrap: wrap;
+  pointer-events: none;
+  visibility: hidden;
+}
+
+.subtitle-part-1 {
+  display: none;
+}
+
+.subtitle-part-2 {
+  display: none;
+}
+
+.subtitle-part-3 {
+  display: none;
+}
+
+.subtitle-part-4 {
+  display: none;
 }

@@ -21,8 +21,8 @@ export const ThreeDBackground: React.FC = () => {
             height: `${1 + Math.random() * 4}px`,
             left: `${Math.random() * 100}%`,
             top: `${Math.random() * 100}%`,
-            background: `rgba(255, ${220 + Math.random() * 35}, ${100 + Math.random() * 55}, ${0.6 + Math.random() * 0.4})`,
-            boxShadow: `0 0 ${4 + Math.random() * 10}px rgba(255, 180, 80, 0.8)`,
+            background: `rgba(255, ${200 + Math.random() * 55}, ${100 + Math.random() * 100}, ${0.5 + Math.random() * 0.3})`,
+            boxShadow: `0 0 ${4 + Math.random() * 10}px rgba(255, 180, 100, 0.6)`,
             animation: `twinkle ${2 + Math.random() * 3}s ease-in-out infinite`,
             animationDelay: `${Math.random() * 2}s`,
           }}
