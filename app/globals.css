@@ -375,7 +375,7 @@
 
 #title {
   position: absolute;
-  top: 20%;
+  top: -500px;
   left: 50%;
   transform: translateX(-50%);
   font-size: 4rem;
@@ -383,36 +383,40 @@
   color: #fff;
   text-align: center;
   letter-spacing: 3px;
-  z-index: 10;
+  z-index: 5;
+  pointer-events: none;
+  visibility: hidden;
 }
 
 #subtitle {
   position: absolute;
-  top: 35%;
+  top: -500px;
   left: 50%;
   transform: translateX(-50%);
   font-size: 1.5rem;
   color: #aaa;
   text-align: center;
-  z-index: 10;
+  z-index: 5;
   display: flex;
   gap: 10px;
   justify-content: center;
   flex-wrap: wrap;
+  pointer-events: none;
+  visibility: hidden;
 }
 
 .subtitle-part-1 {
-  animation: animGravity 8s ease-in-out var(--animation-iteration);
+  display: none;
 }
 
 .subtitle-part-2 {
-  animation: animDont 8s ease-in-out var(--animation-iteration);
+  display: none;
 }
 
 .subtitle-part-3 {
-  animation: animLet 8s ease-in-out var(--animation-iteration);
+  display: none;
 }
 
 .subtitle-part-4 {
-  animation: animGo 8s ease-in-out var(--animation-iteration);
+  display: none;
 }
