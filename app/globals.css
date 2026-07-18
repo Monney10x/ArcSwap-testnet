@@ -109,14 +109,15 @@
 
   html.light {
     color-scheme: light;
-    --color-background: #faf8f6;
+    background: linear-gradient(135deg, #fef9f3 0%, #fff5eb 25%, #ffe8d6 50%, #ffd9b3 75%, #ffc99a 100%) !important;
+    --color-background: #fef9f3;
     --color-foreground: #1a0f05;
     --color-muted: #e8ddf5;
     --color-muted-foreground: #6b5d50;
     --color-border: #ddd1c5;
     --color-input: #f5f0eb;
     --color-primary: #ff9500;
-    --color-primary-foreground: #faf8f6;
+    --color-primary-foreground: #fef9f3;
     --color-secondary: #ff8c00;
     --color-destructive: #dc2626;
   }
@@ -314,6 +315,10 @@
   z-index: 0;
 }
 
+html.light .cosmic-parallax-container {
+  background: linear-gradient(180deg, #fef9f3 0%, #fff5eb 50%, #ffe8d6 100%);
+}
+
 .cosmic-stars {
   position: absolute;
   width: 1px;
@@ -339,6 +344,28 @@
   background: #fff;
   box-shadow: var(--cosmic-large-stars);
   animation: animStar 100s linear var(--animation-iteration);
+}
+
+html.light .cosmic-stars,
+html.light .cosmic-stars-medium,
+html.light .cosmic-stars-large {
+  background: #cc8800 !important;
+  opacity: 0.4;
+}
+
+html.light .cosmic-stars {
+  box-shadow: var(--cosmic-small-stars);
+  filter: drop-shadow(0 0 2px rgba(255, 149, 0, 0.6));
+}
+
+html.light .cosmic-stars-medium {
+  box-shadow: var(--cosmic-medium-stars);
+  filter: drop-shadow(0 0 3px rgba(255, 149, 0, 0.5));
+}
+
+html.light .cosmic-stars-large {
+  box-shadow: var(--cosmic-large-stars);
+  filter: drop-shadow(0 0 4px rgba(255, 149, 0, 0.4));
 }
 
 #horizon {
@@ -371,6 +398,20 @@
   background: radial-gradient(circle at 35% 35%, #004488, #001100);
   transform: translateX(-50%);
   box-shadow: 0 0 80px rgba(0, 102, 255, 0.2), inset -30px -30px 60px rgba(0, 0, 0, 0.5);
+}
+
+html.light #horizon {
+  background: radial-gradient(circle at 30% 30%, #ff9500, #ffb84d);
+  opacity: 0.25;
+}
+
+html.light #horizon .glow {
+  background: radial-gradient(circle, rgba(255, 149, 0, 0.15), transparent);
+}
+
+html.light #earth {
+  background: radial-gradient(circle at 35% 35%, #ff8c00, #ffb366);
+  box-shadow: 0 0 60px rgba(255, 149, 0, 0.25), inset -20px -20px 40px rgba(255, 140, 0, 0.2);
 }
 
 #title {

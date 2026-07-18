@@ -6,6 +6,7 @@ import { formatAddress } from '@/lib/web3';
 import { WalletSelectorModal } from '@/components/WalletSelectorModal';
 import { ThemeToggle } from '@/components/ThemeToggle';
 import { isAuthorizedWallet } from '@/lib/admin.config';
+import { useTheme } from '@/context/ThemeContext';
 import Link from 'next/link';
 
 interface NavigationHeaderProps {
@@ -26,6 +27,7 @@ export const NavigationHeader: React.FC<NavigationHeaderProps> = ({ currentPage,
     openWalletSelector,
     closeWalletSelector,
   } = useWeb3();
+  const { theme } = useTheme();
   const [showMenu, setShowMenu] = React.useState(false);
 
   const handleSelectWallet = async (walletId: string) => {
@@ -51,7 +53,11 @@ export const NavigationHeader: React.FC<NavigationHeaderProps> = ({ currentPage,
   ] as const;
 
   return (
-    <header className="w-full sticky top-0 z-50 border-b border-white/10 bg-black/20 backdrop-blur-md">
+    <header className={`w-full sticky top-0 z-50 backdrop-blur-md transition-all duration-300 ${
+      theme === 'dark' 
+        ? 'border-b border-white/10 bg-black/20' 
+        : 'border-b border-orange-200/30 bg-white/40'
+    }`}>
       <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
         {/* Top row: Logo and Wallet */}
         <div className="py-3 sm:py-4 flex justify-between items-center gap-2">
@@ -64,7 +70,9 @@ export const NavigationHeader: React.FC<NavigationHeaderProps> = ({ currentPage,
                 className="relative w-8 sm:w-9 h-8 sm:h-9 object-contain"
               />
             </div>
-            <h1 className="text-lg sm:text-xl font-bold tracking-tight text-white truncate">
+            <h1 className={`text-lg sm:text-xl font-bold tracking-tight truncate transition-colors ${
+              theme === 'dark' ? 'text-white' : 'text-orange-900'
+            }`}>
               Arc<span className="text-yellow-400">Swap</span>
             </h1>
           </div>
@@ -91,7 +99,11 @@ export const NavigationHeader: React.FC<NavigationHeaderProps> = ({ currentPage,
               {isAuthorizedWallet(address || '') && (
                 <Link
                   href="/admin"
-                  className="hidden sm:block text-sm font-semibold text-primary hover:text-primary/80 transition-colors px-3 py-2 rounded-lg hover:bg-primary/10"
+                  className={`hidden sm:block text-sm font-semibold transition-colors px-3 py-2 rounded-lg ${
+                    theme === 'dark'
+                      ? 'text-primary hover:text-primary/80 hover:bg-primary/10'
+                      : 'text-orange-600 hover:text-orange-700 hover:bg-orange-100/50'
+                  }`}
                 >
                   Admin
                 </Link>
@@ -99,7 +111,11 @@ export const NavigationHeader: React.FC<NavigationHeaderProps> = ({ currentPage,
               <button
                 onClick={() => setShowMenu(!showMenu)}
                 disabled={isLoading}
-                className="rounded-lg sm:rounded-xl px-3 sm:px-4 py-2 sm:py-2.5 text-xs sm:text-sm font-mono text-white hover:bg-white/10 transition-colors disabled:opacity-50 truncate"
+                className={`rounded-lg sm:rounded-xl px-3 sm:px-4 py-2 sm:py-2.5 text-xs sm:text-sm font-mono transition-colors disabled:opacity-50 truncate ${
+                  theme === 'dark' 
+                    ? 'text-white hover:bg-white/10'
+                    : 'text-orange-900 hover:bg-orange-100/50'
+                }`}
               >
                 {isLoading ? (
                   <span className="animate-spin" aria-hidden="true">⚙️</span>
@@ -110,14 +126,26 @@ export const NavigationHeader: React.FC<NavigationHeaderProps> = ({ currentPage,
               </button>
 
               {showMenu && (
-                <div className="absolute right-0 mt-2 w-60 glass-card rounded-xl overflow-hidden z-50">
-                  <div className="p-4 border-b border-white/10 bg-black/40">
-                    <p className="text-xs text-gray-400 mb-1">Connected Address</p>
-                    <p className="text-sm font-mono text-white break-all">{address}</p>
+                <div className={`absolute right-0 mt-2 w-60 glass-card rounded-xl overflow-hidden z-50 ${
+                  theme === 'dark' ? '' : 'border-orange-200/30 bg-white/80'
+                }`}>
+                  <div className={`p-4 border-b ${
+                    theme === 'dark'
+                      ? 'border-white/10 bg-black/40 text-gray-400'
+                      : 'border-orange-200/30 bg-orange-50/50 text-orange-700/60'
+                  }`}>
+                    <p className="text-xs mb-1">Connected Address</p>
+                    <p className={`text-sm font-mono break-all ${
+                      theme === 'dark' ? 'text-white' : 'text-orange-900'
+                    }`}>{address}</p>
                   </div>
                   <button
                     onClick={handleDisconnect}
-                    className="w-full text-left px-4 py-3 hover:bg-red-500/20 text-red-400 font-medium text-sm transition-colors"
+                    className={`w-full text-left px-4 py-3 font-medium text-sm transition-colors ${
+                      theme === 'dark'
+                        ? 'hover:bg-red-500/20 text-red-400'
+                        : 'hover:bg-red-500/20 text-red-600'
+                    }`}
                   >
                     Disconnect Wallet
                   </button>
@@ -148,13 +176,19 @@ export const NavigationHeader: React.FC<NavigationHeaderProps> = ({ currentPage,
               onClick={() => onPageChange(item.id)}
               className={`relative px-2 sm:px-4 py-3 font-medium text-xs sm:text-sm transition-colors whitespace-nowrap ${
                 currentPage === item.id
-                  ? 'text-yellow-400'
-                  : 'text-gray-300 hover:text-white'
+                  ? theme === 'dark' ? 'text-yellow-400' : 'text-orange-600'
+                  : theme === 'dark' 
+                    ? 'text-gray-300 hover:text-white'
+                    : 'text-orange-700/60 hover:text-orange-800'
               }`}
             >
               {item.label}
               {currentPage === item.id && (
-                <span className="absolute bottom-0 left-2 right-2 h-0.5 rounded-full bg-primary shadow-[0_0_12px_rgba(255,165,0,0.7)]" />
+                <span className={`absolute bottom-0 left-2 right-2 h-0.5 rounded-full ${
+                  theme === 'dark'
+                    ? 'bg-primary shadow-[0_0_12px_rgba(255,165,0,0.7)]'
+                    : 'bg-orange-500 shadow-[0_0_12px_rgba(255,149,0,0.5)]'
+                }`} />
               )}
             </button>
           ))}
