@@ -56,7 +56,7 @@ export const NavigationHeader: React.FC<NavigationHeaderProps> = ({ currentPage,
     <header className={`w-full sticky top-0 z-50 backdrop-blur-md transition-all duration-300 ${
       theme === 'dark' 
         ? 'border-b border-white/10 bg-black/20' 
-        : 'border-b border-emerald-300/40 bg-white/30'
+        : 'border-b border-amber-600/30 bg-white/20'
     }`}>
       <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
         {/* Top row: Logo and Wallet */}
@@ -71,7 +71,7 @@ export const NavigationHeader: React.FC<NavigationHeaderProps> = ({ currentPage,
               />
             </div>
             <h1 className={`text-lg sm:text-xl font-bold tracking-tight truncate transition-colors ${
-              theme === 'dark' ? 'text-white' : 'text-emerald-700'
+              theme === 'dark' ? 'text-white' : 'text-amber-900'
             }`}>
               Arc<span className="text-yellow-400">Swap</span>
             </h1>
@@ -102,7 +102,7 @@ export const NavigationHeader: React.FC<NavigationHeaderProps> = ({ currentPage,
                   className={`hidden sm:block text-sm font-semibold transition-colors px-3 py-2 rounded-lg ${
                     theme === 'dark'
                       ? 'text-primary hover:text-primary/80 hover:bg-primary/10'
-                      : 'text-emerald-600 hover:text-emerald-700 hover:bg-emerald-100/50'
+                      : 'text-amber-700 hover:text-amber-800 hover:bg-amber-600/20'
                   }`}
                 >
                   Admin
@@ -114,7 +114,7 @@ export const NavigationHeader: React.FC<NavigationHeaderProps> = ({ currentPage,
                 className={`rounded-lg sm:rounded-xl px-3 sm:px-4 py-2 sm:py-2.5 text-xs sm:text-sm font-mono transition-colors disabled:opacity-50 truncate ${
                   theme === 'dark' 
                     ? 'text-white hover:bg-white/10'
-                    : 'text-emerald-700 hover:bg-emerald-100/50'
+                    : 'text-amber-900 hover:bg-amber-600/20'
                 }`}
               >
                 {isLoading ? (
@@ -127,16 +127,16 @@ export const NavigationHeader: React.FC<NavigationHeaderProps> = ({ currentPage,
 
               {showMenu && (
                 <div className={`absolute right-0 mt-2 w-60 glass-card rounded-xl overflow-hidden z-50 ${
-                  theme === 'dark' ? '' : 'border-emerald-300/40 bg-white/80'
+                  theme === 'dark' ? '' : ''
                 }`}>
                   <div className={`p-4 border-b ${
                     theme === 'dark'
                       ? 'border-white/10 bg-black/40 text-gray-400'
-                      : 'border-emerald-200/40 bg-emerald-50/50 text-emerald-700/60'
+                      : 'border-amber-600/30 bg-amber-900/10 text-amber-800'
                   }`}>
                     <p className="text-xs mb-1">Connected Address</p>
                     <p className={`text-sm font-mono break-all ${
-                      theme === 'dark' ? 'text-white' : 'text-emerald-700'
+                      theme === 'dark' ? 'text-white' : 'text-amber-900'
                     }`}>{address}</p>
                   </div>
                   <button
@@ -176,10 +176,10 @@ export const NavigationHeader: React.FC<NavigationHeaderProps> = ({ currentPage,
               onClick={() => onPageChange(item.id)}
               className={`relative px-2 sm:px-4 py-3 font-medium text-xs sm:text-sm transition-colors whitespace-nowrap ${
                 currentPage === item.id
-                  ? theme === 'dark' ? 'text-yellow-400' : 'text-emerald-600'
+                  ? theme === 'dark' ? 'text-yellow-400' : 'text-amber-700'
                   : theme === 'dark' 
                     ? 'text-gray-300 hover:text-white'
-                    : 'text-emerald-700/60 hover:text-emerald-800'
+                    : 'text-amber-800/60 hover:text-amber-900'
               }`}
             >
               {item.label}
@@ -187,7 +187,7 @@ export const NavigationHeader: React.FC<NavigationHeaderProps> = ({ currentPage,
                 <span className={`absolute bottom-0 left-2 right-2 h-0.5 rounded-full ${
                   theme === 'dark'
                     ? 'bg-primary shadow-[0_0_12px_rgba(255,165,0,0.7)]'
-                    : 'bg-emerald-500 shadow-[0_0_12px_rgba(16,185,129,0.5)]'
+                    : 'bg-amber-600 shadow-[0_0_12px_rgba(217,119,6,0.5)]'
                 }`} />
               )}
             </button>

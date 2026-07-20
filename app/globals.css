@@ -109,16 +109,16 @@
 
   html.light {
     color-scheme: light;
-    background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 25%, #bbf7d0 50%, #86efac 75%, #4ade80 100%) !important;
-    --color-background: #f0fdf4;
-    --color-foreground: #15803d;
-    --color-muted: #d1fae5;
-    --color-muted-foreground: #059669;
-    --color-border: #a7f3d0;
-    --color-input: #ecfdf5;
-    --color-primary: #10b981;
-    --color-primary-foreground: #f0fdf4;
-    --color-secondary: #34d399;
+    background: linear-gradient(135deg, #fefce8 0%, #fef3c7 25%, #fed7aa 50%, #fdba74 75%, #fb923c 100%) !important;
+    --color-background: #fffbeb;
+    --color-foreground: #92400e;
+    --color-muted: #fed7aa;
+    --color-muted-foreground: #b45309;
+    --color-border: #fde68a;
+    --color-input: #fef3c7;
+    --color-primary: #d97706;
+    --color-primary-foreground: #fffbeb;
+    --color-secondary: #f59e0b;
     --color-destructive: #ef4444;
   }
 
@@ -146,9 +146,9 @@
   }
 
   html.light .glass-card {
-    background: rgba(240, 253, 244, 0.4);
-    @apply border-emerald-300/50;
-    box-shadow: 0 8px 32px 0 rgba(16, 185, 129, 0.1);
+    background: rgba(120, 53, 15, 0.3);
+    @apply border-amber-600/30;
+    box-shadow: 0 8px 32px 0 rgba(217, 119, 6, 0.15);
   }
 
   html.light .glass-card:hover {
@@ -317,7 +317,7 @@
 }
 
 html.light .cosmic-parallax-container {
-  background: linear-gradient(180deg, #f0fdf4 0%, #dcfce7 50%, #bbf7d0 100%);
+  background: linear-gradient(180deg, #fefce8 0%, #fed7aa 50%, #fdba74 100%);
 }
 
 .cosmic-stars {
@@ -350,23 +350,23 @@ html.light .cosmic-parallax-container {
 html.light .cosmic-stars,
 html.light .cosmic-stars-medium,
 html.light .cosmic-stars-large {
-  background: #10b981 !important;
-  opacity: 0.3;
+  background: #d97706 !important;
+  opacity: 0.25;
 }
 
 html.light .cosmic-stars {
   box-shadow: var(--cosmic-small-stars);
-  filter: drop-shadow(0 0 2px rgba(16, 185, 129, 0.5));
+  filter: drop-shadow(0 0 2px rgba(217, 119, 6, 0.4));
 }
 
 html.light .cosmic-stars-medium {
   box-shadow: var(--cosmic-medium-stars);
-  filter: drop-shadow(0 0 3px rgba(16, 185, 129, 0.4));
+  filter: drop-shadow(0 0 3px rgba(217, 119, 6, 0.35));
 }
 
 html.light .cosmic-stars-large {
   box-shadow: var(--cosmic-large-stars);
-  filter: drop-shadow(0 0 4px rgba(16, 185, 129, 0.3));
+  filter: drop-shadow(0 0 4px rgba(217, 119, 6, 0.3));
 }
 
 #horizon {
@@ -402,17 +402,17 @@ html.light .cosmic-stars-large {
 }
 
 html.light #horizon {
-  background: radial-gradient(circle at 30% 30%, #10b981, #34d399);
-  opacity: 0.2;
+  background: radial-gradient(circle at 30% 30%, #d97706, #f59e0b);
+  opacity: 0.15;
 }
 
 html.light #horizon .glow {
-  background: radial-gradient(circle, rgba(16, 185, 129, 0.15), transparent);
+  background: radial-gradient(circle, rgba(217, 119, 6, 0.12), transparent);
 }
 
 html.light #earth {
-  background: radial-gradient(circle at 35% 35%, #059669, #10b981);
-  box-shadow: 0 0 60px rgba(16, 185, 129, 0.2), inset -20px -20px 40px rgba(16, 185, 129, 0.15);
+  background: radial-gradient(circle at 35% 35%, #b45309, #d97706);
+  box-shadow: 0 0 60px rgba(217, 119, 6, 0.15), inset -20px -20px 40px rgba(217, 119, 6, 0.1);
 }
 
 #title {
