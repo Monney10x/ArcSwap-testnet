@@ -67,17 +67,24 @@ export const getSigner = async (walletProvider?: any) => {
 export const isWalletConnected = async (walletProvider?: any): Promise<string | null> => {
   if (typeof window === 'undefined') return null;
   
-  const provider = walletProvider || window.ethereum;
+  const provider = walletProvider || (typeof window !== 'undefined' ? (window as any).ethereum : null);
   
   if (!provider) return null;
   
   try {
-    const accounts = await provider.request({
+    // Add a timeout to prevent hanging on unresponsive providers
+    const accountsPromise = provider.request({
       method: 'eth_accounts',
-    }) as string[];
+    });
     
+    const timeoutPromise = new Promise((_, reject) => 
+      setTimeout(() => reject(new Error('timeout')), 2000)
+    );
+    
+    const accounts = await Promise.race([accountsPromise, timeoutPromise]) as string[];
     return accounts.length > 0 ? accounts[0] : null;
   } catch (error) {
+    // Silently return null - don't log extension errors
     return null;
   }
 };
@@ -96,9 +103,15 @@ export const connectWallet = async (walletId: string = 'metamask'): Promise<stri
   }
 
   try {
-    const accounts = await walletProvider.request({
+    const accountsPromise = walletProvider.request({
       method: 'eth_requestAccounts',
-    }) as string[];
+    });
+
+    const timeoutPromise = new Promise((_, reject) => 
+      setTimeout(() => reject(new Error('Connection timeout')), 5000)
+    );
+
+    const accounts = await Promise.race([accountsPromise, timeoutPromise]) as string[];
 
     if (!accounts.length) {
       throw new Error('No accounts found');
@@ -110,17 +123,23 @@ export const connectWallet = async (walletId: string = 'metamask'): Promise<stri
     }
 
     // Automatically add Arc Testnet network after wallet connection
-    await addArcNetwork(walletProvider);
+    try {
+      await addArcNetwork(walletProvider);
+    } catch (networkErr: any) {
+      // Don't fail if network add fails - user might manually add it
+      if (networkErr.message && !networkErr.message.includes('already') && !networkErr.message.includes('timeout')) {
+        console.log('[v0] Network add skipped:', networkErr.message);
+      }
+    }
 
     return accounts[0];
   } catch (error: any) {
     // User rejection is expected - don't log it as an error
-    if (error.code === 4001) {
+    if (error.code === 4001 || error.message?.includes('cancelled') || error.message?.includes('rejected')) {
       throw new Error('Connection request was cancelled');
     }
-    // Only log unexpected errors
-    if (error.message && !error.message.includes('cancelled') && !error.message.includes('rejected')) {
-      console.error('[v0] Connect wallet error:', error.message);
+    if (error.message?.includes('timeout')) {
+      throw new Error('Connection request timed out');
     }
     throw new Error(error.message || 'Failed to connect wallet');
   }

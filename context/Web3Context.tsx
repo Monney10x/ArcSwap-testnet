@@ -48,7 +48,11 @@ export const Web3Provider: React.FC<{ children: ReactNode }> = ({ children }) =>
   // Check if wallet is already connected
   useEffect(() => {
     const checkWalletConnection = async () => {
-      // Don't set loading state during initial check - only for user actions
+      // Skip wallet check if no ethereum provider is available
+      if (typeof window === 'undefined' || !window.ethereum) {
+        return;
+      }
+
       try {
         const connectedAddress = await isWalletConnected();
         if (connectedAddress) {
@@ -66,7 +70,7 @@ export const Web3Provider: React.FC<{ children: ReactNode }> = ({ children }) =>
           }
         }
       } catch (err: any) {
-        // Silently fail on initial check
+        // Silently fail on initial check - don't log
       }
     };
 
@@ -75,7 +79,7 @@ export const Web3Provider: React.FC<{ children: ReactNode }> = ({ children }) =>
     // Listen for account changes only if provider exists
     if (typeof window !== 'undefined' && window.ethereum) {
       try {
-        window.ethereum.on('accountsChanged', (accounts: string[]) => {
+        const handleAccountsChanged = (accounts: string[]) => {
           if (accounts.length === 0) {
             setAddress(null);
             setIsConnected(false);
@@ -85,26 +89,27 @@ export const Web3Provider: React.FC<{ children: ReactNode }> = ({ children }) =>
             setAddress(accounts[0]);
             setIsConnected(true);
           }
-        });
+        };
 
-        window.ethereum.on('chainChanged', () => {
+        const handleChainChanged = () => {
           window.location.reload();
-        });
+        };
+
+        window.ethereum.on('accountsChanged', handleAccountsChanged);
+        window.ethereum.on('chainChanged', handleChainChanged);
+
+        return () => {
+          try {
+            window.ethereum.removeListener('accountsChanged', handleAccountsChanged);
+            window.ethereum.removeListener('chainChanged', handleChainChanged);
+          } catch (err) {
+            // Ignore cleanup errors
+          }
+        };
       } catch (err) {
-        console.log('[v0] Provider listeners not available');
+        // Silently ignore listener setup errors
       }
     }
-
-    return () => {
-      if (typeof window !== 'undefined' && window.ethereum) {
-        try {
-          window.ethereum.removeAllListeners('accountsChanged');
-          window.ethereum.removeAllListeners('chainChanged');
-        } catch (err) {
-          // Ignore cleanup errors
-        }
-      }
-    };
   }, []);
 
   const connect = async (selectedWalletId: string = 'metamask') => {
