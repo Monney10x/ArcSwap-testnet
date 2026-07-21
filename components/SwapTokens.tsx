@@ -7,8 +7,8 @@ import { Button } from '@/components/ui/button';
 
 export const SwapTokens: React.FC = () => {
   const { address, isConnected, isCorrectChain, isLoading, refreshBalance, walletId, balance } = useWeb3();
-  const [swapFrom, setSwapFrom] = useState<'USDC'>('USDC');
-  const [swapTo, setSwapTo] = useState<'USDC'>('USDC');
+  const [swapFrom, setSwapFrom] = useState<'USDC' | 'EURC'>('USDC');
+  const [swapTo, setSwapTo] = useState<'USDC' | 'EURC'>('EURC');
   const [fromAmount, setFromAmount] = useState('');
   const [toAmount, setToAmount] = useState('');
   const [isSwapping, setIsSwapping] = useState(false);
@@ -21,7 +21,8 @@ export const SwapTokens: React.FC = () => {
 
   // Exchange rates
   const exchangeRates: Record<string, Record<string, number>> = {
-    'USDC': { 'USDC': 1.0 },
+    'USDC': { 'USDC': 1.0, 'EURC': 0.92 },
+    'EURC': { 'USDC': 1.09, 'EURC': 1.0 },
   };
 
   const handleFromAmountChange = (e: ChangeEvent<HTMLInputElement>) => {
@@ -69,10 +70,14 @@ export const SwapTokens: React.FC = () => {
     setToAmount('');
   };
 
-  const handleSwapTokenTo = (token: 'USDC') => {
-    setSwapTo(token);
-    setFromAmount('');
-    setToAmount('');
+  const handleSwapTokenTo = (token: 'USDC' | 'EURC') => {
+    if (token === swapFrom) {
+      handleSwapDirection();
+    } else {
+      setSwapTo(token);
+      setFromAmount('');
+      setToAmount('');
+    }
   };
 
   const validateForm = (): boolean => {
@@ -175,7 +180,7 @@ export const SwapTokens: React.FC = () => {
               <div className="space-y-4">
                 <label className="block text-base font-bold text-white">From</label>
                 <div className="flex gap-3">
-                  {(['USDC'] as const).map((token) => (
+                  {(['USDC', 'EURC'] as const).map((token) => (
                     <button
                       key={token}
                       type="button"
@@ -253,9 +258,22 @@ export const SwapTokens: React.FC = () => {
           <div className="space-y-4">
             <label className="block text-base font-bold text-white">To</label>
             <div className="flex gap-3">
-              <div className="px-5 py-2 rounded-xl text-sm font-bold bg-cyan-600/80 text-white shadow-lg shadow-cyan-500/40">
-                USDC
-              </div>
+              {(['USDC', 'EURC'] as const).map((token) => (
+                swapFrom !== token && (
+                  <button
+                    key={token}
+                    type="button"
+                    onClick={() => handleSwapTokenTo(token)}
+                    className={`px-5 py-2 rounded-xl text-sm font-bold transition-all duration-300 shadow-lg ${
+                      swapTo === token
+                        ? 'bg-cyan-600/80 text-white shadow-cyan-500/40 shadow-lg scale-105'
+                        : 'bg-slate-700/60 text-gray-300 hover:bg-slate-600/70 hover:text-gray-100 shadow-slate-950/60 hover:shadow-slate-900/50'
+                    }`}
+                  >
+                    {token}
+                  </button>
+                )
+              ))}
             </div>
             <input
               type="number"
@@ -317,10 +335,12 @@ export const SwapTokens: React.FC = () => {
               </span>
             ) : fromAmount ? (
               <span className="flex items-center justify-center gap-2 text-base">
-                <span className="font-bold">USDC</span>
+                <span className="font-bold">{swapFrom}</span>
+                <span className="text-xl">→</span>
+                <span className="font-bold">{swapTo}</span>
               </span>
             ) : (
-              'Swap USDC'
+              `Swap ${swapFrom} for ${swapTo}`
             )}
           </button>
 
