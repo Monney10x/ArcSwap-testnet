@@ -9,13 +9,13 @@ export const SwapPage: React.FC = () => {
 
   return (
     <div className="space-y-6">
-      {/* Compact Hero - Optimized for 75% zoom */}
-      <div className="min-h-[25vh] sm:min-h-[32vh] max-h-[40vh] flex flex-col justify-center">
+      {/* Compact Hero - 40-50vh max */}
+      <div className="min-h-[30vh] sm:min-h-[40vh] max-h-[50vh] flex flex-col justify-center">
         <div className="space-y-2 sm:space-y-3">
-          <h1 className="text-3xl sm:text-5xl md:text-6xl font-bold tracking-tight text-gradient text-balance leading-tight">
+          <h1 className="text-2xl sm:text-4xl md:text-5xl font-bold tracking-tight text-gradient text-balance leading-tight">
             Welcome to ArcSwap
           </h1>
-          <p className="text-base sm:text-lg text-muted-foreground max-w-2xl leading-relaxed">
+          <p className="text-sm sm:text-lg text-muted-foreground max-w-xl leading-relaxed">
             Trade and transfer tokens securely on Arc Testnet.
           </p>
         </div>
@@ -48,7 +48,7 @@ export const SwapPage: React.FC = () => {
       </div>
 
       {/* Full-width Swap Card */}
-      <div className="w-full max-w-3xl lg:max-w-4xl mx-auto">
+      <div className="w-full max-w-2xl mx-auto">
         {activeTab === 'swap' && <SwapTokens />}
         {activeTab === 'send' && <SendUSDC />}
       </div>

@@ -18,7 +18,7 @@ export default function Page() {
       <main className="min-h-screen bg-background relative z-10">
         <NavigationHeader currentPage={currentPage} onPageChange={setCurrentPage} />
 
-        <div className="max-w-full lg:max-w-6xl xl:max-w-7xl 2xl:max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 pb-12 pt-2">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 pt-4 scale-80 origin-top">
         <div key={currentPage} className="animate-fade-in-up">
           {currentPage === 'swap' && <SwapPage />}
 
