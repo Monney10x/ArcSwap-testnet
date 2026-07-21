@@ -63,17 +63,19 @@ export const NavigationHeader: React.FC<NavigationHeaderProps> = ({ currentPage,
         <div className="py-1.5 sm:py-2 flex justify-between items-center gap-1.5">
           <div className="flex items-center gap-1 sm:gap-1.5 min-w-0">
             <div className="relative flex-shrink-0">
-              <div className="absolute inset-0 rounded-lg bg-primary/30 blur-lg" aria-hidden="true" />
+              <div className={`absolute inset-0 rounded-lg blur-lg ${
+                theme === 'dark' ? 'bg-primary/60' : 'bg-amber-500/50'
+              }`} aria-hidden="true" />
               <img
                 src="/arc-logo.png"
                 alt="Arc Network"
-                className="relative w-5 sm:w-6 h-5 sm:h-6 object-contain"
+                className="relative w-5 sm:w-6 h-5 sm:h-6 object-contain drop-shadow-lg"
               />
             </div>
             <h1 className={`text-xs sm:text-sm font-bold tracking-tight truncate transition-colors ${
-              theme === 'dark' ? 'text-white' : 'text-amber-900'
+              theme === 'dark' ? 'text-white drop-shadow-md' : 'text-amber-600 drop-shadow-md'
             }`}>
-              Arc<span className="text-yellow-400">Swap</span>
+              Arc<span className={`${theme === 'dark' ? 'text-yellow-300' : 'text-amber-500'} drop-shadow-md`}>Swap</span>
             </h1>
           </div>
 
@@ -83,7 +85,7 @@ export const NavigationHeader: React.FC<NavigationHeaderProps> = ({ currentPage,
               <button
                 onClick={openWalletSelector}
                 disabled={isLoading}
-                className="btn-gradient rounded-md sm:rounded-lg px-2 sm:px-3 py-1 sm:py-1.5 text-xs font-medium disabled:opacity-50 whitespace-nowrap"
+                className="btn-gradient rounded-md sm:rounded-lg px-2 sm:px-3 py-1 sm:py-1.5 text-xs font-bold disabled:opacity-50 whitespace-nowrap shadow-lg shadow-primary/50 hover:shadow-primary/80 transition-shadow"
               >
                 {isLoading ? (
                   <span className="animate-spin" aria-hidden="true">⚙️</span>
@@ -111,10 +113,10 @@ export const NavigationHeader: React.FC<NavigationHeaderProps> = ({ currentPage,
               <button
                 onClick={() => setShowMenu(!showMenu)}
                 disabled={isLoading}
-                className={`rounded-md sm:rounded-lg px-1.5 sm:px-2.5 py-1 sm:py-1.5 text-xs font-mono transition-colors disabled:opacity-50 truncate ${
+                className={`rounded-md sm:rounded-lg px-1.5 sm:px-2.5 py-1 sm:py-1.5 text-xs font-mono transition-all disabled:opacity-50 truncate font-bold shadow-md ${
                   theme === 'dark' 
-                    ? 'text-white hover:bg-white/10'
-                    : 'text-amber-900 hover:bg-amber-600/20'
+                    ? 'text-yellow-300 bg-primary/20 hover:bg-primary/30 shadow-primary/30'
+                    : 'text-amber-700 bg-amber-500/20 hover:bg-amber-500/30 shadow-amber-500/30'
                 }`}
               >
                 {isLoading ? (
@@ -174,20 +176,22 @@ export const NavigationHeader: React.FC<NavigationHeaderProps> = ({ currentPage,
             <button
               key={item.id}
               onClick={() => onPageChange(item.id)}
-              className={`relative px-1 sm:px-2 py-1.5 font-medium text-xs transition-colors whitespace-nowrap ${
+              className={`relative px-1 sm:px-2 py-1.5 font-bold text-xs transition-all whitespace-nowrap rounded-sm ${
                 currentPage === item.id
-                  ? theme === 'dark' ? 'text-yellow-400' : 'text-amber-700'
+                  ? theme === 'dark' 
+                    ? 'text-yellow-300 bg-primary/20'
+                    : 'text-amber-600 bg-amber-500/20'
                   : theme === 'dark' 
-                    ? 'text-gray-300 hover:text-white'
-                    : 'text-amber-800/60 hover:text-amber-900'
+                    ? 'text-gray-400 hover:text-white hover:bg-white/5'
+                    : 'text-amber-700/70 hover:text-amber-800 hover:bg-amber-500/10'
               }`}
             >
               {item.label}
               {currentPage === item.id && (
-                <span className={`absolute bottom-0 left-2 right-2 h-0.5 rounded-full ${
+                <span className={`absolute bottom-0 left-0.5 right-0.5 h-1 rounded-full ${
                   theme === 'dark'
-                    ? 'bg-primary shadow-[0_0_12px_rgba(255,165,0,0.7)]'
-                    : 'bg-amber-600 shadow-[0_0_12px_rgba(217,119,6,0.5)]'
+                    ? 'bg-gradient-to-r from-primary via-yellow-400 to-primary shadow-[0_0_8px_rgba(255,193,7,0.8)]'
+                    : 'bg-gradient-to-r from-amber-500 via-amber-600 to-amber-500 shadow-[0_0_8px_rgba(217,119,6,0.8)]'
                 }`} />
               )}
             </button>
