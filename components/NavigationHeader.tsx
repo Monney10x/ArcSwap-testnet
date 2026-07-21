@@ -58,19 +58,19 @@ export const NavigationHeader: React.FC<NavigationHeaderProps> = ({ currentPage,
         ? 'border-b border-white/10 bg-black/20' 
         : 'border-b border-amber-600/30 bg-white/20'
     }`}>
-      <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
+      <div className="max-w-7xl mx-auto px-2 sm:px-4 lg:px-6">
         {/* Top row: Logo and Wallet */}
-        <div className="py-2 sm:py-2.5 flex justify-between items-center gap-2">
-          <div className="flex items-center gap-1.5 sm:gap-2 min-w-0">
+        <div className="py-1.5 sm:py-2 flex justify-between items-center gap-1.5">
+          <div className="flex items-center gap-1 sm:gap-1.5 min-w-0">
             <div className="relative flex-shrink-0">
               <div className="absolute inset-0 rounded-lg bg-primary/30 blur-lg" aria-hidden="true" />
               <img
                 src="/arc-logo.png"
                 alt="Arc Network"
-                className="relative w-6 sm:w-7 h-6 sm:h-7 object-contain"
+                className="relative w-5 sm:w-6 h-5 sm:h-6 object-contain"
               />
             </div>
-            <h1 className={`text-sm sm:text-base font-bold tracking-tight truncate transition-colors ${
+            <h1 className={`text-xs sm:text-sm font-bold tracking-tight truncate transition-colors ${
               theme === 'dark' ? 'text-white' : 'text-amber-900'
             }`}>
               Arc<span className="text-yellow-400">Swap</span>
@@ -78,12 +78,12 @@ export const NavigationHeader: React.FC<NavigationHeaderProps> = ({ currentPage,
           </div>
 
           {!isConnected ? (
-            <div className="flex items-center gap-1.5 sm:gap-2 flex-shrink-0">
+            <div className="flex items-center gap-1 sm:gap-1.5 flex-shrink-0">
               <ThemeToggle />
               <button
                 onClick={openWalletSelector}
                 disabled={isLoading}
-                className="btn-gradient rounded-lg sm:rounded-lg px-2.5 sm:px-3.5 py-1.5 sm:py-2 text-xs font-medium disabled:opacity-50 whitespace-nowrap"
+                className="btn-gradient rounded-md sm:rounded-lg px-2 sm:px-3 py-1 sm:py-1.5 text-xs font-medium disabled:opacity-50 whitespace-nowrap"
               >
                 {isLoading ? (
                   <span className="animate-spin" aria-hidden="true">⚙️</span>
@@ -95,11 +95,11 @@ export const NavigationHeader: React.FC<NavigationHeaderProps> = ({ currentPage,
               </button>
             </div>
           ) : isCorrectChain ? (
-            <div className="relative flex items-center gap-1.5 sm:gap-2 flex-shrink-0">
+            <div className="relative flex items-center gap-1 sm:gap-1.5 flex-shrink-0">
               {isAuthorizedWallet(address || '') && (
                 <Link
                   href="/admin"
-                  className={`hidden sm:block text-xs font-semibold transition-colors px-2 py-1.5 rounded-md ${
+                  className={`hidden sm:block text-xs font-semibold transition-colors px-1.5 py-1 rounded-md ${
                     theme === 'dark'
                       ? 'text-primary hover:text-primary/80 hover:bg-primary/10'
                       : 'text-amber-700 hover:text-amber-800 hover:bg-amber-600/20'
@@ -111,7 +111,7 @@ export const NavigationHeader: React.FC<NavigationHeaderProps> = ({ currentPage,
               <button
                 onClick={() => setShowMenu(!showMenu)}
                 disabled={isLoading}
-                className={`rounded-lg sm:rounded-lg px-2 sm:px-3 py-1.5 sm:py-2 text-xs font-mono transition-colors disabled:opacity-50 truncate ${
+                className={`rounded-md sm:rounded-lg px-1.5 sm:px-2.5 py-1 sm:py-1.5 text-xs font-mono transition-colors disabled:opacity-50 truncate ${
                   theme === 'dark' 
                     ? 'text-white hover:bg-white/10'
                     : 'text-amber-900 hover:bg-amber-600/20'
@@ -169,12 +169,12 @@ export const NavigationHeader: React.FC<NavigationHeaderProps> = ({ currentPage,
         </div>
 
         {/* Navigation tabs */}
-        <nav className="flex gap-0.5 overflow-x-auto pb-0 scrollbar-hide">
+        <nav className="flex gap-0 overflow-x-auto pb-0 scrollbar-hide">
           {navItems.map((item) => (
             <button
               key={item.id}
               onClick={() => onPageChange(item.id)}
-              className={`relative px-1.5 sm:px-3 py-2 font-medium text-xs transition-colors whitespace-nowrap ${
+              className={`relative px-1 sm:px-2 py-1.5 font-medium text-xs transition-colors whitespace-nowrap ${
                 currentPage === item.id
                   ? theme === 'dark' ? 'text-yellow-400' : 'text-amber-700'
                   : theme === 'dark' 
