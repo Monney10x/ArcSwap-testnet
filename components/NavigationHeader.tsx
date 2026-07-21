@@ -53,29 +53,32 @@ export const NavigationHeader: React.FC<NavigationHeaderProps> = ({ currentPage,
   ] as const;
 
   return (
-    <header className={`w-full sticky top-0 z-50 backdrop-blur-md transition-all duration-300 ${
+    <header className={`w-full sticky top-0 z-50 backdrop-blur-lg transition-all duration-300 shadow-lg ${
       theme === 'dark' 
-        ? 'border-b border-white/10 bg-black/20' 
-        : 'border-b border-amber-600/30 bg-white/20'
+        ? 'border-b border-yellow-500/30 bg-slate-950/60 shadow-yellow-500/20' 
+        : 'border-b border-amber-500/40 bg-amber-950/30 shadow-amber-500/20'
     }`}>
-      <div className="max-w-7xl mx-auto px-2 sm:px-4 lg:px-6">
+      <div className="max-w-7xl mx-auto px-2 sm:px-4 lg:px-6 relative">
+        {/* Subtle depth layer */}
+        <div className="absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-yellow-500/20 to-transparent" aria-hidden="true" />
+        
         {/* Top row: Logo and Wallet */}
         <div className="py-1.5 sm:py-2 flex justify-between items-center gap-1.5">
           <div className="flex items-center gap-1 sm:gap-1.5 min-w-0">
             <div className="relative flex-shrink-0">
-              <div className={`absolute inset-0 rounded-lg blur-lg ${
-                theme === 'dark' ? 'bg-primary/60' : 'bg-amber-500/50'
+              <div className={`absolute inset-0 rounded-lg blur-xl ${
+                theme === 'dark' ? 'bg-yellow-500/70' : 'bg-amber-500/60'
               }`} aria-hidden="true" />
               <img
                 src="/arc-logo.png"
                 alt="Arc Network"
-                className="relative w-5 sm:w-6 h-5 sm:h-6 object-contain drop-shadow-lg"
+                className="relative w-5 sm:w-6 h-5 sm:h-6 object-contain drop-shadow-xl filter brightness-110"
               />
             </div>
-            <h1 className={`text-xs sm:text-sm font-bold tracking-tight truncate transition-colors ${
-              theme === 'dark' ? 'text-white drop-shadow-md' : 'text-amber-600 drop-shadow-md'
+            <h1 className={`text-xs sm:text-sm font-black tracking-tight truncate transition-colors ${
+              theme === 'dark' ? 'text-yellow-200 drop-shadow-lg' : 'text-amber-700 drop-shadow-lg'
             }`}>
-              Arc<span className={`${theme === 'dark' ? 'text-yellow-300' : 'text-amber-500'} drop-shadow-md`}>Swap</span>
+              Arc<span className={`${theme === 'dark' ? 'text-yellow-300' : 'text-amber-600'} drop-shadow-lg`}>Swap</span>
             </h1>
           </div>
 
@@ -85,7 +88,7 @@ export const NavigationHeader: React.FC<NavigationHeaderProps> = ({ currentPage,
               <button
                 onClick={openWalletSelector}
                 disabled={isLoading}
-                className="btn-gradient rounded-md sm:rounded-lg px-2 sm:px-3 py-1 sm:py-1.5 text-xs font-bold disabled:opacity-50 whitespace-nowrap shadow-lg shadow-primary/50 hover:shadow-primary/80 transition-shadow"
+                className="btn-gradient rounded-md sm:rounded-lg px-2 sm:px-3 py-1 sm:py-1.5 text-xs font-black disabled:opacity-50 whitespace-nowrap shadow-xl shadow-yellow-500/60 hover:shadow-yellow-500/80 transition-all duration-200"
               >
                 {isLoading ? (
                   <span className="animate-spin" aria-hidden="true">⚙️</span>
@@ -176,14 +179,14 @@ export const NavigationHeader: React.FC<NavigationHeaderProps> = ({ currentPage,
             <button
               key={item.id}
               onClick={() => onPageChange(item.id)}
-              className={`relative px-1 sm:px-2 py-1.5 font-bold text-xs transition-all whitespace-nowrap rounded-sm ${
+              className={`relative px-1 sm:px-2 py-1.5 font-black text-xs transition-all whitespace-nowrap rounded-sm ${
                 currentPage === item.id
                   ? theme === 'dark' 
-                    ? 'text-yellow-300 bg-primary/20'
-                    : 'text-amber-600 bg-amber-500/20'
+                    ? 'text-yellow-200 bg-yellow-500/25 shadow-md shadow-yellow-500/40'
+                    : 'text-amber-700 bg-amber-600/30 shadow-md shadow-amber-500/30'
                   : theme === 'dark' 
-                    ? 'text-gray-400 hover:text-white hover:bg-white/5'
-                    : 'text-amber-700/70 hover:text-amber-800 hover:bg-amber-500/10'
+                    ? 'text-gray-300 hover:text-yellow-200 hover:bg-yellow-500/10 hover:shadow-md hover:shadow-yellow-500/20'
+                    : 'text-amber-600 hover:text-amber-700 hover:bg-amber-500/15 hover:shadow-md hover:shadow-amber-500/20'
               }`}
             >
               {item.label}
