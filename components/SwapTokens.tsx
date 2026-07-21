@@ -174,9 +174,9 @@ export const SwapTokens: React.FC = () => {
           </div>
 
           <form onSubmit={handleSubmit} className="relative group">
-            {/* Enhanced gradient glow behind card */}
-            <div className="absolute -inset-1 bg-gradient-to-r from-yellow-500/30 via-orange-500/30 to-yellow-500/30 rounded-3xl blur-2xl group-hover:blur-3xl transition-all duration-500 -z-10" aria-hidden="true" />
-            <div className="bg-gradient-to-br from-slate-900/80 to-slate-800/80 border border-yellow-500/40 rounded-3xl p-8 space-y-7 backdrop-blur-xl shadow-2xl shadow-yellow-500/20">
+            {/* Subtle gradient glow behind card */}
+            <div className="absolute -inset-1 bg-gradient-to-r from-blue-500/20 via-purple-500/20 to-blue-500/20 rounded-3xl blur-2xl group-hover:blur-3xl transition-all duration-500 -z-10" aria-hidden="true" />
+            <div className="bg-gradient-to-br from-slate-900/85 to-slate-800/90 border border-slate-700/60 rounded-3xl p-8 space-y-7 backdrop-blur-xl shadow-2xl shadow-slate-950/50">
               {/* From Section */}
               <div className="space-y-4">
                 <label className="block text-base font-bold text-white">From</label>
@@ -196,8 +196,8 @@ export const SwapTokens: React.FC = () => {
                       }}
                       className={`px-5 py-2 rounded-xl text-sm font-bold transition-all duration-300 shadow-lg ${
                         swapFrom === token
-                          ? 'bg-gradient-to-r from-yellow-400 to-orange-400 text-black shadow-yellow-500/40 scale-105'
-                          : 'bg-slate-700/50 text-gray-300 hover:bg-slate-600/60 hover:text-white shadow-slate-900/50'
+                          ? 'bg-cyan-600/80 text-white shadow-cyan-500/40 shadow-lg scale-105'
+                          : 'bg-slate-700/60 text-gray-300 hover:bg-slate-600/70 hover:text-gray-100 shadow-slate-950/60 hover:shadow-slate-900/50'
                       }`}
                     >
                       {token}
@@ -211,14 +211,14 @@ export const SwapTokens: React.FC = () => {
                   placeholder="0.00"
                   step="0.000001"
                   min="0"
-                  className="w-full bg-slate-800/60 border-2 border-yellow-500/40 rounded-2xl px-5 py-4 text-2xl font-bold text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-yellow-500/70 focus:border-yellow-500/60 transition-all shadow-lg shadow-slate-900/30"
+                  className="w-full bg-slate-800/70 border-2 border-slate-700/80 rounded-2xl px-5 py-4 text-2xl font-bold text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-cyan-500/60 focus:border-cyan-500/50 transition-all shadow-lg shadow-slate-950/40"
                   disabled={isSwapping}
                 />
                 <div className="flex gap-3 pt-2">
                   <button
                     type="button"
                     onClick={() => handlePercentage(25)}
-                    className="flex-1 px-3 py-2.5 text-xs font-bold bg-slate-700/50 text-gray-300 rounded-xl hover:bg-slate-600/60 hover:text-white transition-all shadow-md disabled:opacity-40"
+                    className="flex-1 px-3 py-2.5 text-xs font-bold bg-slate-700/60 text-gray-300 rounded-xl hover:bg-slate-600/70 hover:text-gray-100 transition-all shadow-md shadow-slate-950/40 disabled:opacity-40"
                     disabled={isSwapping || realBalance === 0}
                   >
                     25% ({(realBalance * 0.25).toFixed(2)})
@@ -226,7 +226,7 @@ export const SwapTokens: React.FC = () => {
                   <button
                     type="button"
                     onClick={() => handlePercentage(50)}
-                    className="flex-1 px-3 py-2.5 text-xs font-bold bg-slate-700/50 text-gray-300 rounded-xl hover:bg-slate-600/60 hover:text-white transition-all shadow-md disabled:opacity-40"
+                    className="flex-1 px-3 py-2.5 text-xs font-bold bg-slate-700/60 text-gray-300 rounded-xl hover:bg-slate-600/70 hover:text-gray-100 transition-all shadow-md shadow-slate-950/40 disabled:opacity-40"
                     disabled={isSwapping || realBalance === 0}
                   >
                     50% ({(realBalance * 0.5).toFixed(2)})
@@ -234,7 +234,7 @@ export const SwapTokens: React.FC = () => {
                   <button
                     type="button"
                     onClick={() => handlePercentage(100)}
-                    className="flex-1 px-3 py-2.5 text-xs font-bold bg-slate-700/50 text-gray-300 rounded-xl hover:bg-slate-600/60 hover:text-white transition-all shadow-md disabled:opacity-40"
+                    className="flex-1 px-3 py-2.5 text-xs font-bold bg-slate-700/60 text-gray-300 rounded-xl hover:bg-slate-600/70 hover:text-gray-100 transition-all shadow-md shadow-slate-950/40 disabled:opacity-40"
                     disabled={isSwapping || realBalance === 0}
                   >
                     100% ({realBalance.toFixed(2)})
@@ -247,7 +247,7 @@ export const SwapTokens: React.FC = () => {
             <button
               type="button"
               onClick={handleSwapDirection}
-              className="bg-gradient-to-r from-yellow-400 to-orange-400 w-14 h-14 rounded-2xl text-2xl font-bold text-black hover:from-yellow-300 hover:to-orange-300 disabled:opacity-50 disabled:cursor-not-allowed transition-all shadow-lg shadow-yellow-500/40 hover:shadow-yellow-500/60"
+              className="bg-cyan-600/90 w-14 h-14 rounded-2xl text-2xl font-bold text-white hover:bg-cyan-600/100 disabled:opacity-50 disabled:cursor-not-allowed transition-all shadow-lg shadow-cyan-500/40 hover:shadow-cyan-500/60"
               disabled={isSwapping}
               aria-label="Swap direction"
             >
@@ -267,8 +267,8 @@ export const SwapTokens: React.FC = () => {
                     onClick={() => handleSwapTokenTo(token)}
                     className={`px-5 py-2 rounded-xl text-sm font-bold transition-all duration-300 shadow-lg ${
                       swapTo === token
-                        ? 'bg-gradient-to-r from-yellow-400 to-orange-400 text-black shadow-yellow-500/40 scale-105'
-                        : 'bg-slate-700/50 text-gray-300 hover:bg-slate-600/60 hover:text-white shadow-slate-900/50'
+                        ? 'bg-cyan-600/80 text-white shadow-cyan-500/40 shadow-lg scale-105'
+                        : 'bg-slate-700/60 text-gray-300 hover:bg-slate-600/70 hover:text-gray-100 shadow-slate-950/60 hover:shadow-slate-900/50'
                     }`}
                   >
                     {token}
@@ -283,7 +283,7 @@ export const SwapTokens: React.FC = () => {
               placeholder="0.00"
               step="0.000001"
               min="0"
-              className="w-full bg-slate-800/60 border-2 border-yellow-500/40 rounded-2xl px-5 py-4 text-2xl font-bold text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-yellow-500/70 focus:border-yellow-500/60 transition-all shadow-lg shadow-slate-900/30"
+              className="w-full bg-slate-800/70 border-2 border-slate-700/80 rounded-2xl px-5 py-4 text-2xl font-bold text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-cyan-500/60 focus:border-cyan-500/50 transition-all shadow-lg shadow-slate-950/40"
               disabled={isSwapping}
             />
           </div>
@@ -327,7 +327,7 @@ export const SwapTokens: React.FC = () => {
           <button
             type="submit"
             disabled={isSwapping || isLoading || !fromAmount || !toAmount || realBalance === 0}
-            className="w-full bg-gradient-to-r from-yellow-400 via-orange-400 to-yellow-400 hover:from-yellow-300 hover:via-orange-300 hover:to-yellow-300 disabled:opacity-50 disabled:cursor-not-allowed text-black font-black rounded-2xl py-5 text-lg transition-all duration-300 shadow-xl shadow-yellow-500/50 hover:shadow-yellow-500/70 transform hover:scale-105 disabled:hover:scale-100"
+            className="w-full bg-cyan-600/90 hover:bg-cyan-600/100 disabled:opacity-50 disabled:cursor-not-allowed text-white font-black rounded-2xl py-5 text-lg transition-all duration-300 shadow-xl shadow-cyan-500/50 hover:shadow-cyan-500/70 transform hover:scale-105 disabled:hover:scale-100"
           >
             {isSwapping ? (
               <span className="flex items-center justify-center gap-2">
